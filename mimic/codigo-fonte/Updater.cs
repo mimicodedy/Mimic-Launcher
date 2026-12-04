@@ -14,6 +14,70 @@ namespace ArcadeHub
 	{
 		public const string OfficialManifest = "";
 
+		// Onde o mimic procura versões novas de si mesmo: as Releases deste repositório no GitHub.
+		// Cada Release traz mimic-<versão>.zip e atualizacao.json (gerados por Empacotar.ps1 -Publicar).
+		public const string OfficialRepo = "leonardoded/mimic";
+
+		public static string Repo
+		{
+			get
+			{
+				string r = HubSettings.Get("updateRepo").Trim();
+				return Regex.IsMatch(r, "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$") ? r : OfficialRepo;
+			}
+		}
+
+		// Token pessoal (Configurações): necessário enquanto o repositório for privado.
+		private static Dictionary<string, string> GhHeaders(string accept)
+		{
+			Dictionary<string, string> h = new Dictionary<string, string>();
+			h["Accept"] = accept;
+			h["X-GitHub-Api-Version"] = "2022-11-28";
+			string tok = HubSettings.Get("githubToken");
+			if (tok.Length > 0) h["Authorization"] = "Bearer " + tok;
+			return h;
+		}
+
+		// Lê a Release mais nova do GitHub e monta o mesmo "manifesto" (versão, endereço, SHA-256) que o resto do atualizador usa.
+		private static Dictionary<string, object> GitHubManifest()
+		{
+			string api = "https://api.github.com/repos/" + Repo + "/releases/latest";
+			Dictionary<string, object> rel;
+			try { rel = Util.Dict(Util.ParseJson(Util.HttpText(api, 20000, GhHeaders("application/vnd.github+json")))); }
+			catch (System.Net.WebException ex)
+			{
+				System.Net.HttpWebResponse r = ex.Response as System.Net.HttpWebResponse;
+				if (r != null && r.StatusCode == System.Net.HttpStatusCode.NotFound)
+					throw new ApiException(HubSettings.Get("githubToken").Length > 0
+						? "Nenhuma versão publicada ainda em github.com/" + Repo + "."
+						: "Ainda não há versão pública em github.com/" + Repo + " (se o repositório for privado, coloque um token do GitHub em Configurações).", 404);
+				throw new ApiException("Não consegui falar com o GitHub: " + ex.Message, 502);
+			}
+			List<object> assets = Util.List(rel.ContainsKey("assets") ? rel["assets"] : null);
+			Func<string, Dictionary<string, object>> asset = name => assets.Select(a => Util.Dict(a)).FirstOrDefault(a => string.Equals(Util.S(a, "name"), name, StringComparison.OrdinalIgnoreCase));
+			bool privateMode = HubSettings.Get("githubToken").Length > 0;
+			Func<Dictionary<string, object>, string> link = a => privateMode ? Util.S(a, "url") : Util.S(a, "browser_download_url");
+			Dictionary<string, object> man = asset("atualizacao.json");
+			string version = Regex.Replace(Util.S(rel, "tag_name"), "^[vV]", "");
+			Dictionary<string, object> result = new Dictionary<string, object>();
+			if (man != null)
+			{
+				Dictionary<string, object> m = Util.Dict(Util.ParseJson(Util.HttpText(link(man), 20000, GhHeaders("application/octet-stream"))));
+				version = Util.S(m, "version").Length > 0 ? Util.S(m, "version") : version;
+				result["sha256"] = Util.S(m, "sha256");
+				result["notes"] = Util.S(m, "notes");
+			}
+			Dictionary<string, object> zip = asset("mimic-" + version + ".zip");
+			if (zip == null) throw new ApiException("A Release " + Util.S(rel, "tag_name") + " não traz o arquivo mimic-" + version + ".zip.", 400);
+			if (Util.S(result, "sha256").Length == 0)   // sem manifesto: o GitHub informa o SHA-256 de cada arquivo ("digest")
+				result["sha256"] = Regex.Replace(Util.S(zip, "digest"), "^sha256:", "");
+			if (Util.S(result, "notes").Length == 0) result["notes"] = Util.S(rel, "body");
+			result["version"] = version;
+			result["url"] = link(zip);
+			result["github"] = true;
+			return result;
+		}
+
 		private static Dictionary<string, object> lastManifest;
 
 		public static string ReadyVersion = "";
@@ -81,19 +145,19 @@ namespace ArcadeHub
 		public static object Check()
 		{
 			string manifestUrl = ManifestUrl;
+			Dictionary<string, object> d;
 			if (manifestUrl.Length == 0)
 			{
-				Dictionary<string, object> dictionary = new Dictionary<string, object>();
-				dictionary.Add("configured", false);
-				dictionary.Add("current", HubInfo.Version);
-				dictionary.Add("ready", ReadyVersion);
-				return dictionary;
+				d = lastManifest = GitHubManifest();   // padrão: Releases do GitHub do projeto
 			}
-			if (!manifestUrl.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
+			else
 			{
-				throw new ApiException("O endereço de atualização precisa usar https.", 400);
+				if (!manifestUrl.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
+				{
+					throw new ApiException("O endereço de atualização precisa usar https.", 400);
+				}
+				d = lastManifest = Util.Dict(Util.ParseJson(Util.HttpText(manifestUrl, 20000, null)));
 			}
-			Dictionary<string, object> d = (lastManifest = Util.Dict(Util.ParseJson(Util.HttpText(manifestUrl, 20000, null))));
 			string text = Util.S(d, "version");
 			Dictionary<string, object> dictionary2 = new Dictionary<string, object>();
 			dictionary2.Add("configured", true);
@@ -102,6 +166,7 @@ namespace ArcadeHub
 			dictionary2.Add("available", Newer(text, HubInfo.Version));
 			dictionary2.Add("notes", Util.S(d, "notes"));
 			dictionary2.Add("ready", ReadyVersion);
+			dictionary2.Add("source", manifestUrl.Length == 0 ? "github.com/" + Repo : manifestUrl);
 			return dictionary2;
 		}
 
@@ -180,7 +245,8 @@ namespace ArcadeHub
 				}
 				Directory.CreateDirectory(Dir);
 				string text4 = Path.Combine(Dir, flag ? "pacote.zip" : "mimic.exe");
-				File.WriteAllBytes(text4, Util.Http(text2, 600000, 419430400, null));
+				// do GitHub com token (repositório privado): o arquivo vem pela API, pedindo o conteúdo binário
+				File.WriteAllBytes(text4, Util.Http(text2, 600000, 419430400, Util.B(dictionary, "github") ? GhHeaders("application/octet-stream") : null));
 				if (Util.Sha256File(text4) != text3)
 				{
 					File.Delete(text4);
@@ -280,10 +346,12 @@ namespace ArcadeHub
 
 		public static void AutoTick()
 		{
-			if (AutoEnabled && ManifestUrl.Length != 0 && !((DateTime.UtcNow - lastAuto).TotalHours < 6.0))
+			if (AutoEnabled && !((DateTime.UtcNow - lastAuto).TotalHours < 6.0))   // sem endereço próprio: procura nas Releases do GitHub
 			{
 				lastAuto = DateTime.UtcNow;
-				Dictionary<string, object> d = Util.Dict(Check());
+				Dictionary<string, object> d;
+				try { d = Util.Dict(Check()); }
+				catch (ApiException ex) { Store.Info("Atualização automática: " + ex.Message); return; }   // ainda sem Release, ou repositório privado sem token
 				if (Util.B(d, "available") && !(ReadyVersion == Util.S(d, "latest")))
 				{
 					Prepare();
