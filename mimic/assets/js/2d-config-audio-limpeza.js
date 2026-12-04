@@ -203,7 +203,7 @@ function openToastLog(){
  for(const n of hubToastLog){const li=mk('li','');const tm=mk('time','',n.at.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}));const p=mk('span','');p.textContent=n.msg;li.append(tm,p);ul.append(li)}
  m.classList.add('open');setTimeout(()=>m.querySelector('[data-x]').focus(),30)}
 function goTab(t){selectedSystem='all';switchTab(t)}
-function stepTab(d){if(!$('#search').hidden){if(window.HubSearch&&!$('.modal-backdrop.open'))HubSearch.step(d);return}if($('.modal-backdrop.open'))return;const o=['home','games','systems','ports','retro'].concat(window.MimicPages?['profile','gallery','downloads']:[]);goTab(o[(o.indexOf(tab)+d+o.length)%o.length])}
+function stepTab(d){if(!$('#search').hidden){if(window.HubSearch&&!$('.modal-backdrop.open'))HubSearch.step(d);return}if($('.modal-backdrop.open'))return;const o=['home','games','systems','ports','retro'].concat(window.MimicPages?['profile','gallery','downloads','loja']:[]);goTab(o[(o.indexOf(tab)+d+o.length)%o.length])}
 function restoreFocus(fromTop=false){const t=!fromTop&&lastEl?.isConnected?lastEl:$('#shelves [data-nav]');t?.focus({preventScroll:true})}
 function openSearch(){const s=$('#search');if(!s.hidden)return;s.hidden=false;query='';if(window.HubSearch)return HubSearch.open();renderSearch();s.querySelector('.key')?.focus()}
 function closeSearch(){const s=$('#search');if(s.hidden)return;s.hidden=true;if(window.HubSearch)HubSearch.closed();restoreFocus()}

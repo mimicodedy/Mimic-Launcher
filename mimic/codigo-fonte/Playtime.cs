@@ -315,6 +315,8 @@ namespace ArcadeHub
 			{
 				Store.Log(ex);
 			}
+			// pontos da Loja pelo tempo REAL desta sessão (medido aqui, não lido do arquivo); fora deste lock
+			System.Threading.ThreadPool.QueueUserWorkItem(delegate { Wallet.OnSession(gameId, title, seconds); });
 		}
 
 		public static object Snapshot()

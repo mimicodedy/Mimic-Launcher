@@ -28,7 +28,8 @@
   cloud:'<svg viewBox="0 0 24 24"><path d="M7 18.5h10a4.2 4.2 0 0 0 .6-8.4A6 6 0 0 0 6.1 9.2 4.7 4.7 0 0 0 7 18.5z"/></svg>',
   user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
   image:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/></svg>',
-  download:'<svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>'
+  download:'<svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
+  store:'<svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>'
  };
  const BANNERS=['ember','night','steel','dawn','forest','ocean'];
  const STATE={guest:['off','Convidado'],up_to_date:['ok','Em dia'],syncing:['busy','Sincronizando'],pending:['busy','Pendente'],conflict:['bad','Conflito'],auth_required:['warn','Entre de novo'],storage_full:['bad','Armazenamento cheio'],rate_limited:['warn','Limite atingido'],offline:['warn','Offline'],sync_failed:['bad','Falha'],paused:['off','Pausada']};
@@ -150,7 +151,7 @@
 
  /* ---------- barra lateral: Perfil, Galeria, Nuvem ---------- */
  /* Mimic Cloud fica em Configurações; Downloads fica na barra e mostra quando há download em andamento */
- const NAV=[['profile','Perfil',ICON.user],['gallery','Galeria',ICON.image],['downloads','Downloads',ICON.download]];
+ const NAV=[['profile','Perfil',ICON.user],['gallery','Galeria',ICON.image],['downloads','Downloads',ICON.download],['loja','Loja',ICON.store]];
  /* indicador na barra: seta "quicando" e número de downloads ativos (jogos + screenshots) */
  let dlTimer=0;
  async function dlActivity(){
@@ -166,7 +167,7 @@
  /* chamado quando um download começa: "pinga" o botão da barra e passa a acompanhar */
  window.MimicDownloads={started(){const b=$('#sideNav [data-tab="downloads"]');if(b){b.classList.remove('dl-ping');void b.offsetWidth;b.classList.add('dl-ping')}setTimeout(dlActivity,300)},refresh:dlActivity};
  function addNav(){
-  const tabs=$('#sideNav .tabs');if(!tabs||tabs.querySelector('[data-tab="downloads"]'))return;
+  const tabs=$('#sideNav .tabs');if(!tabs||tabs.querySelector('[data-tab="loja"]'))return;
   for(const [id,name,svg] of NAV){
    const b=el('button','tab sbtn',svg);b.type='button';b.setAttribute('role','tab');b.dataset.nav='1';b.dataset.tab=id;b.setAttribute('aria-label',name);b.dataset.tip=name;
    b.onclick=()=>goTab(id);tabs.append(b);
@@ -179,7 +180,44 @@
   const cb=$('#sideNav [data-tab="cloud"]');
   if(cb){cb.querySelector('.mc-dot')?.remove();const st=s&&s.status&&s.status.state;if(st&&['conflict','auth_required','storage_full','sync_failed'].includes(st)){cb.append(el('span','mc-dot'));cb.dataset.tip='Mimic Cloud · '+(STATE[st]||[0,st])[1]}else cb.dataset.tip='Mimic Cloud'}
  }
- const PAGES={profile:renderProfile,gallery:renderGallery,downloads:renderDownloads,cloud:renderCloud};
+ const PAGES={profile:renderProfile,gallery:renderGallery,downloads:renderDownloads,loja:renderLoja,cloud:renderCloud};
+
+ /* ---------- LOJA: pontos ganhos jogando e temas (o saldo e as compras são decididos no programa, não aqui) ---------- */
+ const THEME_OPEN={ps1:()=>window.openPS1?.(null),ps2:()=>window.openPS2?.(null),ps3:()=>window.openPS3?.(null)};
+ const THEME_LOOK={mimic:['#d9001b','#16161c'],ps1:['#6b6f7d','#1b1c22'],ps2:['#1d4ed8','#07112e'],ps3:['#9ca3af','#0b0b10']};
+ async function renderLoja(page){
+  page.innerHTML='<p class="mc-note"><span class="mc-spin"></span>Abrindo a Loja…</p>';
+  let s;try{s=await call('/loja/estado')}catch(e){page.innerHTML='<p class="mc-note">'+esc(e.message)+'</p>';return}
+  paintLoja(page,s);
+ }
+ function paintLoja(page,s){
+  const r=s.rules||{},kind={inicio:'Pontos do tempo que você já tinha jogado',jogo:'Tempo de jogo',primeira:'Primeira vez jogando',compra:'Compra na Loja'};
+  page.innerHTML='<header class="lj-head"><div><h2 class="mc-h">Loja</h2><p class="mc-note">Ganhe pontos jogando os seus jogos e troque por temas para o mimic.</p></div>'+
+   '<div class="lj-wallet"><small>Seus pontos</small><b>'+Number(s.balance||0).toLocaleString('pt-BR')+'</b><span>ganhos '+Number(s.earned||0).toLocaleString('pt-BR')+' · gastos '+Number(s.spent||0).toLocaleString('pt-BR')+'</span></div></header>'+
+   (s.tampered?'<p class="lj-warn">⚠ O arquivo de pontos foi alterado fora do mimic. Só valeu a parte que estava íntegra.</p>':'')+
+   '<div class="lj-rules"><span>🎮 '+r.perHour+' pontos por hora jogada</span><span>⭐ +'+r.firstPlay+' na primeira vez que joga um jogo</span><span>⏱ cada sessão conta até '+r.maxSessionHours+' h</span></div>'+
+   '<h3 class="lj-sec">Temas</h3><div class="lj-grid"></div><h3 class="lj-sec">Extrato</h3><div class="lj-hist"></div>';
+  const grid=page.querySelector('.lj-grid');
+  for(const t of s.themes||[]){
+   const [c1,c2]=THEME_LOOK[t.id]||['#444','#111'],need=Math.max(0,t.price-s.balance);
+   const card=el('article','lj-card'+(t.active?' active':'')+(t.owned?' owned':''),'<div class="lj-prev" style="--c1:'+c1+';--c2:'+c2+'"><span>'+esc(t.console?t.console.toUpperCase():'mimic')+'</span></div><div class="lj-body"><b>'+esc(t.name)+'</b><p>'+esc(t.description)+'</p><div class="lj-foot"></div></div>');
+   const foot=card.querySelector('.lj-foot');
+   const btn=(label,cls,fn)=>{const b=el('button',cls,esc(label));b.type='button';b.dataset.nav='1';b.onclick=async()=>{b.disabled=true;try{await fn()}catch(e){say(e.message)}finally{if(b.isConnected)b.disabled=false}};foot.append(b);return b};
+   if(t.active){foot.append(el('span','lj-tag on','✓ Em uso'));if(THEME_OPEN[t.id])btn('Abrir agora','secondary',async()=>THEME_OPEN[t.id]())}
+   else if(t.owned)btn('Usar este tema','primary',async()=>{const n=await call('/loja/usar',{id:t.id});say('Tema "'+t.name+'" ativado. Ele abre sempre que o mimic iniciar.');paintLoja(page,n);if(THEME_OPEN[t.id])setTimeout(()=>THEME_OPEN[t.id](),400)});
+   else{foot.append(el('span','lj-price','<b>'+t.price.toLocaleString('pt-BR')+'</b> pontos'));
+    const b=btn(need?'Faltam '+need.toLocaleString('pt-BR'):'Comprar','primary',async()=>{
+     const ok=await dialog('Comprar "'+t.name+'"?','<p>Custa <b>'+t.price.toLocaleString('pt-BR')+' pontos</b>. Você fica com <b>'+(s.balance-t.price).toLocaleString('pt-BR')+'</b>.</p><p class="hx-note">O tema é seu para sempre.</p>',[{label:'Comprar',value:true,primary:true},{label:'Cancelar',value:false}]);
+     if(!ok)return;const n=await call('/loja/comprar',{id:t.id});say('✓ Tema "'+t.name+'" comprado!');paintLoja(page,n)});
+    if(need)b.disabled=true}
+   grid.append(card);
+  }
+  const h=page.querySelector('.lj-hist');
+  if(!(s.history||[]).length)h.append(el('p','mc-note','Ainda sem movimentos. Jogue um jogo pelo mimic para ganhar os primeiros pontos.'));
+  for(const x of s.history||[])h.append(el('div','lj-row','<span>'+esc(kind[x.kind]||x.kind)+(x.ref?' · '+esc(x.ref):'')+'</span><small>'+esc(when(x.at))+'</small><b class="'+(x.amount<0?'neg':'pos')+'">'+(x.amount>0?'+':'')+x.amount.toLocaleString('pt-BR')+'</b>'));
+ }
+ /* tema ativo: abre o front do tema quando o mimic termina de iniciar */
+ ready.then(()=>setTimeout(async()=>{try{const s=await call('/loja/estado');if(THEME_OPEN[s.active])THEME_OPEN[s.active]()}catch{}},1500));
  window.MimicPages={has:t=>Object.prototype.hasOwnProperty.call(PAGES,t),render(t,box){
   box.classList.add('mc-mode');$('#app')?.classList.add('mc-open');
   const page=el('section','mc-page mc-'+t);box.append(page);PAGES[t](page).catch?.(e=>{page.innerHTML='<p class="mc-note">Não consegui abrir esta tela: '+esc(e.message)+'</p>'})},

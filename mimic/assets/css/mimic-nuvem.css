@@ -135,6 +135,35 @@
 .mc-ia-row progress{width:100%;height:8px;accent-color:var(--m-red)}
 .mc-ia-msg{font-size:12px;opacity:.8;white-space:nowrap}
 @media (max-width:640px){.mc-ia-row{grid-template-columns:1fr auto}.mc-ia-row progress{grid-column:1/-1}}
+/* ---- Loja: carteira de pontos, regras, temas e extrato ---- */
+.lj-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:14px}
+.lj-wallet{display:grid;justify-items:end;gap:2px;padding:14px 20px;border-radius:14px;background:linear-gradient(135deg,rgba(217,0,27,.28),rgba(217,0,27,.06));border:1px solid rgba(217,0,27,.4)}
+.lj-wallet small{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#e9c9cd}
+.lj-wallet b{font-size:34px;line-height:1;font-weight:900}
+.lj-wallet span{font-size:12px;color:#cfc8d2}
+.lj-warn{padding:10px 14px;border-radius:10px;background:rgba(255,190,80,.12);color:#ffcf7a;font-weight:700}
+.lj-rules{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+.lj-rules span{padding:6px 12px;border-radius:999px;background:#ffffff10;font-size:13px;font-weight:600}
+.lj-sec{margin:18px 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#bdb9c7}
+.lj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.lj-card{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:#1d1d25;border:1px solid #ffffff14;transition:transform .15s ease,border-color .15s ease}
+.lj-card:hover,.lj-card:focus-within{transform:translateY(-2px);border-color:#ffffff38}
+.lj-card.active{border-color:#22c55e88;box-shadow:0 0 0 1px #22c55e55}
+.lj-prev{height:130px;display:grid;place-items:center;background:radial-gradient(120% 90% at 30% 20%,var(--c1),var(--c2))}
+.lj-prev span{font:900 30px "Segoe UI",system-ui,sans-serif;letter-spacing:.06em;color:#fff;text-shadow:0 4px 18px #0008}
+.lj-body{display:flex;flex-direction:column;gap:6px;padding:14px 16px 16px;flex:1}
+.lj-body b{font-size:17px}
+.lj-body p{margin:0;color:#c3bfcc;font-size:13px;line-height:1.45;flex:1}
+.lj-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.lj-foot button{min-width:120px}
+.lj-price b{font-size:18px}
+.lj-price{color:#e7e3ec;font-size:13px}
+.lj-tag.on{color:#4ade80;font-weight:800}
+.lj-hist{display:grid;gap:6px;max-width:760px}
+.lj-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:9px 12px;border-radius:9px;background:#ffffff08;font-size:13px}
+.lj-row small{color:#a9a5b3}
+.lj-row b.pos{color:#4ade80}
+.lj-row b.neg{color:#ff8a8a}
 /* ---- página Downloads: cartões com capa, console, progresso, velocidade e tempo restante ---- */
 .dlp-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:6px}
 .dlp{display:flex;flex-direction:column;gap:22px;max-width:1240px}

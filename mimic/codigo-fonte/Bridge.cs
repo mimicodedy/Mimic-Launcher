@@ -3890,6 +3890,13 @@ namespace ArcadeHub
 				return JsonResp(200, EmuUpdates.Check(Util.B(body, "fresh")));
 			case "/emucat/downloads/list":
 				return JsonResp(200, DownloadSources.List());
+			// Loja: a tela só lê e pede; saldo, preços e compras são decididos em Wallet.cs (livro assinado)
+			case "/loja/estado":
+				return JsonResp(200, Wallet.State());
+			case "/loja/comprar":
+				return JsonResp(200, Wallet.Buy(Util.S(body, "id")));
+			case "/loja/usar":
+				return JsonResp(200, Wallet.Use(Util.S(body, "id")));
 			case "/emucat/downloads/destination":
 				return JsonResp(200, DownloadSources.Destination(Util.S(body, "system"), Util.S(body, "edition"), Util.S(body, "portId"), Util.S(body, "folder")));
 			case "/emus/install-versions":
