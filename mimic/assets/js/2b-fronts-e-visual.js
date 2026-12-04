@@ -120,7 +120,8 @@ window.HubEmu={
  async setupPath(sys,exe){try{const n=await setupConsoleEmulator(sys,exe);return{ok:true,message:n+' configurado.'}}catch(e){return{ok:false,message:e.message}}}
 };
 function consoleApi(sys){
- const F=CONSOLE_FRONT[sys];
+ /* tema mostrando outro console (SNES, N64…): fechar/estado vêm do front que está aberto (10-temas.js) */
+ const F=CONSOLE_FRONT[sys]||window.MimicThemes?.frontOf?.()||{close(){},mode(){return false},emu:''};
  const mc=(route,extra)=>bridgeRequest('/memcards/'+route,Object.assign({system:sys},extra||{}));
  return{
   system:sys,

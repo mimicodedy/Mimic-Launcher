@@ -49,6 +49,12 @@ body.side-labels .side .tab.on::before{left:-9px}
 #bSnd{display:none!important}
 .aud-notify{display:flex!important;align-items:center;gap:8px;margin-top:12px;cursor:pointer;font-weight:600}
 .aud-notify input{width:16px;height:16px;min-width:16px;margin:0;flex:none;accent-color:var(--m-red)}
+/* Temas: botão para voltar ao tema quando uma tela do mimic está aberta por cima dele */
+.mt-back{position:fixed;right:22px;bottom:64px;z-index:9500;display:flex;align-items:center;gap:8px;padding:12px 18px;border:0;border-radius:999px;background:var(--m-red);color:#fff;font:800 14px "Segoe UI",system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 3px rgba(255,255,255,.08);cursor:pointer;animation:mtIn .3s ease-out}
+.mt-back[hidden]{display:none}
+.mt-back b{font-weight:900}
+.mt-back:hover,.mt-back:focus-visible{filter:brightness(1.1);outline:3px solid #fff}
+@keyframes mtIn{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
 /* opções no pé das categorias das Configurações */
 .sp-opts{margin-top:auto;padding:14px 6px 4px;border-top:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--m-mute)}
 .sp-opts label{display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;line-height:1.3}
