@@ -1,7 +1,9 @@
 ﻿# Compila o mimic a partir desta pasta e coloca o mimic.exe na pasta de cima (ao lado da interface e das DLLs).
 # Uso: powershell -ExecutionPolicy Bypass -File codigo-fonte\Compilar.ps1 [-Abrir]
 #      powershell -ExecutionPolicy Bypass -File codigo-fonte\Compilar.ps1 -Saida C:\pasta   (só compila ali: não fecha nem troca o mimic.exe)
-param([switch]$Abrir, [string]$Saida = '')
+#      powershell -ExecutionPolicy Bypass -File codigo-fonte\Compilar.ps1 -Release -Saida C:\pasta   (versão dos jogadores: sem o modo de desenvolvedor)
+# Sem -Release, compila a VERSÃO DE DESENVOLVEDOR (Loja com fichas infinitas, só para testar). Empacotar.ps1 sempre usa -Release.
+param([switch]$Abrir, [string]$Saida = '', [switch]$Release)
 $ErrorActionPreference = 'Stop'
 $src = $PSScriptRoot; $app = Split-Path $src -Parent
 $csc = "$env:windir\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
@@ -11,7 +13,8 @@ New-Item -ItemType Directory -Force $bdir | Out-Null
 $out = Join-Path $bdir 'mimic.exe'
 $files = Get-ChildItem $src -Filter *.cs | ForEach-Object FullName
 $icon = @(); $ico = Join-Path $app 'assets\icone.ico'; if (Test-Path $ico) { $icon = @("/win32icon:$ico") }   # ícone mimic (exe, janela, barra de tarefas e bandeja)
-& $csc /nologo /target:winexe /optimize+ /platform:x64 "/out:$out" @icon `
+$defs = @(); if (-not $Release) { $defs = @('/define:DEV') }
+& $csc /nologo /target:winexe /optimize+ /platform:x64 "/out:$out" @icon @defs `
   "/r:$app\Microsoft.Web.WebView2.Core.dll" "/r:$app\Microsoft.Web.WebView2.WinForms.dll" `
   /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.Web.Extensions.dll `
   /r:System.Xml.dll /r:System.Security.dll /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll /r:Microsoft.VisualBasic.dll `

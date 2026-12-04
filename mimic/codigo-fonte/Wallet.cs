@@ -21,7 +21,16 @@ namespace ArcadeHub
 	public static class Wallet
 	{
 		// ---------------------------------------------------------------- regras (no código, não editáveis)
-		public const int PointsPerHour = 10;           // 1 ponto a cada 6 minutos de jogo
+		public const int PointsPerHour = 10;           // 1 ficha a cada 6 minutos de jogo
+
+		// Versão de desenvolvedor: saldo "infinito" para testar a Loja. Ligada SÓ na compilação (Compilar.ps1 define DEV);
+		// o pacote dos jogadores (Empacotar.ps1 / Compilar.ps1 -Release) é compilado sem DEV, e não há arquivo nem opção que ligue isso.
+#if DEV
+		public const bool Dev = true;
+#else
+		public const bool Dev = false;
+#endif
+		public const long DevBalance = 999999999999999L;
 		public const int FirstPlayBonus = 25;          // primeira vez que joga um jogo
 		private const double MinSessionSeconds = 60;   // sessões muito curtas não contam
 		private const double MaxSessionSeconds = 6 * 3600;   // uma sessão conta no máximo 6 h (evita jogo esquecido aberto)
@@ -117,7 +126,7 @@ namespace ArcadeHub
 			Util.AtomicWrite(FilePath, Store.Json().Serialize(new Dictionary<string, object> { { "versao", 1 }, { "entries", entries } }));
 		}
 
-		private static void Append(string kind, int amount, string game, string reference)
+		private static void Append(string kind, long amount, string game, string reference)
 		{
 			List<Dictionary<string, object>> list = Entries();
 			Dictionary<string, object> e = new Dictionary<string, object>();
@@ -133,9 +142,9 @@ namespace ArcadeHub
 			Save();
 		}
 
-		private static int Amount(Dictionary<string, object> e)
+		private static long Amount(Dictionary<string, object> e)
 		{
-			int v; int.TryParse(Util.S(e, "amount"), NumberStyles.Integer, CultureInfo.InvariantCulture, out v); return v;
+			long v; long.TryParse(Util.S(e, "amount"), NumberStyles.Integer, CultureInfo.InvariantCulture, out v); return v;
 		}
 
 		private static int PointsFor(double seconds)
@@ -212,7 +221,7 @@ namespace ArcadeHub
 		}
 
 		// ---------------------------------------------------------------- loja
-		private static int Balance() { return Entries().Sum(e => Amount(e)); }
+		private static long Balance() { return Dev ? DevBalance : Entries().Sum(e => Amount(e)); }
 
 		private static bool Owns(string themeId)
 		{
@@ -241,7 +250,7 @@ namespace ArcadeHub
 					{ "balance", Balance() },
 					{ "earned", list.Where(e => Amount(e) > 0).Sum(e => Amount(e)) },
 					{ "spent", -list.Where(e => Amount(e) < 0).Sum(e => Amount(e)) },
-					{ "tampered", tampered },
+					{ "tampered", tampered }, { "dev", Dev }, { "currency", "Fichas" },
 					{ "rules", new Dictionary<string, object> { { "perHour", PointsPerHour }, { "firstPlay", FirstPlayBonus }, { "maxSessionHours", (int)(MaxSessionSeconds / 3600) } } },
 					{ "active", active },
 					{ "themes", Themes.Select(t => (object)new Dictionary<string, object> { { "id", t.Id }, { "name", t.Name }, { "description", t.Description }, { "console", t.Console }, { "price", t.Price }, { "owned", Owns(t.Id) }, { "active", t.Id == active } }).ToList() },
@@ -257,10 +266,10 @@ namespace ArcadeHub
 				Theme t = Themes.FirstOrDefault(x => x.Id == themeId);
 				if (t == null) throw new ApiException("Tema desconhecido.", 404);
 				if (Owns(themeId)) throw new ApiException("Você já tem este tema.", 400);
-				int bal = Balance();
-				if (bal < t.Price) throw new ApiException("Faltam " + (t.Price - bal) + " pontos para este tema. Jogue mais um pouco!", 400);
-				Append("compra", -t.Price, "", t.Id);
-				Store.Info("Loja: tema " + t.Name + " comprado por " + t.Price + " pontos.");
+				long bal = Balance();
+				if (bal < t.Price) throw new ApiException("Faltam " + (t.Price - bal) + " fichas para este tema. Jogue mais um pouco!", 400);
+				Append("compra", Dev ? 0 : -t.Price, "", t.Id);   // na versão de desenvolvedor a compra não deixa "dívida" no livro
+				Store.Info("Loja: tema " + t.Name + " comprado por " + t.Price + " fichas" + (Dev ? " (versão de desenvolvedor)" : "") + ".");
 			}
 			return State();
 		}

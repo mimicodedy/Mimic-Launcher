@@ -19,7 +19,10 @@ $tmp = Join-Path $env:TEMP ("mimic-pacote-" + [Guid]::NewGuid().ToString('N'))
 $app = Join-Path $tmp 'mimic'
 New-Item -ItemType Directory $app | Out-Null
 try {
-	foreach ($f in 'mimic.exe','mimic.html','Microsoft.Web.WebView2.Core.dll','Microsoft.Web.WebView2.WinForms.dll','WebView2Loader.dll') { Copy-Item (Join-Path $root $f) $app }
+	# o mimic.exe do pacote é compilado de novo AQUI, sem o modo de desenvolvedor (nunca o da pasta, que é a versão de dev)
+	& (Join-Path $src 'Compilar.ps1') -Release -Saida $app
+	if (-not (Test-Path (Join-Path $app 'mimic.exe'))) { throw 'Falha ao compilar a versão dos jogadores.' }
+	foreach ($f in 'mimic.html','Microsoft.Web.WebView2.Core.dll','Microsoft.Web.WebView2.WinForms.dll','WebView2Loader.dll') { Copy-Item (Join-Path $root $f) $app }
 	Copy-Item (Join-Path $root 'assets') (Join-Path $app 'assets') -Recurse
 	# identificadores PÚBLICOS dos apps OAuth (Google/Microsoft) do mimic — veja docs\CLOUD_SETUP.md
 	$oc = Join-Path $root 'oauth-clients.json'
