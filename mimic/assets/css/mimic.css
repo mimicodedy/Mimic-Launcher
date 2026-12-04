@@ -1,0 +1,170 @@
+/* ===== mimic: identidade visual =====
+   Paleta tirada do logo (assets/brand): vermelho da boina e da boca, branco do rosto, carvão do fundo do ícone.
+   Carregado por último: só aparência, não muda nenhum comportamento. */
+:root{
+ --m-red:#d9001b;        /* vermelho da marca (boina, boca, pingos do "i") */
+ --m-red-hi:#f0213b;     /* vermelho de destaque sobre fundo escuro (texto, contorno) */
+ --m-red-deep:#8e0012;   /* sombra do vermelho */
+ --m-red-soft:rgba(217,0,27,.16);
+ --m-ink-0:#08080c;      /* carvão mais fundo (canto do ícone) */
+ --m-ink-1:#0e0e12;      /* fundo do app */
+ --m-ink-2:#19191f;      /* painéis */
+ --m-ink-3:#232329;      /* painéis elevados */
+ --m-ink-4:#35353d;      /* bordas e o topo do gradiente do ícone */
+ --m-paper:#f6f5f2;      /* branco do rosto */
+ --m-mute:#a8a8b1;
+}
+
+/* fundo: carvão do ícone, com um brilho vermelho bem discreto no alto */
+html,body{background:var(--m-ink-1);color:var(--m-paper)}
+.app{--c1:#26262d;--c2:#111115;background:
+ radial-gradient(70% 55% at 6% 0%,rgba(217,0,27,.10),transparent 60%),
+ radial-gradient(110% 85% at 12% 8%,color-mix(in srgb,var(--c1) 88%,transparent),transparent 62%),
+ radial-gradient(80% 70% at 100% 100%,var(--c2),transparent 70%),var(--m-ink-1)}
+::selection{background:var(--m-red);color:#fff}
+
+/* ---------- barra lateral ---------- */
+.app>.top.side{background:linear-gradient(180deg,rgba(25,25,31,.88) 0%,rgba(14,14,18,.8) 60%,rgba(8,8,12,.86) 100%);border-right:1px solid rgba(255,255,255,.06);box-shadow:1px 0 0 rgba(0,0,0,.4)}
+.side .side-logo{width:calc(var(--side-w)*.7);border:0;border-radius:0;margin-bottom:clamp(8px,1.8vh,20px);filter:drop-shadow(0 6px 14px rgba(0,0,0,.55))}
+.side .side-logo img{width:100%;height:auto;display:block}
+.side .sbtn{background:rgba(255,255,255,.06);color:rgba(246,245,242,.7)}
+.side .sbtn:hover{background:rgba(255,255,255,.12);color:#fff}
+.side .sbtn:focus,.side .sbtn:focus-visible{background:rgba(255,255,255,.14);box-shadow:0 0 0 3px #fff,0 0 18px rgba(217,0,27,.45)}
+/* aba ativa: rosto branco, com o pingo vermelho do "i" ao lado */
+.side .tab.on{background:var(--m-paper);color:var(--m-ink-1)}
+.side .tab.on::before{content:"";position:absolute;left:calc(-1 * (var(--side-w) - var(--side-w)*.62) / 2 + 3px);top:50%;width:4px;height:42%;transform:translateY(-50%);border-radius:0 4px 4px 0;background:var(--m-red);box-shadow:0 0 10px rgba(217,0,27,.7)}
+.side .sbtn::after{background:rgba(14,14,18,.95);border:1px solid rgba(255,255,255,.08)}
+/* "Nomes na barra lateral" (padrão): ícone + nome, sem precisar adivinhar o que cada símbolo faz */
+body.side-labels{--side-w:clamp(200px,13vw,224px)}
+body.side-labels .app>.top.side{align-items:stretch;padding-left:10px;padding-right:10px;overflow-y:auto;scrollbar-width:none}
+body.side-labels .app>.top.side::-webkit-scrollbar{display:none}
+body.side-labels .side .side-logo{width:64px;align-self:center}
+body.side-labels .side :is(.tabs,.tools){width:100%;align-items:stretch}
+body.side-labels .side .sbtn{width:100%;height:clamp(36px,4.6vh,44px);border-radius:10px;display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:0 12px}
+body.side-labels .side .sbtn svg,body.side-labels .side .sbtn img{width:20px;height:20px;flex:none}
+body.side-labels .side .sbtn::after{content:attr(data-tip);position:static;transform:none;opacity:1;padding:0;border:0;background:none;box-shadow:none;color:inherit;font:600 14px "Segoe UI",system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+body.side-labels .side .tab.on::before{left:-9px}
+@media(max-width:760px){body.side-labels{--side-w:56px}body.side-labels .side .sbtn::after{display:none}}
+/* Áudio saiu da barra lateral: fica em Configurações > Áudio e na tecla M (o botão continua existindo para o menu rápido) */
+#bSnd{display:none!important}
+.aud-notify{display:flex!important;align-items:center;gap:8px;margin-top:12px;cursor:pointer;font-weight:600}
+.aud-notify input{width:16px;height:16px;min-width:16px;margin:0;flex:none;accent-color:var(--m-red)}
+/* opções no pé das categorias das Configurações */
+.sp-opts{margin-top:auto;padding:14px 6px 4px;border-top:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--m-mute)}
+.sp-opts label{display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;line-height:1.3}
+.sp-opts input[type=checkbox]{width:16px;height:16px;min-width:16px;margin:0;flex:none}
+.settings-page .sp-tab[hidden]{display:none}
+
+/* ---------- cards ---------- */
+.tile:focus,.tile:is(:hover,:focus-visible):focus{box-shadow:0 0 0 .2vw #fff,0 0 0 calc(.2vw + 3px) rgba(217,0,27,.55),0 1.2vh 3vh rgba(0,0,0,.55)}
+.tile.game.feat:focus{box-shadow:0 0 0 .2vw #fff,0 0 0 calc(.2vw + 3px) rgba(217,0,27,.55),0 1.2vh 3vh rgba(0,0,0,.55)}
+.shelf h2{letter-spacing:-.01em}
+/* sem o ponto vermelho antes de cada título (poluía as páginas) */
+
+/* ---------- topo (hero) ---------- */
+.chips b{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.06)}
+.chips .hot{background:var(--m-red-soft);color:#ffc2ca}
+:is(.hero,.gp-summary-tags) .hx-tags b.solid{background:var(--m-paper);color:var(--m-ink-1);border-color:var(--m-paper)}
+:is(.hero,.gp-summary-tags) .hx-tags b.warn{border-color:#ffb020;color:#ffd27a}
+
+/* botão principal: INSTALAR em vermelho mimic, JOGAR em branco com o ▶ vermelho */
+:is(.hero,.gp-port-cta) .steam .cta-main,.hero .cta.cta-main{background:linear-gradient(180deg,var(--m-red-hi),var(--m-red));color:#fff;box-shadow:0 8px 24px rgba(217,0,27,.35)}
+:is(.hero,.gp-port-cta) .steam .cta-drop{background:var(--m-red-deep);border-left-color:rgba(0,0,0,.3);color:#fff}
+:is(.hero,.gp-port-cta) .steam .play .cta-main,:is(.hero,.gp-port-cta) .steam .cta-main.play,.hero .cta.cta-main.play{background:var(--m-paper);color:var(--m-ink-1);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+:is(.hero,.gp-port-cta) .steam .play .cta-main .i,:is(.hero,.gp-port-cta) .steam .cta-main.play .i,.hero .cta.cta-main.play .i{color:var(--m-red)}
+:is(.hero,.gp-port-cta) .steam .play .cta-drop,:is(.hero,.gp-port-cta) .steam .cta-drop.play{background:#d9d8d3;color:var(--m-ink-1);border-left-color:rgba(0,0,0,.15)}
+:is(.hero,.gp-port-cta) .steam .busy .cta-main,:is(.hero,.gp-port-cta) .steam .cta-main.busy{background:linear-gradient(90deg,#3a3a42,#2a2a31);color:#fff;box-shadow:none}
+:is(.hero,.gp-port-cta) .steam .busy .cta-drop{background:#2a2a31}
+:is(.hero,.gp-port-cta) .steam .cta:focus,:is(.hero,.gp-port-cta) .cta-row .cta:focus{box-shadow:0 0 0 3px #fff,0 0 0 6px rgba(217,0,27,.5)}
+:is(.hero,.gp-port-cta) .steam .ico{background:rgba(255,255,255,.1)}
+:is(.hero,.gp-port-cta) .steam .ico.on{color:var(--m-red-hi)}
+.cta{background:var(--m-paper);color:var(--m-ink-1)}
+
+/* ---------- botões, janelas e avisos ---------- */
+.primary{background:var(--m-paper);color:var(--m-ink-1)}
+.primary:is(:hover,:focus-visible){background:#fff;box-shadow:0 0 0 3px rgba(217,0,27,.45)}
+.secondary{background:rgba(255,255,255,.1)}
+.modal{background:linear-gradient(180deg,var(--m-ink-3),var(--m-ink-2));border:1px solid rgba(255,255,255,.07)}
+.modal input,.modal select{background:var(--m-ink-0);border-color:rgba(255,255,255,.1)}
+.modal input:focus,.modal select:focus{outline-color:#fff;border-color:var(--m-red)}
+.modal input[type=checkbox],.modal input[type=radio],input[type=checkbox],input[type=radio],input[type=range],progress{accent-color:var(--m-red)}
+.toast{background:var(--m-paper);color:var(--m-ink-1);border-left:5px solid var(--m-red);box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.settings-page .sp-tab.on{border-left-color:var(--m-red)}
+
+/* barras de rolagem no tom da marca */
+*{scrollbar-color:rgba(255,255,255,.22) transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:8px}
+::-webkit-scrollbar-thumb:hover{background:var(--m-red)}
+
+/* ---------- boas-vindas: rosto + nome ---------- */
+.ob{background:linear-gradient(160deg,#2b2b32 0%,var(--m-ink-2) 45%,var(--m-ink-0) 100%);border-color:rgba(255,255,255,.08)}
+.ob-logo{display:flex;flex-direction:column;align-items:center;gap:14px;margin:0 auto 10px;font-size:0}
+.ob-logo .ob-face{width:clamp(96px,12vh,140px);height:auto;filter:drop-shadow(0 12px 28px rgba(0,0,0,.6))}
+.ob-logo .ob-name{width:clamp(150px,18vw,220px);height:auto}
+.ob-dots i.on{background:var(--m-red)}
+
+/* ---------- tela principal sem o painel de cima (.app.no-hero) ----------
+   As ações (instalar, jogar, versões…) ficam na página de cada jogo; a tela principal é só a grade de jogos,
+   de cima até embaixo. Sem o fundo de imagens grandes e sem redesenhar o painel a cada card: mais leve. */
+.app.no-hero>.hero,.app.no-hero>.hero-bg{display:none!important}
+.app.no-hero{background:radial-gradient(70% 55% at 6% 0%,rgba(217,0,27,.08),transparent 60%),var(--m-ink-1);transition:none}
+.app.no-hero>.ctx-bar{position:relative;top:auto;right:auto;max-width:none;flex:0 0 auto;justify-content:flex-start;
+ margin:clamp(18px,3.2vh,40px) var(--gutter) clamp(6px,1.2vh,14px);padding-right:clamp(90px,8vw,150px)}   /* folga para o relógio */
+.app.no-hero>.ctx-bar[hidden]{display:none}
+/* sem encaixe obrigatório: o teclado/controle já alinham a fileira e a roda tem a própria rolagem suave (o encaixe brigava com as duas) */
+.app.no-hero>.shelves{padding-top:clamp(14px,2.6vh,34px);scroll-snap-type:none}
+.app.no-hero:has(>.ctx-bar:not([hidden]))>.shelves{padding-top:0}
+/* ---------- Avisos em cartão (canto de cima, estilo console) ---------- */
+#toast{display:none!important}
+.m-toasts{position:fixed;left:calc(var(--side-w,72px) + clamp(14px,1.6vw,28px));top:clamp(14px,2.4vh,30px);z-index:9000;display:flex;flex-direction:column;gap:10px;pointer-events:none;width:min(440px,calc(100vw - 32px))}
+.m-toast{pointer-events:auto;cursor:default;display:flex;align-items:stretch;min-height:64px;border-radius:4px;overflow:hidden;
+ background:linear-gradient(180deg,rgba(38,38,46,.94),rgba(22,22,28,.94));border:1px solid rgba(255,255,255,.1);box-shadow:0 12px 34px rgba(0,0,0,.55);
+ -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--m-paper);
+ opacity:0;transform:translateX(-24px);transition:opacity .28s ease,transform .38s cubic-bezier(.2,.8,.3,1)}
+.m-toast.show{opacity:1;transform:none}
+.m-toast.out{opacity:0;transform:translateX(-24px)}
+.m-toast .mt-ic{flex:0 0 64px;display:grid;place-items:center;font-size:26px;font-weight:900;background:rgba(255,255,255,.06);border-right:1px solid rgba(255,255,255,.08)}
+.m-toast .mt-ic img{width:42px;height:42px}
+.m-toast.ok .mt-ic{color:#3ddc84}.m-toast.bad .mt-ic{background:var(--m-red);color:#fff}.m-toast.cloud .mt-ic{color:#8ec5ff}.m-toast.trophy .mt-ic{font-size:24px}.m-toast.shot .mt-ic{color:#fff}
+.m-toast .mt-tx{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:10px 16px;font:500 14px/1.35 "Segoe UI",system-ui,sans-serif;min-width:0}
+.m-toast .mt-tx b{font-size:12px;font-weight:700;letter-spacing:.04em;color:rgba(246,245,242,.6);text-transform:uppercase}
+.m-toast .mt-tx span{overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){.m-toast{transition:opacity .2s}}
+
+/* Biblioteca: "Escanear jogos" sempre à vista, no canto direito da barra, no vermelho da marca */
+.ctx-bar.cta-line .ib.lb-scan{margin-left:clamp(8px,1.4vw,24px);background:linear-gradient(180deg,var(--m-red-hi),var(--m-red));color:#fff;border-color:transparent}
+.ctx-bar.cta-line .ib.lb-scan:is(:hover,:focus,:focus-visible){background:linear-gradient(180deg,#ff3a52,var(--m-red-hi))}
+
+/* Adicionar à biblioteca: núcleo ideal do RetroArch em cada pasta */
+.lib-folder.has-core{grid-template-columns:auto minmax(0,1fr) minmax(150px,24%) minmax(170px,28%)}
+.lib-folder .lib-why{display:block;font-size:11.5px;font-weight:400;color:#8fd9a8;margin-top:2px}
+
+/* ---------- Configuração guiada dos consoles (aba Emuladores) ---------- */
+.gs-wrap{margin:0 var(--gutter) clamp(18px,3vh,36px)}
+.gs-head{display:flex;align-items:baseline;gap:14px;margin:0 0 12px}
+.gs-head h2{margin:0;font-size:clamp(18px,1.5vw,26px)}
+.gs-head p{margin:0;color:var(--m-mute);font-size:14px}
+.gs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.gs-card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:12px;background:var(--m-ink-2);border:1px solid rgba(255,255,255,.07);transition:transform .15s ease,border-color .15s ease}
+.gs-card:is(:hover,:focus,:focus-visible){border-color:#fff;transform:translateY(-2px);box-shadow:0 0 0 3px rgba(217,0,27,.45)}
+.gs-card .gs-name{font-weight:800;font-size:15px;color:var(--m-paper)}
+.gs-card .gs-st{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--m-mute)}
+.gs-card .gs-st i{width:9px;height:9px;border-radius:50%;flex:none;background:#777}
+.gs-card.ok .gs-st i{background:#3ddc84}.gs-card.warn .gs-st i{background:#ffb020}.gs-card.miss .gs-st i{background:var(--m-red)}
+.gs-card .gs-sub{font-size:12px;color:rgba(246,245,242,.55)}
+.gs-modal{width:min(820px,94vw);max-width:none}
+.gs-steps{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.gs-step{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;background:var(--m-ink-0);border:1px solid rgba(255,255,255,.07)}
+.gs-step .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:rgba(255,255,255,.1)}
+.gs-step.done .n{background:#3ddc84;color:#0b2416}
+.gs-step.todo .n{background:var(--m-red);color:#fff}
+.gs-step .tt{font-weight:700}
+.gs-step .ds{font-size:12.5px;color:var(--m-mute);overflow-wrap:anywhere}   /* quebra só caminhos longos, não palavras no meio */
+.gs-step button{white-space:nowrap}
+.gs-step .gs-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;max-width:360px}
+.gs-help{margin-top:8px;font-size:12.5px}
+.gs-help summary{cursor:pointer;font-weight:700;color:var(--m-paper)}
+.gs-help ol{margin:6px 0 0;padding-left:18px;color:var(--m-mute);line-height:1.5}
+.gs-help li{margin:3px 0}
+.gs-step:not(.done):not(.todo){opacity:.55}
+.gs-pick label{display:flex;flex-direction:column;gap:6px;font-weight:700}

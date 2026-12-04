@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0e0e12">
+<link rel="icon" href="assets/brand/mimic-icone.svg" type="image/svg+xml">
+<title>mimic</title>
+<link rel="stylesheet" href="assets/css/hub.css">
+</head>
+</head>
+<body>
+<div class="app no-hero" id="app">
+  <div class="hero-bg" id="heroBg" aria-hidden="true"><img class="snap" id="bgSnapA" alt=""><img class="snap" id="bgSnapB" alt=""><div class="glow"></div><div class="shade"></div><img class="art" id="bgArt" alt=""></div>
+  <!-- Barra lateral: as abas e as ferramentas viraram símbolos (o nome aparece ao focar/passar o mouse) -->
+  <header class="top side" id="sideNav">
+    <div class="side-logo" aria-hidden="true"><img src="assets/brand/mimic-rosto.svg" alt="" decoding="async"></div>
+    <nav class="tabs" role="tablist" aria-label="Seções">
+      <button class="tab sbtn" type="button" role="tab" data-nav="1" data-tab="home" aria-label="Início" data-tip="Início"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button>
+      <button class="tab sbtn" type="button" role="tab" data-nav="1" data-tab="games" aria-label="Biblioteca" data-tip="Biblioteca"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button>
+      <button class="tab sbtn" type="button" role="tab" data-nav="1" data-tab="systems" aria-label="Sistemas" data-tip="Sistemas"><svg viewBox="0 0 24 24"><path d="M6 8h12a4 4 0 0 1 4 4v1a4 4 0 0 1-7 2.6l-.6-.6H9.6l-.6.6A4 4 0 0 1 2 13v-1a4 4 0 0 1 4-4z"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r=".9"/><circle cx="18" cy="13.5" r=".9"/></svg></button>
+      <button class="tab sbtn" type="button" role="tab" data-nav="1" data-tab="ports" aria-label="Ports" data-tip="Ports"><svg viewBox="0 0 24 24"><path d="M9 3h4v3a2 2 0 1 0 4 0V3h4v6h-3a2 2 0 1 0 0 4h3v8h-6v-3a2 2 0 1 0-4 0v3H3v-6h3a2 2 0 1 0 0-4H3V3z"/></svg></button>
+      <button class="tab sbtn" type="button" role="tab" data-nav="1" data-tab="retro" aria-label="Emulação" data-tip="Emulação"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M7 10h3M8.5 8.5v3"/><circle cx="15" cy="9" r=".9"/><circle cx="17" cy="11" r=".9"/></svg></button>
+    </nav>
+    <div class="tools">
+      <button class="ibtn sbtn" id="bSearch" type="button" data-nav="1" aria-label="Buscar" data-tip="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></button>
+      <button class="ibtn sbtn" id="bAdd" type="button" data-nav="1" aria-label="Adicionar jogos" data-tip="Adicionar jogos"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button class="ibtn sbtn" id="bSnd" type="button" data-nav="1" aria-label="Áudio" data-tip="Áudio"></button>
+      <button class="ibtn sbtn" id="bCfg" type="button" data-nav="1" aria-label="Configurações" data-tip="Configurações"><svg viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
+      <span id="padState" title="Entrada atual"></span>
+    </div>
+  </header>
+  <div class="clock" id="clock"></div>
+  <div class="winctl" id="winctl" hidden>
+    <button type="button" data-win="min" aria-label="Minimizar" title="Minimizar"><svg viewBox="0 0 12 12"><path d="M2 6.5h8"/></svg></button>
+    <button type="button" data-win="toggle" aria-label="Modo janela" title="Modo janela (F11)"><svg viewBox="0 0 12 12"><rect x="2" y="2" width="8" height="8" rx="1"/></svg></button>
+    <button type="button" data-win="close" class="x" aria-label="Fechar" title="Fechar"><svg viewBox="0 0 12 12"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg></button>
+  </div>
+  <section class="hero" id="hero" aria-live="polite"></section>
+<div class="ctx-bar" id="ctxBar" hidden></div>
+  <div class="shelves" id="shelves"></div>
+  <footer class="hints" id="hints"></footer>
+</div>
+
+<div class="modal-backdrop" id="settingsModal">
+  <div class="modal">
+    <h2>Configurações</h2>
+    <div class="library-scan"><h3 style="margin:0 0 4px;font-size:15px">Biblioteca</h3><p>O mimic troca nomes de arquivo (como “mslug3”) pelo título real do jogo e procura a capa. Os arquivos no disco não são alterados.</p><button class="secondary" id="smartRescan" type="button">Reconhecer nomes e capas agora</button><p id="smartStatus" role="status"></p></div>
+    <div class="library-scan" id="scanRemoveBox"><h3 style="margin:0 0 4px;font-size:15px">Biblioteca: retirar jogos escaneados</h3><p>Tira da biblioteca os jogos que vieram do escaneamento de pastas. Os arquivos no disco não são apagados: dá para escanear de novo quando quiser.</p><label for="scanRemoveSystem">Quais jogos</label><select id="scanRemoveSystem"></select><button class="secondary danger" id="scanRemoveBtn" type="button">Retirar da biblioteca</button><p id="scanRemoveStatus" role="status"></p></div>
+    <div class="library-scan"><h3 style="margin:0 0 4px;font-size:15px">Emuladores</h3><p>Onde ficam os emuladores e as pastas de jogos de cada sistema, e quais jogos cada um abre.</p><button class="secondary" id="openEmus" type="button">Ver emuladores e pastas</button></div>
+    <div class="library-scan"><h3 style="margin:0 0 4px;font-size:15px">Formato das capas</h3><p>Cada console tem o formato da sua caixa. No Automático o mimic mede as capas e se ajusta sozinho; escolha outro se alguma ficar cortada ou com sobra.</p><label for="shapeSystem">Sistema</label><select id="shapeSystem"></select><label for="shapeValue">Formato</label><select id="shapeValue"></select><p class="bridge-help" id="shapeInfo"></p></div>
+    <div class="library-scan audio-box"><h3>Áudio</h3><label for="audMode">Modo</label><select id="audMode"><option value="all">Música e efeitos</option><option value="sfx">Só efeitos</option><option value="off">Mudo</option></select><label for="audPack">Pacote de som</label><select id="audPack"><option value="classic">Clássico (padrão)</option><option value="mimic">mimic · Cabaré</option></select><label for="audMusic">Volume da música</label><input type="range" id="audMusic" min="0" max="100"><label for="audSfx">Volume dos efeitos</label><input type="range" id="audSfx" min="0" max="100"><label class="aud-notify"><input type="checkbox" id="audNotify" checked> Som nos avisos (ex.: download concluído)</label><p class="bridge-help">Atalho: tecla M alterna entre música+efeitos, só efeitos e mudo. A música pausa sozinha quando você abre um jogo ou outro programa.</p></div>
+    <details class="local-bridge-config" id="launcherAdvanced"><summary>Avançado: frontend próprio por sistema</summary><p class="bridge-help">Só para quem tem uma página ou programa próprio para abrir no lugar do emulador. Deixe em branco para usar o emulador configurado.</p>
+    <label for="systemSelect">Sistema</label><select id="systemSelect"></select>
+    <label for="launchUrl">URL / rota de inicialização</label><input id="launchUrl" placeholder="Ex.: ./ps3/index.html ou http://localhost:8080"></details>
+    <div class="modal-actions"><button class="secondary" id="cancelSettings">Cancelar</button><button class="primary" id="saveSettings">Salvar configuração</button></div>
+  </div>
+</div>
+<div class="modal-backdrop" id="quickMenu">
+  <div class="modal quick-menu" role="dialog" aria-label="Menu rápido">
+    <h2>Menu</h2>
+    <div class="qm-grid">
+      <button class="secondary" type="button" data-qm="home">⌂ Início</button>
+      <button class="secondary" type="button" data-qm="games">▦ Biblioteca</button>
+      <button class="secondary" type="button" data-qm="systems">◫ Sistemas</button>
+      <button class="secondary" type="button" data-qm="ports">🧩 Ports</button>
+      <button class="secondary" type="button" data-qm="retro">🕹 Emulação</button>
+      <button class="secondary" type="button" data-qm="profile">👤 Perfil</button>
+      <button class="secondary" type="button" data-qm="gallery">🖼 Galeria</button>
+      <button class="secondary" type="button" data-qm="cloud">☁ Mimic Cloud</button>
+      <button class="secondary" type="button" data-qm="search">⌕ Buscar</button>
+      <button class="secondary" type="button" data-qm="add">＋ Adicionar jogos</button>
+      <button class="secondary" type="button" data-qm="sound">🔊 Som</button>
+      <button class="secondary" type="button" data-qm="emus">🛠 Emuladores instalados</button>
+      <button class="secondary" type="button" data-qm="notes">🔔 Notificações</button>
+      <button class="secondary" type="button" data-qm="settings">⚙ Configurações</button>
+      <button class="secondary" type="button" data-qm="close">Fechar</button>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop" id="emulatorModal">
+  <div class="modal">
+    <h2>Configurar emulador</h2>
+    <p>Diga onde o emulador está instalado e onde ficam os jogos. Os sistemas já vêm do próprio emulador: o mimic separa cada jogo no sistema certo sozinho.</p>
+    <label for="emulatorSelect">Emulador</label><select id="emulatorSelect"></select>
+    <p class="emu-systems" id="emulatorSystems"></p>
+    <label for="localEmulatorExe">1. Programa do emulador (.exe)</label>
+    <div class="path-row"><input id="localEmulatorExe" placeholder="C:\Emuladores\PCSX2\pcsx2-qt.exe"><button class="secondary" id="browseEmulatorExe" type="button">Procurar…</button></div>
+    <label for="localGamesFolder">2. Pasta dos jogos</label>
+    <div class="path-row"><input id="localGamesFolder" placeholder="D:\Jogos\PS2"><button class="secondary" id="browseGamesFolder" type="button">Procurar…</button></div>
+    <div class="library-scan"><div class="library-scan-actions"><button class="secondary" id="scanLibrary" type="button">Escolher pasta e escanear</button><button class="secondary" id="rescanLibrary" type="button" hidden>Escanear de novo</button><button class="secondary danger" id="wipeScanned" type="button" hidden>Apagar jogos escaneados</button></div><p id="libraryScanStatus" role="status">Escolha a pasta principal; o mimic separa os jogos por sistema sozinho. Os arquivos não são alterados.</p></div>
+    <p class="library-formats" id="emulatorFormatGuide"></p>
+    <details class="local-bridge-config"><summary>Opções avançadas</summary><p class="bridge-help">Só precisa mexer aqui para ajustar um sistema específico do emulador (por exemplo, o núcleo do RetroArch) ou para usar um runtime web.</p><label for="emulatorPlatformSelect">Ajustar para o sistema</label><select id="emulatorPlatformSelect"></select><label for="localArgs">Argumentos de inicialização</label><input id="localArgs" placeholder="Ex.: -fullscreen -- {game}"><small>Use {game} no lugar do arquivo selecionado. Esses argumentos variam por emulador.</small><label for="emulatorUrl">URL / rota do runtime web (opcional)</label><input id="emulatorUrl" placeholder="Ex.: ./runtimes/ps2/index.html ou http://localhost:8080"><label for="localBridgeToken">Token da ponte local</label><input id="localBridgeToken" type="password" autocomplete="off" placeholder="A ponte preenche este campo automaticamente"><small>A ponte local vem dentro do mimic.exe: abra o mimic por ele para escolher pastas e programas.</small></details>
+    <div class="modal-actions"><button class="secondary" id="cancelEmulator">Cancelar</button><button class="primary" id="saveEmulator">Salvar</button></div>
+  </div>
+</div>
+<div class="modal-backdrop" id="addModal">
+   <div class="modal">
+     <h2>Adicionar à biblioteca</h2>
+     <p>O que você quer adicionar?</p>
+     <div class="add-choices" id="addModeTabs" role="tablist" aria-label="Tipo de inclusão">
+       <button class="choice on" type="button" role="tab" aria-selected="true" data-add-mode="emulator"><b>Jogos de um emulador</b><span>Escolha o emulador e a pasta. Os sistemas são separados automaticamente.</span></button>
+       <button class="choice" type="button" role="tab" aria-selected="false" data-add-mode="rom"><b>Arquivos ou programas avulsos</b><span>ROMs, ISOs ou executáveis (PC e ports) de um sistema específico.</span></button>
+     </div>
+     <section id="addEmulatorPanel">
+       <label for="addEmulatorSelect">Emulador</label><select id="addEmulatorSelect"></select>
+       <p class="emu-systems" id="addEmulatorSystems"></p>
+       <div class="library-scan library-scan-actions"><button class="primary" id="addEmulatorFolderButton" type="button">Escolher a pasta dos jogos</button><button class="secondary" id="addEmulatorConfigureButton" type="button">Configurar o programa do emulador (.exe)</button></div>
+       <p class="emu-state" id="addEmulatorState"></p>
+     </section>
+     <section id="addRomPanel" hidden>
+       <label for="addSystemSelect">Sistema</label><select id="addSystemSelect"></select>
+       <div class="library-scan library-scan-actions"><button class="secondary" id="addFolderButton" type="button">Escolher pasta de jogos</button><button class="secondary" id="addFilesButton" type="button">Escolher arquivos</button><button class="secondary" id="addExecutableButton" type="button">Escolher executável / port</button></div>
+     </section>
+     <p id="addStatus" role="status"></p>
+     <div class="modal-actions"><button class="secondary" id="cancelAdd">Fechar</button></div>
+   </div>
+ </div>
+<div class="modal-backdrop" id="launchChoiceModal">
+ <div class="modal"><h2>Como deseja abrir?</h2><p id="launchChoiceHelp">Este jogo tem mais de uma opção disponível.</p><div id="launchChoiceOptions" class="library-scan library-scan-actions"></div><div class="modal-actions"><button class="secondary" id="cancelLaunchChoice">Cancelar</button></div></div>
+</div>
+<div class="modal-backdrop" id="coreChoiceModal">
+ <div class="modal" role="dialog" aria-modal="true" aria-labelledby="coreChoiceTitle" style="max-width:560px;max-height:88vh;overflow-y:auto">
+  <h2 id="coreChoiceTitle">Escolher núcleo do RetroArch</h2>
+  <p id="coreChoiceHelp">Selecione um núcleo instalado para abrir o jogo.</p>
+  <div id="coreChoiceStatus" class="bridge-help" role="status" aria-live="polite"></div>
+  <div id="coreChoiceOptions" class="library-scan library-scan-actions" style="display:flex;flex-direction:column;align-items:stretch;gap:8px;max-height:40vh;overflow-y:auto"></div>
+  <label style="display:flex;gap:10px;align-items:center;margin:12px 0"><input id="coreChoiceRemember" type="checkbox" style="width:18px;height:18px"> Lembrar este núcleo para este jogo</label>
+  <label style="display:flex;gap:10px;align-items:center;margin:12px 0"><input id="coreChoiceDiagnostic" type="checkbox" style="width:18px;height:18px"> Gerar log de diagnóstico nesta tentativa</label>
+  <div class="modal-actions"><button class="secondary" type="button" id="cancelCoreChoice">Cancelar</button></div>
+ </div>
+</div>
+<div class="modal-backdrop" id="gameActionsModal">
+ <div class="modal"><h2>Opções do jogo</h2><p id="gameActionsTitle"></p><p>Remover da biblioteca não apaga o arquivo do computador.</p>
+ <div id="gameEditBox" class="lib-edit" hidden>
+  <label for="gameEditTitle">Nome do jogo</label>
+  <input id="gameEditTitle" type="text" maxlength="200" autocomplete="off">
+  <div class="lib-edit-row"><button class="secondary" id="gameEditSearch" type="button">Buscar nome oficial (.dat)</button><button class="secondary" id="gameEditCover" type="button">Escolher capa…</button></div>
+  <div id="gameEditResults" class="lib-edit-results"></div>
+  <p id="gameEditStatus" role="status"></p>
+ </div>
+ <div class="modal-actions"><button class="secondary" id="gameCoreAction" type="button" hidden>Escolher núcleo…</button><button class="secondary" id="gameEditSave" type="button" hidden>Salvar nome</button><button class="secondary" id="cancelGameActions" type="button">Cancelar</button><button class="primary" id="deleteGameAction" type="button">Excluir da biblioteca</button></div></div>
+</div>
+
+<div class="modal-backdrop" id="libModal">
+  <div class="modal lib-modal">
+    <h2>Adicionar à biblioteca</h2>
+    <p>Escolha o que quer adicionar. Os sistemas são definidos por você, a partir das subpastas da sua pasta de ROMs.</p>
+    <div class="tabs lib-tabs" id="libTabs" role="tablist">
+      <button class="tab on" type="button" data-lib-tab="emu">Emulador + pasta de ROMs</button>
+      <button class="tab" type="button" data-lib-tab="port">Port / executável</button>
+    </div>
+    <section id="libEmuPanel">
+      <ol class="lib-steps">
+        <li><h3>1. Emulador</h3>
+          <div class="lib-row"><select id="libEmulator" aria-label="Emulador"></select></div>
+          <div class="lib-row"><input id="libExe" readonly placeholder="Executável do emulador (.exe)"><button class="secondary" id="libPickExe" type="button">Procurar…</button></div>
+          <small>Ex.: C:\RetroArch-Win64\retroarch.exe. É ele que abre os jogos.</small></li>
+        <li><h3>2. Pasta das ROMs</h3>
+          <div class="lib-row"><input id="libRoot" readonly placeholder="Pasta que contém uma subpasta por sistema"><button class="secondary" id="libPickRoot" type="button">Escolher pasta…</button></div>
+          <small>Ex.: C:\RetroArch-Win64\Roms. Cada subpasta (SNES, CPS1, NEOGEO…) vira um sistema.</small></li>
+        <li id="libFoldersBox" hidden><h3>3. Confirme o sistema de cada pasta</h3>
+          <div id="libFolders"></div>
+          <label style="display:flex;gap:10px;align-items:center;margin:12px 0 0"><input type="checkbox" id="libOnline" checked style="width:20px;height:20px;padding:0"> Buscar nomes e capas online quando faltar o .dat</label>
+          <div class="lib-row"><input id="libDatDir" readonly placeholder="Pasta de arquivos .dat (opcional)"><button class="secondary" id="libPickDat" type="button">Escolher…</button></div>
+          <small>Os arquivos .dat encontrados nas pastas são usados automaticamente para dar o nome correto aos jogos e achar as capas. Os arquivos originais não são alterados ou renomeados.</small></li>
+      </ol>
+      <div class="lib-saved" id="libSaved"></div>
+    </section>
+    <section id="libPortPanel" hidden>
+      <div class="library-scan"><label for="libPortSystem">Para qual sistema é este port?</label><select id="libPortSystem"></select>
+        <div class="library-scan-actions" style="margin-top:12px"><button class="secondary" id="libPickPort" type="button">Escolher executável…</button><button class="primary" id="libOpenPorts" type="button">Central de Ports (instalar do GitHub)…</button></div></div>
+    </section>
+    <p id="libStatus" role="status"></p>
+    <progress id="libProgress" max="100" value="0" hidden></progress>
+    <div id="libReview"></div>
+    <div class="modal-actions"><button class="secondary" id="libCancelImport" type="button" hidden>Cancelar importação</button><button class="secondary" id="libClose" type="button">Fechar</button><button class="primary" id="libImport" type="button" disabled>Importar jogos</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="search" id="search" hidden role="dialog" aria-label="Buscar"><div class="s-in ph" id="sIn"><span id="sText"></span></div><div class="osk" id="osk"></div><div class="s-res" id="sRes"></div></div>
+
+
+<div id="ps2Shell" aria-hidden="true">
+  <iframe id="ps2Frame" title="Torre Azul · PlayStation 2" allow="autoplay; fullscreen" tabindex="0"></iframe>
+</div>
+<div id="ps2Portal" aria-hidden="true">
+  <div id="ps2PortalCard">
+    <div class="portal-card-content">
+      <div class="portal-card-top"><span class="portal-symbol">◈</span><span class="portal-gen">6ª GERAÇÃO</span></div>
+      <div><div class="portal-name">Torre Azul</div><div class="portal-sub">PlayStation 2 · Frontend integrado</div></div>
+    </div>
+    <div class="portal-edge"></div><div class="portal-dark"></div>
+  </div>
+  <div id="ps2Curtain"></div><div id="ps2PortalStatus" role="status" aria-live="polite">Preparando o sistema</div>
+</div>
+
+<div id="ps1Shell" aria-hidden="true"><iframe id="ps1Frame" title="Estante 32 Bits · PlayStation" allow="autoplay; fullscreen; gamepad" tabindex="0"></iframe></div>
+<div id="ps3Shell" aria-hidden="true"><iframe id="ps3Frame" title="PS3 · Nostalgia OS" allow="autoplay; fullscreen" tabindex="0"></iframe></div>
+<div id="ps3Portal" aria-hidden="true">
+  <div id="ps3PortalCard">
+    <div class="portal-card-content">
+      <div class="portal-card-top"><span class="portal-symbol">◈</span><span class="portal-gen">7ª GERAÇÃO</span></div>
+      <div><div class="portal-name">PlayStation 3</div><div class="portal-sub">Seu universo de jogos</div></div>
+    </div><div class="portal-edge"></div><div class="portal-dark"></div>
+  </div>
+  <div id="ps3Curtain"></div><div id="ps3PortalStatus" role="status" aria-live="polite">Preparando o sistema</div>
+</div>
+
+<script src="assets/js/0-icones.js"></script>
+<script src="assets/js/0-idioma.js"></script>
+<script src="assets/js/1-armazenamento.js"></script>
+<script src="assets/js/2a-nucleo.js"></script>
+<script src="assets/js/2b-fronts-e-visual.js"></script>
+<script src="assets/js/2c-retroarch-e-biblioteca.js"></script>
+<script src="assets/js/2d-config-audio-limpeza.js"></script>
+
+<link rel="stylesheet" href="assets/css/extras.css">
+<link rel="stylesheet" href="assets/css/busca.css">
+<link rel="stylesheet" href="assets/css/mimic.css">
+<link rel="stylesheet" href="assets/css/mimic-nuvem.css">
+<script src="assets/js/3-extras.js"></script>
+<script src="assets/js/3b-emulacao.js"></script>
+<script src="assets/js/3c-busca.js"></script>
+<script src="assets/js/3e-consoles.js"></script>
+<script src="assets/js/4-mimic-nuvem.js"></script>
+<script src="assets/js/5-integracoes.js"></script>
+<script src="assets/js/6-boas-vindas.js"></script>
+<script src="assets/js/7-navegacao.js"></script>
+<script src="assets/js/8-suavidade.js"></script>
+<script src="assets/js/9-sessao.js"></script>
+</body>
+</html>
+
+

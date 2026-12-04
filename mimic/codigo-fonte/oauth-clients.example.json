@@ -1,0 +1,7 @@
+{
+  "_leia": "Copie este arquivo para a pasta do mimic.exe com o nome oauth-clients.json e preencha com os IDs PÚBLICOS do app registrado no Google Cloud pelo desenvolvedor (docs/CLOUD_SETUP.md). Apps desktop são clientes públicos: nada aqui é segredo de servidor. Nunca coloque chaves de service account ou segredos de apps web aqui.",
+  "google": {
+    "client_id": "",
+    "client_secret": ""
+  }
+}

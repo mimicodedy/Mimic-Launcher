@@ -1,0 +1,24 @@
+# --- chaves e dados pessoais: nunca vão para o GitHub ---
+mimic/oauth-clients.json
+mimic/Dados/
+mimic/portatil.txt
+
+# --- conteúdo do jogador (jogos, emuladores, downloads) ---
+mimic/emuladores/
+mimic/jogos/
+mimic/downloads/
+
+# --- gerados na compilação / instalador (vão como arquivos das Releases, não no código) ---
+mimic/mimic.exe
+mimic/*.exe
+*.part
+
+# --- arquivos grandes e cópias locais ---
+/Catálogo-API.html
+/Catálogo-API.html.html
+/*.html
+_restore-points/
+
+# --- lixo do Windows ---
+Thumbs.db
+desktop.ini

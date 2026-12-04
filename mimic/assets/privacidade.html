@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacidade do mimic</title>
+<style>
+ :root{--ink:#16161b;--mute:#5c5c66;--red:#c00018;--line:#e4e2dc;--bg:#faf9f6}
+ @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ink:#f6f5f2;--mute:#a8a8b1;--red:#f0213b;--line:#2c2c33;--bg:#121216}}
+ :root[data-theme="dark"]{--ink:#f6f5f2;--mute:#a8a8b1;--red:#f0213b;--line:#2c2c33;--bg:#121216}
+ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Segoe UI",system-ui,sans-serif}
+ main{max-width:760px;margin:0 auto;padding:28px 18px 48px}
+ h1{font-size:26px;margin:0 0 4px;letter-spacing:-.01em}
+ h2{font-size:17px;margin:28px 0 6px;padding-top:14px;border-top:1px solid var(--line)}
+ h2::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:middle}
+ .sub{color:var(--mute);margin:0 0 18px}
+ code{font-family:Consolas,monospace;font-size:13px;background:rgba(127,127,127,.12);padding:1px 5px;border-radius:4px}
+ table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+ td,th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+ th{color:var(--mute);font-weight:600}
+ .note{color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1>Privacidade do mimic</h1>
+<p class="sub">Versão inicial · novembro de 2026. Este texto descreve como o programa funciona de fato. Ele não é uma avaliação jurídica e pode precisar de revisão antes de uma publicação ampla.</p>
+
+<h2>Em resumo</h2>
+<ul>
+ <li>O mimic <b>não tem servidor próprio</b> nem banco de dados central. Ele roda no seu PC.</li>
+ <li>Se você entrar com Google, os seus dados do mimic ficam <b>na sua própria conta</b> do Google Drive, numa área reservada ao app, usando a sua cota de armazenamento.</li>
+ <li>O mimic <b>nunca pede nem guarda a sua senha</b>: o login acontece no site oficial do Google, no seu navegador.</li>
+ <li>Você pode usar tudo como <b>convidado</b>: nada sai do seu PC.</li>
+</ul>
+
+<h2>O que o mimic acessa</h2>
+<table>
+ <tr><th>Permissão</th><th>Para quê</th></tr>
+ <tr><td><code>openid</code>, <code>email</code>, <code>profile</code></td><td>Saber qual conta entrou (um identificador estável do provedor), mostrar seu nome e e-mail na tela de conta. O e-mail não é usado como identificador.</td></tr>
+ <tr><td>Google: <code>drive.appdata</code></td><td>Ler e gravar só na área oculta do mimic no seu Google Drive. O mimic não vê seus outros arquivos.</td></tr>
+ <tr><td>Google: <code>drive.file</code> (opcional)</td><td>Só se você pedir para exportar screenshots para uma pasta visível do Drive. Dá acesso apenas aos arquivos que o próprio mimic criar.</td></tr>
+</table>
+<p class="note">O mimic não pede acesso irrestrito ao seu Google Drive.</p>
+
+<h2>O que é guardado e onde</h2>
+<table>
+ <tr><th>Dado</th><th>Neste PC</th><th>Na sua conta (se você entrar)</th></tr>
+ <tr><td>Saves dos jogos (pacotes com conferência SHA-256)</td><td>Sim, com backups</td><td>Sim, com versões anteriores</td></tr>
+ <tr><td>Screenshots</td><td>Sim (Imagens\ArcadeHub)</td><td>Só se você ligar o envio ou mandar enviar</td></tr>
+ <tr><td>Perfil (nickname, bio, avatar, faixa)</td><td>Sim</td><td>Sim</td></tr>
+ <tr><td>Biblioteca (favoritos, coleções, nomes dos jogos)</td><td>Sim</td><td>Sim, sem caminhos de pastas do seu PC</td></tr>
+ <tr><td>Tempo de jogo</td><td>Sim</td><td>Sim, um arquivo por PC</td></tr>
+ <tr><td>Nome deste PC e versão do mimic</td><td>Sim</td><td>Sim, para listar seus dispositivos</td></tr>
+ <tr><td>Chaves de acesso (tokens)</td><td>Sim, cifradas pelo Windows (DPAPI) e só abertas pelo seu usuário</td><td>Nunca</td></tr>
+</table>
+<p>Nível e XP são calculados a partir do seu tempo de jogo e ficam no seu ambiente. Não existe ranking nem perfil público.</p>
+
+<h2>Comunicação pela internet</h2>
+<p>Quando você está conectado, o mimic conversa diretamente com as APIs oficiais do Google (<code>googleapis.com</code>), sempre por HTTPS. Também consulta catálogos públicos (capas, ports, emuladores) como já fazia antes. O mimic não envia telemetria.</p>
+<p>Os dados ficam sujeitos às políticas e cotas do seu provedor. A criptografia em trânsito e em repouso é a do provedor; o mimic <b>não</b> aplica criptografia de ponta a ponta própria sobre os seus saves.</p>
+
+<h2>Como desconectar, revogar e excluir</h2>
+<ul>
+ <li><b>Desconectar</b> (Mimic Cloud › Desconectar): apaga a chave de acesso deste PC. Seus dados continuam na nuvem e no PC.</li>
+ <li><b>Revogar</b>: no Google, use “Desconectar e revogar acesso” ou <code>myaccount.google.com/permissions</code>.</li>
+ <li><b>Excluir os dados do mimic na nuvem</b> (Mimic Cloud › Excluir…): apaga a área do mimic na sua conta, com confirmação. Os arquivos deste PC continuam.</li>
+ <li><b>Exportar</b> (Mimic Cloud › Exportar dados): gera um .zip com perfil, preferências, estado de sincronização e backups de save.</li>
+ <li>Os dados locais ficam em <code>%AppData%\ArcadeHub</code> (ou na pasta <code>Dados</code> da versão portátil) e podem ser apagados por você.</li>
+</ul>
+
+<h2>Contato</h2>
+<p class="note">Preencha aqui o contato do desenvolvedor antes de publicar o app (exigido pela tela de consentimento do Google).</p>
+</main>
+</body>
+</html>
