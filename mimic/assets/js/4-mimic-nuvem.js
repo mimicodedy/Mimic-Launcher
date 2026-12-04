@@ -29,7 +29,8 @@
   user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
   image:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/></svg>',
   download:'<svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
-  store:'<svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>'
+  /* carrinho de compras (a sacola parecia uma lixeira) */
+  store:'<svg viewBox="0 0 24 24"><circle cx="8.5" cy="20" r="1.4"/><circle cx="17.5" cy="20" r="1.4"/><path d="M2.5 3.5h2.3l2.5 11.6a1.8 1.8 0 0 0 1.8 1.4h8.6a1.8 1.8 0 0 0 1.8-1.4l1.6-7.6H6"/></svg>'
  };
  const BANNERS=['ember','night','steel','dawn','forest','ocean'];
  const STATE={guest:['off','Convidado'],up_to_date:['ok','Em dia'],syncing:['busy','Sincronizando'],pending:['busy','Pendente'],conflict:['bad','Conflito'],auth_required:['warn','Entre de novo'],storage_full:['bad','Armazenamento cheio'],rate_limited:['warn','Limite atingido'],offline:['warn','Offline'],sync_failed:['bad','Falha'],paused:['off','Pausada']};

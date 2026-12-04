@@ -22,3 +22,7 @@ _restore-points/
 # --- lixo do Windows ---
 Thumbs.db
 desktop.ini
+
+# --- cópias portáteis / zips soltos na raiz (podem conter as chaves do oauth-clients.json) ---
+/*.zip
+Mimic-Local*
