@@ -11,35 +11,29 @@ function addDownloadSourceSettings(modal){
  if(!section){
   section=document.createElement('section');section.id='downloadSourceSettings';section.className='library-scan';
   section.innerHTML='<h3>Fonte de downloads</h3>'+
-   '<p>O mimic importa o catálogo inteiro para consultar os links mesmo com a API desligada.</p>'+
-   '<label for="downloadSourceUrl">URL da API</label>'+
-   '<div class="hx-row"><input id="downloadSourceUrl" type="url"><button type="button" class="secondary" id="saveDownloadSource">Salvar fonte</button><button type="button" class="secondary" id="removeDownloadSource">Remover fonte</button></div>'+
+   '<p>Escolha um catálogo em HTML ou JSON. O Mimic guarda uma cópia neste PC.</p>'+
+   '<div class="hx-row"><button type="button" class="secondary" id="importDownloadCatalog">Importar catálogo</button><button type="button" class="secondary" id="removeDownloadSource">Remover fonte</button></div>'+
    '<p id="downloadSourceStatus" class="hx-note" role="status"></p>';
   modal.append(section);
-  const input=section.querySelector('input'),status=section.querySelector('[role="status"]');
+  const status=section.querySelector('[role="status"]');
+  status.textContent=configuredDownloadSource()?'Fonte configurada.':'Nenhum catálogo importado.';
   const persist=(value)=>{
-   try{
     if(value)localStorage.setItem(DOWNLOAD_SOURCE_KEY,value);
     else localStorage.removeItem(DOWNLOAD_SOURCE_KEY);
     window.dispatchEvent(new Event('arcade-download-source-change'));
-    status.textContent=value?'Catálogo salvo neste PC.':'Fonte e catálogo removidos.';
-   }catch{status.textContent='Não foi possível salvar a configuração.'}
   };
-  const save=section.querySelector('#saveDownloadSource'),remove=section.querySelector('#removeDownloadSource');
+  const save=section.querySelector('#importDownloadCatalog'),remove=section.querySelector('#removeDownloadSource');
   save.onclick=async()=>{
-   let url;
-   try{
-    url=new URL(input.value.trim());
-    const loopback=['127.0.0.1','localhost','[::1]'].includes(url.hostname);
-    if((url.protocol!=='https:'&&!(url.protocol==='http:'&&loopback))||url.username||url.password||url.search||url.hash)throw Error();
-   }catch{status.textContent='Use uma URL HTTPS ou HTTP local, sem usuário, senha, parâmetros ou fragmento.';return}
+   const previous=status.textContent;
    save.disabled=remove.disabled=true;
-   status.textContent='Importando o catálogo completo…';
+   status.textContent='Escolha o catálogo na janela de arquivos do Windows.';
    try{
-    const result=await bridgeRequest('/emucat/downloads/source/save',{source:url.href});
-    input.value=url.href;
-    persist(url.href);
-    status.textContent+=' '+result.titles.toLocaleString()+' entradas no índice.';
+    const picked=await bridgeRequest('/emucat/downloads/source/choose',{});
+    if(picked.cancelled){status.textContent=previous;return}
+    status.textContent='Importando '+picked.name+' e indexando os jogos…';
+    const result=await bridgeRequest('/emucat/downloads/source/import',{selection:picked.selection});
+    persist(result.source);
+    status.textContent='Catálogo importado. '+result.titles.toLocaleString()+' entradas no índice.';
    }catch(error){status.textContent=error.message}
    finally{save.disabled=remove.disabled=false}
   };
@@ -47,13 +41,12 @@ function addDownloadSourceSettings(modal){
    save.disabled=remove.disabled=true;
    try{
     await bridgeRequest('/emucat/downloads/source/remove',{});
-    input.value='';
     persist('');
+    status.textContent='Fonte e catálogo removidos.';
    }catch(error){status.textContent=error.message}
    finally{save.disabled=remove.disabled=false}
   };
  }
- section.querySelector('input').value=configuredDownloadSource();
 }
 
 const SP_ICON={
@@ -75,7 +68,7 @@ const SP_CATS=[
  {id:'audio',name:'Áudio',desc:'Música do menu, efeitos e volume.',match:/^áudio/i},
  {id:'cloud',name:'Saves na nuvem',desc:'Guarde seus saves e screenshots no seu Google Drive para não perder nada e continuar em outro PC.',match:/^saves na nuvem/i}, {id:'extras',name:'Conquistas e atualizações',desc:'Conquistas (RetroAchievements), cópia de segurança dos saves, atualização do mimic e ajuda quando algo dá errado.',match:/^recursos extras/i},
  {id:'about',name:'Sobre',desc:'Versão, onde o mimic guarda os dados e atalhos.',match:null},
- {id:'downloads',name:'Fonte de downloads',desc:'Para quem já tem uma fonte própria de opções de download. Se você não sabe o que é, não precisa mexer aqui.',match:/^fonte de downloads/i,advanced:true},
+ {id:'downloads',name:'Fonte de downloads',desc:'Importe um catálogo para ver opções de download nos jogos compatíveis.',match:/^fonte de downloads/i},
  {id:'adv',name:'Avançado',desc:'Para quem usa outro programa para abrir os jogos. Se você não sabe o que é, não precisa mexer aqui.',match:/^avançado/i,advanced:true}];
 const spPref=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:v==='1'}catch{return d}};
 const spSetPref=(k,on)=>{try{localStorage.setItem(k,on?'1':'0')}catch{}};
@@ -85,9 +78,8 @@ applySideLabels();
 function applyAdvancedSettings(nav){
  const show=spPref('mimic_settings_adv',false);
  for(const c of SP_CATS)if(c.advanced){
-  const keep=c.id==='downloads'&&typeof configuredDownloadSource==='function'&&!!configuredDownloadSource();   /* já configurou: não some */
-  const b=nav.querySelector('.sp-tab[data-cat="'+c.id+'"]');if(b)b.hidden=!show&&!keep;
-  if(!show&&!keep&&spCurrent===c.id)spCurrent='emus'}
+  const b=nav.querySelector('.sp-tab[data-cat="'+c.id+'"]');if(b)b.hidden=!show;
+  if(!show&&spCurrent===c.id)spCurrent='emus'}
 }
 let spCurrent='emus';
 function organizeSettings(){
@@ -203,7 +195,7 @@ function openToastLog(){
  for(const n of hubToastLog){const li=mk('li','');const tm=mk('time','',n.at.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}));const p=mk('span','');p.textContent=n.msg;li.append(tm,p);ul.append(li)}
  m.classList.add('open');setTimeout(()=>m.querySelector('[data-x]').focus(),30)}
 function goTab(t){selectedSystem='all';switchTab(t)}
-function stepTab(d){if(!$('#search').hidden){if(window.HubSearch&&!$('.modal-backdrop.open'))HubSearch.step(d);return}if($('.modal-backdrop.open'))return;const o=['home','games','systems','ports','retro'].concat(window.MimicPages?['profile','gallery','downloads','loja']:[]);goTab(o[(o.indexOf(tab)+d+o.length)%o.length])}
+function stepTab(d){if(!$('#search').hidden){if(window.HubSearch&&!$('.modal-backdrop.open'))HubSearch.step(d);return}if($('.modal-backdrop.open'))return;const o=['home','games','systems','ports','retro'].concat(window.MimicPages?['profile','gallery','downloads']:[]);goTab(o[(o.indexOf(tab)+d+o.length)%o.length])}
 function restoreFocus(fromTop=false){const t=!fromTop&&lastEl?.isConnected?lastEl:$('#shelves [data-nav]');t?.focus({preventScroll:true})}
 function openSearch(){const s=$('#search');if(!s.hidden)return;s.hidden=false;query='';if(window.HubSearch)return HubSearch.open();renderSearch();s.querySelector('.key')?.focus()}
 function closeSearch(){const s=$('#search');if(s.hidden)return;s.hidden=true;if(window.HubSearch)HubSearch.closed();restoreFocus()}

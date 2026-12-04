@@ -940,6 +940,8 @@ namespace ArcadeHub
 			}
 		}
 
+		private Tuple<string, string> catalogSelection;
+
 		private Resp DoPick(Dictionary<string, object> body)
 		{
 			string kind = S(body, "kind");
@@ -957,6 +959,11 @@ namespace ArcadeHub
 			}
 			string start = S(body, "start");   // pasta onde o seletor abre (opcional)
 			if (start.Length > 0 && (!Path.IsPathRooted(start) || !Directory.Exists(start))) start = "";
+			return JsonResp(200, Obj("path", PickOnUi(kind, exts, title, start)));
+		}
+
+		private string PickOnUi(string kind, List<string> exts, string title, string start)
+		{
 			string result = "";
 			Exception failure = null;
 			owner.Invoke((MethodInvoker)(() =>
@@ -975,7 +982,7 @@ namespace ArcadeHub
 				Store.Log(failure);
 				throw new ApiException("Falha ao abrir o seletor: " + failure.Message, 400);
 			}
-			return JsonResp(200, Obj("path", result));
+			return result;
 		}
 
 		private string PickUi(string kind, List<string> exts, string title, string start)
@@ -1011,7 +1018,14 @@ namespace ArcadeHub
 			{
 				openFileDialog.CheckFileExists = true;
 				openFileDialog.Multiselect = false;
-				if (kind == "image")
+				if (kind == "catalog")
+				{
+					openFileDialog.Title = title;
+					openFileDialog.Filter = "Catálogos (*.html;*.htm;*.json)|*.html;*.htm;*.json";
+					openFileDialog.InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+					openFileDialog.RestoreDirectory = true;
+				}
+				else if (kind == "image")
 				{
 					openFileDialog.Title = "Escolha a imagem da capa";
 					openFileDialog.Filter = "Imagens|*.png;*.jpg;*.jpeg;*.webp;*.bmp;*.gif|Todos os arquivos (*.*)|*.*";
@@ -3432,6 +3446,22 @@ namespace ArcadeHub
 				return JsonResp(200, DownloadSources.Lookup(Util.S(body, "source"), Util.S(body, "sys"), Util.S(body, "title"), body.ContainsKey("refresh") && Object.Equals(body["refresh"], true)));
 			case "/emucat/downloads/source/save":
 				return JsonResp(200, Obj("titles", DownloadCatalogSnapshot.Save(Util.S(body, "source"))));
+			case "/emucat/downloads/source/choose":
+			{
+				var path = PickOnUi("catalog", new List<string>(), "Escolha o arquivo do catálogo", "");
+				if (path.Length == 0) return JsonResp(200, Obj("cancelled", true));
+				var selection = Tuple.Create(Guid.NewGuid().ToString("N"), path);
+				Interlocked.Exchange(ref catalogSelection, selection);
+				return JsonResp(200, Obj("selection", selection.Item1, "name", Path.GetFileName(path)));
+			}
+			case "/emucat/downloads/source/import":
+			{
+				var selection = catalogSelection;
+				if (selection == null || selection.Item1 != Util.S(body, "selection") ||
+					Interlocked.CompareExchange(ref catalogSelection, null, selection) != selection)
+					throw new ApiException("Escolha o arquivo do catálogo novamente.", 400);
+				return JsonResp(200, Obj("titles", DownloadCatalogSnapshot.ImportFile(selection.Item2), "source", DownloadCatalogSnapshot.FileSource));
+			}
 			case "/emucat/downloads/source/remove":
 				DownloadCatalogSnapshot.Remove();
 				return JsonResp(200, Obj("ok", true));

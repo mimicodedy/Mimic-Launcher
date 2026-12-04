@@ -109,7 +109,6 @@
   item('🔍','Buscar',()=>over(()=>openSearch()));
   item('＋','Adicionar jogos',()=>over(()=>$id('bAdd')?.click()));
   item('⬇','Downloads',()=>over(()=>goTab('downloads')));
-  item('🛍','Loja',()=>over(()=>goTab('loja')));
   item('🖼','Galeria',()=>over(()=>goTab('gallery')));
   item('⚙','Configurações',()=>over(()=>openSettings()));
   item('⏏','Sair do tema',()=>{const C=CONSOLE_FRONT[f];C?.close()},'mt-x');

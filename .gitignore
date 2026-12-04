@@ -11,6 +11,7 @@ mimic/downloads/
 # --- gerados na compilação / instalador (vão como arquivos das Releases, não no código) ---
 mimic/mimic.exe
 mimic/*.exe
+mimic/codigo-fonte/publicar/
 *.part
 
 # --- arquivos grandes e cópias locais ---

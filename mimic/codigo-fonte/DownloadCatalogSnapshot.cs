@@ -14,9 +14,14 @@ namespace ArcadeHub
 		private static string FilePath { get { return Path.Combine(Store.Dir, "catalogo-downloads.json"); } }
 		private static string LocalPath { get { return Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "Catálogo-API.html")); } }
 		private const string LocalSource = "http://127.0.0.1:17654/api/downloads";
+		internal const string FileSource = "catalog-file";
 		private const int MaxSize = 96 * 1024 * 1024;
 		private static string source;
 		private static Dictionary<string, Dictionary<string, List<object>>> index;
+		private static readonly Regex Marks = new Regex(@"\p{M}", RegexOptions.Compiled);
+		private static readonly Regex TitleExtras = new Regex(@"(?:,\s*(the|a|an)\s*$)|(?:^(the|a|an)\s+)|\s*\([^)]*\)|\s*\[[^\]]*\]", RegexOptions.Compiled);
+		private static readonly Regex TitleSeparators = new Regex(@"[^\p{L}\p{Nd}]", RegexOptions.Compiled);
+		private static readonly string[] AlternateTitleSeparators = { " ~ ", " | ", " / " };
 		private static readonly string[] Platforms = {
 			"ps4:catalog", "vita:vita-data", "ps5:ps5-data", "switch:switch-data",
 			"xbox:xbox-data", "x360:x360-data", "ps2:ps2-redump-data", "ps3:ps3-redump-data",
@@ -34,9 +39,8 @@ namespace ArcadeHub
 
 		private static string Key(string title)
 		{
-			var text = Regex.Replace(title.Normalize(NormalizationForm.FormD).ToLowerInvariant(), @"\p{M}", "");
-			text = Regex.Replace(text, @"(?:,\s*(the|a|an)\s*$)|(?:^(the|a|an)\s+)|\s*\([^)]*\)|\s*\[[^\]]*\]", "");
-			return Regex.Replace(text, @"[^\p{L}\p{Nd}]", "");
+			var text = Marks.Replace(title.Normalize(NormalizationForm.FormD).ToLowerInvariant(), "");
+			return TitleSeparators.Replace(TitleExtras.Replace(text, ""), "");
 		}
 
 		private static object[] ArrayOf(Dictionary<string, object> obj, string key)
@@ -47,7 +51,6 @@ namespace ArcadeHub
 
 		private static Dictionary<string, string> ReadLocalSections(FileInfo file)
 		{
-			if (!file.Exists || file.Length > MaxSize) throw new IOException("Catálogo-API.html indisponível.");
 			var html = File.ReadAllText(file.FullName, Encoding.UTF8);
 			var result = new Dictionary<string, string>();
 			foreach (var pair in Platforms)
@@ -123,6 +126,42 @@ namespace ArcadeHub
 			}
 		}
 
+		internal static int ImportFile(string path)
+		{
+			lock (Gate)
+			{
+				var file = new FileInfo(path);
+				if (!file.Exists || file.Length > MaxSize)
+					throw new ApiException("O arquivo está indisponível ou excede o limite de 96 MB.", 400);
+				var serializer = Store.Json();
+				Dictionary<string, string> sections = null;
+				Dictionary<string, object> data;
+				try
+				{
+					switch (file.Extension.ToLowerInvariant())
+					{
+						case ".html":
+						case ".htm":
+							sections = ReadLocalSections(file);
+							data = sections.ToDictionary(pair => pair.Key, pair => serializer.DeserializeObject(pair.Value));
+							break;
+						case ".json":
+							var export = Util.Dict(serializer.DeserializeObject(File.ReadAllText(path, Encoding.UTF8)));
+							object platforms;
+							export.TryGetValue("platforms", out platforms);
+							data = Util.Dict(platforms);
+							break;
+						default:
+							throw new ApiException("Escolha um catálogo HTML ou JSON.", 400);
+					}
+				}
+				catch (IOException error) { throw new ApiException(error.Message, 400); }
+				catch (ArgumentException) { throw new ApiException("O catálogo contém dados JSON inválidos.", 400); }
+				catch (InvalidOperationException) { throw new ApiException("O catálogo contém dados JSON inválidos.", 400); }
+				return SaveSnapshot(FileSource, data, sections, null);
+			}
+		}
+
 		internal static int Save(string address)
 		{
 			Uri endpoint;
@@ -138,6 +177,7 @@ namespace ArcadeHub
 				Dictionary<string, object> data;
 				if (local != null && local.Exists)
 				{
+					if (local.Length > MaxSize) throw new IOException("Catálogo-API.html indisponível.");
 					fingerprint = local.Length + ":" + local.LastWriteTimeUtc.Ticks;
 					int savedCount = SavedLocalCount(fingerprint);
 					if (savedCount > 0) return savedCount;
@@ -153,41 +193,46 @@ namespace ArcadeHub
 					try { data = ReadExport(endpoint); }
 					catch (WebException) { if (local == null) throw; throw new IOException("Catálogo-API.html indisponível."); }
 				}
-				var next = Build(data);
-				if (next.Count == 0) throw new ApiException("A exportação não contém jogos compatíveis.", 502);
-				int titles = next.Sum(x => x.Value.Count);
-				Directory.CreateDirectory(Store.Dir);
-				string pending = FilePath + ".tmp";
-				try
-				{
-					if (sections == null)
-						File.WriteAllText(pending, Store.Json().Serialize(new { source = endpoint.AbsoluteUri, platforms = data }), Encoding.UTF8);
-					else
-					{
-						using (var writer = new StreamWriter(pending, false, Encoding.UTF8))
-						{
-							var metadata = Store.Json().Serialize(new { localFingerprint = fingerprint, source = LocalSource, titles });
-							writer.WriteLine(metadata.Substring(0, metadata.Length - 1) + ",");
-							writer.Write("\"platforms\":{");
-							bool first = true;
-							foreach (var pair in sections)
-							{
-								if (!first) writer.Write(',');
-								first = false;
-								writer.Write("\"" + pair.Key + "\":");
-								writer.Write(pair.Value);
-							}
-							writer.Write("}}");
-						}
-					}
-					if (File.Exists(FilePath)) File.Replace(pending, FilePath, null);
-					else File.Move(pending, FilePath);
-				}
-				finally { if (File.Exists(pending)) File.Delete(pending); }
-				source = endpoint.AbsoluteUri;
-				index = next;
-				return titles;
+				return SaveSnapshot(endpoint.AbsoluteUri, data, sections, fingerprint);
 			}
+		}
+
+		private static int SaveSnapshot(string address, Dictionary<string, object> data, Dictionary<string, string> sections, string fingerprint)
+		{
+			var next = Build(data);
+			int titles = next.Sum(x => x.Value.Count);
+			if (titles == 0) throw new ApiException("O catálogo não contém jogos compatíveis.", 400);
+			Directory.CreateDirectory(Store.Dir);
+			string pending = FilePath + ".tmp";
+			try
+			{
+				if (sections == null)
+					File.WriteAllText(pending, Store.Json().Serialize(new { source = address, platforms = data }), Encoding.UTF8);
+				else
+				{
+					using (var writer = new StreamWriter(pending, false, Encoding.UTF8))
+					{
+						var metadata = Store.Json().Serialize(new { localFingerprint = fingerprint, source = address, titles });
+						writer.WriteLine(metadata.Substring(0, metadata.Length - 1) + ",");
+						writer.Write("\"platforms\":{");
+						bool first = true;
+						foreach (var pair in sections)
+						{
+							if (!first) writer.Write(',');
+							first = false;
+							writer.Write("\"" + pair.Key + "\":");
+							writer.Write(pair.Value);
+						}
+						writer.Write("}}");
+					}
+				}
+				if (File.Exists(FilePath)) File.Replace(pending, FilePath, null);
+				else File.Move(pending, FilePath);
+			}
+			finally { if (File.Exists(pending)) File.Delete(pending); }
+			source = address;
+			index = next;
+			return titles;
 		}
 
 		internal static void Remove()
@@ -267,11 +312,13 @@ namespace ArcadeHub
 					List<string> alternatives;
 					IEnumerable<string> systems = new[] { system };
 					if ((retro.Length != 0 || archive.Length != 0) && aliases.TryGetValue(system, out alternatives)) systems = systems.Concat(alternatives);
+					var keys = title.Split(AlternateTitleSeparators, StringSplitOptions.None)
+						.Concat(new[] { title }).Distinct().Select(Key).Where(k => k.Length != 0).Distinct().ToArray();
 					foreach (var id in systems.Distinct())
 					{
 						Dictionary<string, List<object>> games;
 						if (!result.TryGetValue(id, out games)) result[id] = games = new Dictionary<string, List<object>>();
-						foreach (var key in title.Split(new[] { " ~ ", " | ", " / " }, StringSplitOptions.None).Concat(new[] { title }).Select(Key).Where(k => k.Length != 0).Distinct())
+						foreach (var key in keys)
 						{
 							List<object> options;
 							if (!games.TryGetValue(key, out options)) games[key] = options = new List<object>();

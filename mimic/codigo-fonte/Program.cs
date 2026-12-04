@@ -74,6 +74,17 @@ namespace ArcadeHub
 		[STAThread]
 		private static void Main(string[] argv)
 		{
+			if (argv.Length == 1 && argv[0] == "--apply-update")
+			{
+				Updater.RunApplyWorker();
+				return;
+			}
+			Run(argv);
+		}
+
+		[System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+		private static void Run(string[] argv)
+		{
 			string text = "";
 			for (int i = 0; i + 1 < argv.Length; i++)
 			{
@@ -133,6 +144,8 @@ namespace ArcadeHub
 					return;
 				}
 				AutoUpdater.Start();
+				if (!argv.Contains("--skip-startup-update") && mainForm.Handle != IntPtr.Zero)
+					Updater.StartupCheck(mainForm, text.Length == 0, flag);
 				ThreadPool.QueueUserWorkItem((object param0) =>
 				{
 					// perfil de navegador temporário que a versão antiga criava para o login (não é dado do jogador)

@@ -6,6 +6,7 @@ using System.IO.Compression;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
+using System.Threading;
 using System.Windows.Forms;
 
 namespace ArcadeHub
@@ -234,7 +235,7 @@ namespace ArcadeHub
 				{
 					throw new ApiException("O manifesto não traz um SHA-256 válido; a atualização foi recusada.", 400);
 				}
-				bool flag = text2.Split('?')[0].EndsWith(".zip", StringComparison.OrdinalIgnoreCase);
+				bool flag = Util.B(dictionary, "github") || text2.Split('?')[0].EndsWith(".zip", StringComparison.OrdinalIgnoreCase);
 				if (!flag && !text2.Split('?')[0].EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
 				{
 					throw new ApiException("O pacote precisa ser .zip ou .exe.", 400);
@@ -305,25 +306,148 @@ namespace ArcadeHub
 			}
 		}
 
-		public static bool ApplyOnExit(bool restart)
+		public static bool ApplyOnExit(bool restart, bool startHidden = false)
 		{
-			string text = Path.Combine(Dir, "staged");
-			if (ReadyVersion.Length == 0 || !File.Exists(Path.Combine(text, "mimic.exe")))
+			if (!Monitor.TryEnter(gate)) return false;
+			try
 			{
-				return false;
+				if (ReadyVersion.Length == 0 || !File.Exists(Path.Combine(Dir, "staged", "mimic.exe"))) return false;
+				var worker = Path.Combine(Dir, "aplicar.exe");
+				File.Copy(Application.ExecutablePath, worker, true);
+				var info = new ProcessStartInfo(worker, "--apply-update")
+				{
+					UseShellExecute = false,
+					CreateNoWindow = true,
+					WindowStyle = ProcessWindowStyle.Hidden
+				};
+				info.EnvironmentVariables["MIMIC_UPDATE_TARGET"] = AppDomain.CurrentDomain.BaseDirectory;
+				info.EnvironmentVariables["MIMIC_UPDATE_PID"] = Process.GetCurrentProcess().Id.ToString();
+				info.EnvironmentVariables["MIMIC_UPDATE_LOG"] = Store.LogPath;
+				info.EnvironmentVariables["MIMIC_UPDATE_RESTART"] = restart ? (startHidden ? "tray" : "yes") : "";
+				Process.Start(info);
+				ReadyVersion = "";
+				return true;
 			}
-			string text2 = AppDomain.CurrentDomain.BaseDirectory.TrimEnd('\\');
-			string text3 = Path.Combine(text2, "backup-antes-da-atualizacao");
-			string text4 = Path.Combine(Dir, "aplicar.cmd");
-			int id = Process.GetCurrentProcess().Id;
-			File.WriteAllText(text4, "@echo off\r\nchcp 65001 >nul\r\n:wait\r\ntasklist /FI \"PID eq " + id + "\" | find \"" + id + "\" >nul && (timeout /t 1 >nul & goto wait)\r\nmkdir \"" + text3 + "\" 2>nul\r\ncopy /Y \"" + text2 + "\\" + Path.GetFileName(Application.ExecutablePath) + "\" \"" + text3 + "\\\" >nul\r\ncopy /Y \"" + text2 + "\\mimic.html\" \"" + text3 + "\\\" >nul 2>nul\r\nxcopy /E /Y /I \"" + text + "\\*\" \"" + text2 + "\\\" >nul\r\nrmdir /S /Q \"" + text + "\"\r\n" + (restart ? ("start \"\" \"" + text2 + "\\mimic.exe\"\r\n") : ""), new UTF8Encoding(false));
-			ProcessStartInfo processStartInfo = new ProcessStartInfo("cmd.exe", "/c \"" + text4 + "\"");
-			processStartInfo.CreateNoWindow = true;
-			processStartInfo.UseShellExecute = false;
-			processStartInfo.WindowStyle = ProcessWindowStyle.Hidden;
-			Process.Start(processStartInfo);
-			ReadyVersion = "";
-			return true;
+			finally { Monitor.Exit(gate); }
+		}
+
+		internal static void RunApplyWorker()
+		{
+			var target = Environment.GetEnvironmentVariable("MIMIC_UPDATE_TARGET");
+			int pid;
+			if (String.IsNullOrEmpty(target) || !Int32.TryParse(Environment.GetEnvironmentVariable("MIMIC_UPDATE_PID"), out pid)) return;
+			var update = AppDomain.CurrentDomain.BaseDirectory;
+			Store.LogPath = Environment.GetEnvironmentVariable("MIMIC_UPDATE_LOG") ?? Store.LogPath;
+			bool applied = false;
+			try
+			{
+				try
+				{
+					using (var parent = Process.GetProcessById(pid))
+						if (!parent.WaitForExit(30000)) return;
+				}
+				catch (ArgumentException) { }
+
+				using (var instance = new Mutex(false, "ArcadeHub.SingleInstance"))
+				{
+					try { if (!instance.WaitOne(0)) return; }
+					catch (AbandonedMutexException) { }
+					try { ReplaceFiles(Path.Combine(update, "staged"), target, Path.Combine(update, "rollback")); }
+					finally { instance.ReleaseMutex(); }
+				}
+				Store.Info("Atualização do Mimic aplicada.");
+				applied = true;
+			}
+			catch (Exception error)
+			{
+				Store.Warn("Falha ao aplicar atualização: " + error.Message);
+				try { File.Delete(Path.Combine(update, "versao.txt")); } catch (IOException ex) { Store.Log(ex); }
+			}
+			var restart = Environment.GetEnvironmentVariable("MIMIC_UPDATE_RESTART");
+			if (!String.IsNullOrEmpty(restart))
+			{
+				var exe = StagedExe(target);
+				if (exe != null)
+					Process.Start(new ProcessStartInfo(Path.Combine(target, exe),
+						(restart == "tray" ? "--tray " : "") + (applied ? "" : "--skip-startup-update"))
+					{ WorkingDirectory = target, UseShellExecute = false });
+			}
+		}
+
+		private static readonly HashSet<string> ProtectedPaths = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+		{
+			"Dados", "portatil.txt", "jogos", "downloads", "emuladores", "config", "saves",
+			"backup-antes-da-atualizacao", "uninstall.exe"
+		};
+
+		private static void ReplaceFiles(string staged, string target, string backup)
+		{
+			if (StagedExe(staged) == null) throw new IOException("Pacote sem executável.");
+			var changed = new Stack<Tuple<string, string>>();
+			var prefix = staged.TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+			try
+			{
+				foreach (var source in Directory.GetFiles(staged, "*", SearchOption.AllDirectories))
+				{
+					var relative = source.Substring(prefix.Length);
+					if (ProtectedPaths.Contains(relative.Split(Path.DirectorySeparatorChar)[0])) continue;
+					var destination = Path.Combine(target, relative);
+					var saved = File.Exists(destination) ? Path.Combine(backup, relative) : null;
+					if (saved != null)
+					{
+						Directory.CreateDirectory(Path.GetDirectoryName(saved));
+						File.Copy(destination, saved, true);
+					}
+					PlaceFile(source, destination);
+					changed.Push(Tuple.Create(destination, saved));
+				}
+			}
+			catch
+			{
+				while (changed.Count > 0)
+				{
+					var file = changed.Pop();
+					try
+					{
+						if (file.Item2 != null) PlaceFile(file.Item2, file.Item1);
+						else File.Delete(file.Item1);
+					}
+					catch (Exception error) { Store.Log(error); }
+				}
+				throw;
+			}
+		}
+
+		private static void PlaceFile(string source, string destination)
+		{
+			Directory.CreateDirectory(Path.GetDirectoryName(destination));
+			var pending = destination + ".update-" + Guid.NewGuid().ToString("N");
+			try
+			{
+				File.Copy(source, pending);
+				if (File.Exists(destination)) File.Replace(pending, destination, null);
+				else File.Move(pending, destination);
+			}
+			finally { if (File.Exists(pending)) File.Delete(pending); }
+		}
+
+		internal static void StartupCheck(MainForm owner, bool canRestart, bool startHidden)
+		{
+			ThreadPool.QueueUserWorkItem(_ =>
+			{
+				try
+				{
+					AutoTick();
+					if (!AutoEnabled || !canRestart || ReadyVersion.Length == 0) return;
+					Program.OnUi(() =>
+					{
+						if (!Playtime.AnyRunning() && !DownloadSources.HasActiveTransfers() &&
+							(startHidden || Form.ActiveForm == owner || Form.ActiveForm == null))
+							owner.ExitApp(true);
+					});
+				}
+				catch (Exception error) { Store.Warn("Atualização na abertura: " + error.Message); }
+			});
 		}
 
 		public static void Install(Form owner)

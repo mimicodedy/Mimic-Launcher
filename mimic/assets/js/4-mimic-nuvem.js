@@ -171,7 +171,13 @@
   const tabs=$('#sideNav .tabs');if(!tabs||tabs.querySelector('[data-tab="loja"]'))return;
   for(const [id,name,svg] of NAV){
    const b=el('button','tab sbtn',svg);b.type='button';b.setAttribute('role','tab');b.dataset.nav='1';b.dataset.tab=id;b.setAttribute('aria-label',name);b.dataset.tip=name;
-   b.onclick=()=>goTab(id);tabs.append(b);
+   if(id==='loja'){
+    b.disabled=true;
+    b.removeAttribute('data-nav');
+    b.setAttribute('aria-label','Loja temporariamente indisponível');
+    b.dataset.tip='Loja temporariamente indisponível';
+   }else b.onclick=()=>goTab(id);
+   tabs.append(b);
   }
   paintNav();dlActivity();
  }
@@ -181,7 +187,7 @@
   const cb=$('#sideNav [data-tab="cloud"]');
   if(cb){cb.querySelector('.mc-dot')?.remove();const st=s&&s.status&&s.status.state;if(st&&['conflict','auth_required','storage_full','sync_failed'].includes(st)){cb.append(el('span','mc-dot'));cb.dataset.tip='Mimic Cloud · '+(STATE[st]||[0,st])[1]}else cb.dataset.tip='Mimic Cloud'}
  }
- const PAGES={profile:renderProfile,gallery:renderGallery,downloads:renderDownloads,loja:renderLoja,cloud:renderCloud};
+ const PAGES={profile:renderProfile,gallery:renderGallery,downloads:renderDownloads,cloud:renderCloud};
 
  /* ---------- LOJA: pontos ganhos jogando e temas (o saldo e as compras são decididos no programa, não aqui) ---------- */
  const THEME_OPEN={ps1:()=>window.openPS1?.(null),ps2:()=>window.openPS2?.(null),ps3:()=>window.openPS3?.(null)};

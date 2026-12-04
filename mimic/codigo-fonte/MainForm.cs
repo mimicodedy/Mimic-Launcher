@@ -345,7 +345,7 @@ namespace ArcadeHub
 			}
 			try
 			{
-				if (Updater.ApplyOnExit(restartAfterExit))
+				if (Updater.ApplyOnExit(restartAfterExit, StartHidden))
 				{
 					Store.Info("Aplicando atualização ao fechar.");
 				}

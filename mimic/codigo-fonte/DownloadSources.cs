@@ -63,6 +63,11 @@ namespace ArcadeHub
 		}
 
 		// Aba Downloads: todos os downloads de jogos desta sessão, do mais novo para o mais antigo.
+		internal static bool HasActiveTransfers()
+		{
+			lock (Sync) return Transfers.Values.Any(job => job.State == "starting" || job.State == "downloading");
+		}
+
 		public static object List()
 		{
 			lock (Sync)
@@ -535,33 +540,38 @@ namespace ArcadeHub
 
 		public static object Lookup(string source, string system, string title, bool refresh)
 		{
-			Uri endpoint;
-			if (!Uri.TryCreate(source, UriKind.Absolute, out endpoint) || endpoint.UserInfo.Length != 0 ||
+			Uri endpoint = null;
+			bool fileSource = source == DownloadCatalogSnapshot.FileSource;
+			if (!fileSource && (!Uri.TryCreate(source, UriKind.Absolute, out endpoint) || endpoint.UserInfo.Length != 0 ||
 				endpoint.Fragment.Length != 0 || endpoint.Query.Length != 0 ||
-				(endpoint.Scheme != "https" && !(endpoint.Scheme == "http" && IsLoopback(endpoint))))
+				(endpoint.Scheme != "https" && !(endpoint.Scheme == "http" && IsLoopback(endpoint)))))
 				throw new ApiException("Informe uma URL HTTPS da fonte ou um endereço HTTP local.", 400);
 			if (EmuCatalog.Get(system) == null || String.IsNullOrWhiteSpace(title) || title.Length > 300)
 				throw new ApiException("Jogo ou console inválido.", 400);
 
-			var query = new UriBuilder(endpoint);
-			query.Query = "system=" + Uri.EscapeDataString(system) + "&title=" + Uri.EscapeDataString(title);
-			string cachePath;
-			using (var sha = SHA256.Create())
-			{
-				var key = Store.Json().Serialize(new[] { endpoint.AbsoluteUri, system, title });
-				cachePath = Path.Combine(Store.Dir, "download-sources",
-					BitConverter.ToString(sha.ComputeHash(Encoding.UTF8.GetBytes(key))).Replace("-", "") + ".json");
-			}
-			Dictionary<string, object> saved = null;
-			try
-			{
-				if (File.Exists(cachePath))
-					saved = Store.Json().DeserializeObject(File.ReadAllText(cachePath, Encoding.UTF8)) as Dictionary<string, object>;
-				if (saved != null && (!saved.ContainsKey("options") || !(saved["options"] is object[]))) saved = null;
-			}
-			catch (Exception error) { Store.Log(error); }
+			var installed = DownloadCatalogSnapshot.Lookup(fileSource ? source : endpoint.AbsoluteUri, system, title);
+			if (fileSource && installed == null)
+				throw new ApiException("Importe um arquivo de catálogo nas configurações.", 400);
 
-			var installed = DownloadCatalogSnapshot.Lookup(endpoint.AbsoluteUri, system, title);
+			string cachePath = null;
+			Dictionary<string, object> saved = null;
+			if (installed == null)
+			{
+				using (var sha = SHA256.Create())
+				{
+					var key = Store.Json().Serialize(new[] { endpoint.AbsoluteUri, system, title });
+					cachePath = Path.Combine(Store.Dir, "download-sources",
+						BitConverter.ToString(sha.ComputeHash(Encoding.UTF8.GetBytes(key))).Replace("-", "") + ".json");
+				}
+				try
+				{
+					if (File.Exists(cachePath))
+						saved = Store.Json().DeserializeObject(File.ReadAllText(cachePath, Encoding.UTF8)) as Dictionary<string, object>;
+					if (saved != null && (!saved.ContainsKey("options") || !(saved["options"] is object[]))) saved = null;
+				}
+				catch (Exception error) { Store.Log(error); }
+			}
+
 			var data = installed ?? saved;
 			bool cached = installed != null || (saved != null && !refresh);
 			bool refreshFailed = false;
@@ -569,6 +579,8 @@ namespace ArcadeHub
 			{
 				if (!cached)
 				{
+				var query = new UriBuilder(endpoint);
+				query.Query = "system=" + Uri.EscapeDataString(system) + "&title=" + Uri.EscapeDataString(title);
 				using (var response = RequestCatalog(endpoint, query.Uri))
 				using (var stream = response.GetResponseStream())
 				using (var buffer = new MemoryStream())
@@ -615,7 +627,7 @@ namespace ArcadeHub
 					if (option == null || !Uri.TryCreate(Util.S(option, "url"), UriKind.Absolute, out url) ||
 						(url.Scheme != "https" && url.Scheme != "http") || url.UserInfo.Length != 0)
 						continue;
-					if (url.IsLoopback && (url.GetLeftPart(UriPartial.Authority) != endpoint.GetLeftPart(UriPartial.Authority) ||
+					if (url.IsLoopback && (endpoint == null || url.GetLeftPart(UriPartial.Authority) != endpoint.GetLeftPart(UriPartial.Authority) ||
 						url.AbsolutePath != "/retrostic/download")) continue;
 					var file = IsInternetArchiveFile(url) || (Util.S(option, "kind") == "file" &&
 						(IsArchive(url) || (IsLoopback(url) && url.AbsolutePath == "/retrostic/download")));
