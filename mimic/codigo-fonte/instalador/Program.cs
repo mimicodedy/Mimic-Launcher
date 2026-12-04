@@ -71,18 +71,41 @@ namespace ArcadeHubSetup
 			Application.EnableVisualStyles();
 			Application.SetCompatibleTextRenderingDefault(false);
 			ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
-			bool flag = args.Any((string a) => a.Equals("/uninstall", StringComparison.OrdinalIgnoreCase));
+			bool fromUninstaller = Path.GetFileName(Application.ExecutablePath).Equals("Desinstalar.exe", StringComparison.OrdinalIgnoreCase);
+			bool flag = fromUninstaller || args.Any((string a) => a.Equals("/uninstall", StringComparison.OrdinalIgnoreCase));
 			bool flag2 = args.Any((string a) => a.Equals("/silent", StringComparison.OrdinalIgnoreCase));
 			string text = (from a in args
 				where a.StartsWith("/dir=", StringComparison.OrdinalIgnoreCase)
 				select a.Substring(5).Trim('"')).FirstOrDefault();
+			string uninstallDir = text ?? (fromUninstaller ? Path.GetDirectoryName(Application.ExecutablePath) : InstalledDir());
+			string wait = args.FirstOrDefault(a => a.StartsWith("/wait=", StringComparison.OrdinalIgnoreCase));
+			if (flag && wait != null)
+			{
+				try
+				{
+					int parentId = int.Parse(wait.Substring(6));
+					Process parent = null;
+					try { parent = Process.GetProcessById(parentId); } catch (ArgumentException) { }
+					using (parent)
+						if (parent != null && !parent.WaitForExit(30000))
+							throw new IOException("O desinstalador anterior ainda está aberto.");
+					Core.Uninstall(uninstallDir, args.Contains("/data", StringComparer.OrdinalIgnoreCase));
+					if (!flag2) MessageBox.Show("O mimic foi desinstalado.", "mimic");
+				}
+				catch (Exception ex)
+				{
+					if (!flag2) MessageBox.Show(ex.Message, "mimic", MessageBoxButtons.OK, MessageBoxIcon.Error);
+					Environment.ExitCode = 1;
+				}
+				return;
+			}
 			if (flag2)
 			{
 				try
 				{
 					if (flag)
 					{
-						Core.Uninstall(text ?? InstalledDir(), args.Any((string a) => a.Equals("/data", StringComparison.OrdinalIgnoreCase)));
+						Core.StartUninstall(uninstallDir, args.Contains("/data", StringComparer.OrdinalIgnoreCase), true);
 					}
 					else
 					{
@@ -98,7 +121,7 @@ namespace ArcadeHubSetup
 			}
 			if (flag)
 			{
-				Application.Run(new UninstallForm());
+				Application.Run(new UninstallForm(uninstallDir));
 			}
 			else
 			{

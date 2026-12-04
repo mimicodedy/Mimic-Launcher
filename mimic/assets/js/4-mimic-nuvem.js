@@ -760,9 +760,12 @@
 
  /* ---------- início ---------- */
  addNav();
- loadSession().then(s=>{
+ loadSession().then(async s=>{
   paintSettings();
-  if(s&&s.mode==='none')openLogin(false);
+  if(s&&s.mode==='none'){
+   await window.HubIntro?.ready;
+   openLogin(false);
+  }
   else{readyResolve();if(s&&s.mode==='account')setTimeout(()=>syncLibrary(true).catch(()=>{}),4000)}
  }).catch(()=>readyResolve());
  setInterval(()=>{if(!document.hidden)loadSession()},60000);

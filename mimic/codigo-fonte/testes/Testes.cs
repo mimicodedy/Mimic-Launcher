@@ -26,8 +26,8 @@ static class Testes
 		Store.ProfilesPath = Path.Combine(dados, "profiles.json");
 		Console.WriteLine("mimic " + HubInfo.Version);
 
-		// versão no formato aaaa.mm.dd e posterior à 2026.11.25 (a versão antes das correções)
-		T("versão no formato certo", System.Text.RegularExpressions.Regex.IsMatch(HubInfo.Version, @"^\d{4}\.\d{2}\.\d{2}$"));
+		// aceita uma revisão numérica quando há mais de uma versão no mesmo dia
+		T("versão no formato certo", System.Text.RegularExpressions.Regex.IsMatch(HubInfo.Version, @"^\d{4}\.\d{2}\.\d{2}(\.\d+)?$"));
 		T("versão nova", string.CompareOrdinal(HubInfo.Version, "2026.11.25") > 0);
 
 		// ids e nomes de arquivo seguros (nada de "..", barras ou caracteres inválidos)

@@ -116,10 +116,68 @@ namespace ArcadeHubSetup
 			return full;
 		}
 
+		public static void StartUninstall(string dir, bool data, bool silent)
+		{
+			dir = SafeDir(dir);
+			if (!Path.GetDirectoryName(Application.ExecutablePath).TrimEnd('\\').Equals(dir, StringComparison.OrdinalIgnoreCase))
+			{
+				Uninstall(dir, data);
+				if (!silent) MessageBox.Show("O mimic foi desinstalado.", "mimic");
+				return;
+			}
+
+			string worker = Path.Combine(Path.GetTempPath(), "mimic-desinstalar-" + Guid.NewGuid().ToString("N") + ".exe");
+			File.Copy(Application.ExecutablePath, worker);
+			Process.Start(new ProcessStartInfo(worker, "/uninstall /wait=" + Process.GetCurrentProcess().Id +
+				" \"/dir=" + dir + "\"" + (data ? " /data" : "") + (silent ? " /silent" : ""))
+			{
+				UseShellExecute = false,
+				WorkingDirectory = Path.GetTempPath()
+			}).Dispose();
+		}
+
+		private static void RemoveProgramFiles(string dir)
+		{
+			var directories = new System.Collections.Generic.HashSet<string>(StringComparer.OrdinalIgnoreCase);
+			using (Stream stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("payload.zip"))
+			using (ZipArchive archive = new ZipArchive(stream))
+			{
+				foreach (ZipArchiveEntry entry in archive.Entries)
+				{
+					string file = Path.GetFullPath(Path.Combine(dir, entry.FullName));
+					if (!file.StartsWith(dir + "\\", StringComparison.OrdinalIgnoreCase) || entry.Name.Length == 0 ||
+						file.Equals(Path.Combine(dir, "mimic.exe"), StringComparison.OrdinalIgnoreCase))
+						continue;
+					bool linked = false;
+					for (string parent = Path.GetDirectoryName(file); !parent.Equals(dir, StringComparison.OrdinalIgnoreCase); parent = Path.GetDirectoryName(parent))
+					{
+						if (Directory.Exists(parent) && (File.GetAttributes(parent) & FileAttributes.ReparsePoint) != 0)
+						{
+							linked = true;
+							break;
+						}
+						directories.Add(parent);
+					}
+					if (!linked && File.Exists(file)) File.Delete(file);
+				}
+			}
+			foreach (string folder in directories.OrderByDescending(path => path.Length))
+				if (Directory.Exists(folder) && (File.GetAttributes(folder) & FileAttributes.ReparsePoint) == 0 &&
+					!Directory.EnumerateFileSystemEntries(folder).Any())
+					Directory.Delete(folder);
+			foreach (string name in new[] { "ArcadeHub.html", "Desinstalar.exe", "ArcadeHub.exe", "mimic.exe" })
+				File.Delete(Path.Combine(dir, name));
+			if (!Directory.EnumerateFileSystemEntries(dir).Any()) Directory.Delete(dir);
+		}
+
 		public static void Uninstall(string dir, bool data)
 		{
 			dir = SafeDir(dir);
+			if ((File.GetAttributes(dir) & FileAttributes.ReparsePoint) != 0)
+				throw new IOException("Abra o desinstalador na pasta real do mimic.");
 			Program.CloseRunningHub();
+			if (data && Directory.Exists(Program.DataDir)) Directory.Delete(Program.DataDir, true);
+			RemoveProgramFiles(dir);
 			string[] array = new string[2]
 			{
 				Program.DesktopLnk,
@@ -168,13 +226,6 @@ namespace ArcadeHubSetup
 			catch
 			{
 			}
-			string arguments = "/c timeout /t 2 /nobreak >nul & rmdir /s /q \"" + dir + "\"" + (data ? (" & rmdir /s /q \"" + Program.DataDir + "\"") : "");
-			ProcessStartInfo processStartInfo = new ProcessStartInfo("cmd.exe", arguments);
-			processStartInfo.CreateNoWindow = true;
-			processStartInfo.UseShellExecute = false;
-			processStartInfo.WindowStyle = ProcessWindowStyle.Hidden;
-			processStartInfo.WorkingDirectory = Path.GetTempPath();
-			Process.Start(processStartInfo);
 		}
 	}
 }

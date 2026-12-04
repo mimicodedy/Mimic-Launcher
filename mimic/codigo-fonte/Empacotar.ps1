@@ -7,14 +7,15 @@
 # O endereço de publicação vem de publicacao.txt (uma linha), ex.: https://github.com/SEU-USUARIO/arcade-hub
 # Para distribuição, use -Certificado com a impressão digital do certificado Authenticode e
 # -SignTool com o caminho do SignTool do Windows SDK, se ele não estiver no PATH.
-param([switch]$Publicar, [string]$Certificado, [string]$SignTool = 'signtool.exe')
+param([switch]$Publicar, [switch]$InstaladorManual, [string]$Certificado, [string]$SignTool = 'signtool.exe')
 $ErrorActionPreference = 'Stop'
 $src = $PSScriptRoot; $root = Split-Path $src -Parent
 $v = (Select-String -Path (Join-Path $src 'HubInfo.cs') -Pattern '"([0-9]{4}\.[0-9.]+)"').Matches[0].Groups[1].Value
 $pub = Join-Path $src 'publicacao.txt'
 $base = ''
 if (Test-Path $pub) { $base = (Get-Content $pub | Where-Object { $_ -match '^https://' } | Select-Object -First 1).Trim().TrimEnd('/') }
-$release = $Publicar -or [bool]$base
+if ($Publicar -and $InstaladorManual) { throw 'Escolha entre os arquivos da atualização automática e o instalador manual.' }
+$release = -not $InstaladorManual -and ($Publicar -or [bool]$base)
 if ($release -or $Certificado) {
 	if ($Certificado -notmatch '^[a-fA-F0-9]{40}$') {
 		throw 'Informe -Certificado com a impressão digital de um certificado Authenticode confiável para publicar.'
@@ -65,10 +66,9 @@ try {
 	Copy-Item -LiteralPath $stagedSetup -Destination $setup -Force
 
 	$out = Join-Path $src 'publicar'
-	if (Test-Path $out) { Remove-Item -LiteralPath $out -Recurse -Force }
 	if ($release) {
-		New-Item -ItemType Directory $out | Out-Null
-		Copy-Item $zip $out
+		New-Item -ItemType Directory $out -Force | Out-Null
+		Copy-Item $zip $out -Force
 		$notes = ''; $nov = Join-Path $src 'novidades.txt'; if (Test-Path $nov) { $notes = (Get-Content $nov -Raw -Encoding UTF8).Trim() }
 		if ($base -match '^https://github\.com/[^/]+/[^/]+$') { $url = "$base/releases/download/v$v/mimic-$v.zip" } elseif ($base) { $url = "$base/mimic-$v.zip" } else { $url = "https://ENDERECO-DE-PUBLICACAO/mimic-$v.zip" }
 		$manifest = [ordered]@{ version = $v; url = $url; sha256 = $sha; notes = $notes }

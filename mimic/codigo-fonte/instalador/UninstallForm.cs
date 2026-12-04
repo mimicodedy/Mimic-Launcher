@@ -15,10 +15,9 @@ namespace ArcadeHubSetup
 
 		private Label status;
 
-		public UninstallForm()
+		public UninstallForm(string dir)
 			: base(520, 270)
 		{
-			string dir = ((Program.InstalledDir().Length > 0) ? Program.InstalledDir() : Path.GetDirectoryName(Application.ExecutablePath));
 			Title("Desinstalar o mimic", 22, 15f);
 			Text_("Remove o programa de:\n" + dir, 64, 40);
 			data = Chk("Apagar também meus dados (biblioteca, capas, backups de saves e configurações em %AppData%\\ArcadeHub)", 112, false);
@@ -44,8 +43,7 @@ namespace ArcadeHubSetup
 				{
 					status.Text = "Fechando o mimic…";
 					Refresh();
-					Core.Uninstall(dir, data.Checked);
-					MessageBox.Show(this, "O mimic foi desinstalado." + (data.Checked ? "" : "\nSeus dados continuam em %AppData%\\ArcadeHub, caso instale de novo."), "mimic");
+					Core.StartUninstall(dir, data.Checked, false);
 					Close();
 				}
 				catch (Exception ex)

@@ -2,16 +2,22 @@
    Pode ser vista de novo em Configurações › Sobre. */
 (function(){
  'use strict';
- const KEY='arcade_onboarded';
+ const KEY='mimic_intro_completed';
+ let finishIntro;
+ const ready=new Promise(resolve=>{finishIntro=resolve});
  const T=k=>window.HubLang?HubLang.t(k):k;
  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const LAST=4;   /* idioma · o que faz · trazer jogos · conta e nuvem · controles */
- let step=0,box=null,found=null;
+ let step=0,box=null,scan=null;
  const libGames=()=>{try{return customGames||[]}catch(e){return []}};
 
- async function detect(){
-  if(found)return found;
-  found={roms:0,emus:[],pc:0,ports:0};
+ function detect(){
+  if(!scan)scan=scanGames();
+  return scan;
+ }
+
+ async function scanGames(){
+  const found={roms:0,emus:[],pc:0,ports:0};
   try{found.roms=libGames().filter(g=>!g.pcStore&&!String(g.id).startsWith('rport_')).length}catch(e){}
   try{const r=await bridgeRequest('/emus/install-list',{});found.emus=(r.emulators||[]).filter(e=>e.installed).map(e=>e.name)}catch(e){}
   try{const r=await bridgeRequest('/pc/scan',{});found.pc=(r.games||[]).filter(g=>!libGames().some(x=>x.id===g.gameId)).length;found.pcList=r.games||[]}catch(e){}
@@ -22,11 +28,11 @@
  function close(done){
   if(!box)return;
   box.remove();box=null;document.removeEventListener('keydown',onKey,true);
-  if(done!==false)try{localStorage.setItem(KEY,'1')}catch(e){}
+  if(done!==false){try{localStorage.setItem(KEY,'1')}catch(e){}finishIntro()}
  }
  function onKey(e){
   if(!box)return;
-  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();step>0?go(step-1):close()}
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();if(step>0)go(step-1)}
   else if(e.key==='ArrowRight'&&!/select|input/i.test(document.activeElement.tagName)){e.preventDefault();e.stopPropagation();if(step<LAST)go(step+1)}
   else if(e.key==='ArrowLeft'&&!/select|input/i.test(document.activeElement.tagName)){e.preventDefault();e.stopPropagation();if(step>0)go(step-1)}
  }
@@ -63,20 +69,24 @@
   const sel=box.querySelector('#obLang');
   if(sel)sel.onchange=()=>{HubLang.set(sel.value);go(0)};
   if(n===2){
+   box.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>act(b.dataset.a,b));
+  }
+  (box.querySelector('select,[data-a]')||next).focus();
+  if(n===2){
    const d=await detect();if(!box||step!==2)return;
    const f=(k,v)=>{const e=box.querySelector('[data-f="'+k+'"]');if(e)e.textContent=v};
    f('roms',d.roms?T('ob.found')+' '+d.roms:'');f('pc',d.pc?T('ob.found')+' '+d.pc:'');f('emus',d.emus.length?T('ob.found')+' '+d.emus.join(', '):'');f('ports',d.ports?T('ob.found')+' '+d.ports:'');
-   box.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>act(b.dataset.a,b));
   }
-  (box.querySelector('select,[data-a],[data-nav="next"]')||next).focus();
  }
 
  async function act(a,b){
   if(a==='pc'){
+   b.disabled=true;
    const d=await detect();const novos=(d.pcList||[]).filter(g=>!libGames().some(x=>x.id===g.gameId));
+   b.disabled=false;
    const small=b.querySelector('small');
    if(!novos.length){small.textContent=T('ob.none');return}
-   try{saveAddedGames(novos.map(g=>Integracoes.pcGameObject(g)),'pc');small.textContent='✓ '+novos.length;found.pc=0}catch(e){small.textContent=e.message}
+   try{saveAddedGames(novos.map(g=>Integracoes.pcGameObject(g)),'pc');small.textContent='✓ '+novos.length;d.pc=0}catch(e){small.textContent=e.message}
    return;
   }
   close();
@@ -101,15 +111,15 @@
  function aboutButton(){
   const about=document.querySelector('.sp-about');if(!about||about.querySelector('#obAgain'))return;
   const b=document.createElement('button');b.type='button';b.className='secondary';b.id='obAgain';b.textContent=T('ob.again');b.style.marginTop='12px';
-  b.onclick=()=>{document.querySelector('#settingsModal .modal-actions button')?.click();found=null;setTimeout(open,150)};
+  b.onclick=()=>{document.querySelector('#settingsModal .modal-actions button')?.click();scan=null;setTimeout(open,150)};
   about.append(b);
  }
  const sm=document.getElementById('settingsModal');
  if(sm)new MutationObserver(()=>{if(sm.classList.contains('open'))setTimeout(aboutButton,50)}).observe(sm,{attributes:true,attributeFilter:['class']});
  document.addEventListener('hub-lang',()=>{const b=document.getElementById('obAgain');if(b)b.textContent=T('ob.again')});
 
- let first=false;try{first=localStorage.getItem(KEY)!=='1'}catch(e){}
- /* espera a tela de entrada (Google/Microsoft/convidado) fechar antes de apresentar o mimic */
- if(first)(window.MimicLogin?MimicLogin.ready:Promise.resolve()).then(()=>setTimeout(open,900));
- window.HubIntro={open};
+ let first=true;try{first=localStorage.getItem(KEY)!=='1'}catch(e){}
+ window.HubIntro={open,ready};
+ if(first)document.addEventListener('DOMContentLoaded',open,{once:true});
+ else finishIntro();
 })();
