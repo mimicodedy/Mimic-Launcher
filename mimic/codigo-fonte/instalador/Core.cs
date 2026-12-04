@@ -43,13 +43,19 @@ namespace ArcadeHubSetup
 							continue;
 						}
 						Directory.CreateDirectory(Path.GetDirectoryName(fullPath));
-						string text = fullPath + ".novo";
-						entry.ExtractToFile(text, true);
-						if (File.Exists(fullPath))
+						string pending = fullPath + ".novo-" + Guid.NewGuid().ToString("N");
+						try
 						{
-							File.Delete(fullPath);
+							entry.ExtractToFile(pending);
+							if (File.Exists(fullPath)) File.Replace(pending, fullPath, null);
+							else File.Move(pending, fullPath);
 						}
-						File.Move(text, fullPath);
+						finally
+						{
+							try { File.Delete(pending); }
+							catch (IOException) { }
+							catch (UnauthorizedAccessException) { }
+						}
 						num += entry.Length;
 					}
 				}

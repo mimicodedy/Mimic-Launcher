@@ -1,11 +1,13 @@
 ﻿# Monta o instalador do mimic. Tudo é montado numa pasta temporária e apagado no fim: nada fica repetido no projeto.
-#   ..\mimic-Setup-<versão>.exe   o que o jogador baixa e instala (substitui o anterior)
+#   ..\mimic-Setup-<versão>.exe   o que o jogador baixa e instala
 # Só para publicar (com publicacao.txt ou -Publicar), também cria a pasta publicar\ com os 3 arquivos da Release:
 #   publicar\mimic-<versão>.zip            pacote da atualização automática
 #   publicar\mimic-Portatil-<versão>.zip   versão portátil
 #   publicar\atualizacao.json                  manifesto (versão, endereço e SHA-256)
 # O endereço de publicação vem de publicacao.txt (uma linha), ex.: https://github.com/SEU-USUARIO/arcade-hub
-param([switch]$Publicar)
+# Para distribuição, use -Certificado com a impressão digital do certificado Authenticode e
+# -SignTool com o caminho do SignTool do Windows SDK, se ele não estiver no PATH.
+param([switch]$Publicar, [string]$Certificado, [string]$SignTool = 'signtool.exe')
 $ErrorActionPreference = 'Stop'
 $src = $PSScriptRoot; $root = Split-Path $src -Parent
 $v = (Select-String -Path (Join-Path $src 'HubInfo.cs') -Pattern '"([0-9]{4}\.[0-9.]+)"').Matches[0].Groups[1].Value
@@ -13,6 +15,23 @@ $pub = Join-Path $src 'publicacao.txt'
 $base = ''
 if (Test-Path $pub) { $base = (Get-Content $pub | Where-Object { $_ -match '^https://' } | Select-Object -First 1).Trim().TrimEnd('/') }
 $release = $Publicar -or [bool]$base
+if ($release -or $Certificado) {
+	if ($Certificado -notmatch '^[a-fA-F0-9]{40}$') {
+		throw 'Informe -Certificado com a impressão digital de um certificado Authenticode confiável para publicar.'
+	}
+	$signer = Get-Command -Name $SignTool -CommandType Application -ErrorAction Stop
+}
+
+function Sign-ReleaseFile([string]$file) {
+	if (-not $signer) { return }
+	& $signer.Source sign /sha1 $Certificado /fd SHA256 /tr 'http://timestamp.digicert.com' /td SHA256 $file
+	if ($LASTEXITCODE -ne 0) { throw "Falha ao assinar: $file" }
+	$signature = Get-AuthenticodeSignature -LiteralPath $file
+	if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Thumbprint -ne $Certificado -or
+		-not $signature.TimeStamperCertificate) {
+		throw "Assinatura Authenticode ou carimbo de tempo inválido: $file"
+	}
+}
 
 # pasta de montagem temporária (fora do projeto)
 $tmp = Join-Path $env:TEMP ("mimic-pacote-" + [Guid]::NewGuid().ToString('N'))
@@ -22,6 +41,7 @@ try {
 	# o mimic.exe do pacote é compilado de novo AQUI, sem o modo de desenvolvedor (nunca o da pasta, que é a versão de dev)
 	& (Join-Path $src 'Compilar.ps1') -Release -Saida $app
 	if (-not (Test-Path (Join-Path $app 'mimic.exe'))) { throw 'Falha ao compilar a versão dos jogadores.' }
+	Sign-ReleaseFile (Join-Path $app 'mimic.exe')
 	foreach ($f in 'mimic.html','Microsoft.Web.WebView2.Core.dll','Microsoft.Web.WebView2.WinForms.dll','WebView2Loader.dll') { Copy-Item (Join-Path $root $f) $app }
 	Copy-Item (Join-Path $root 'assets') (Join-Path $app 'assets') -Recurse
 	# identificadores PÚBLICOS dos apps OAuth (Google/Microsoft) do mimic — veja docs\CLOUD_SETUP.md
@@ -35,12 +55,14 @@ try {
 	$sha = (Get-FileHash -Algorithm SHA256 $zip).Hash.ToLowerInvariant()
 
 	$csc = "$env:windir\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
-	Get-ChildItem $root -Filter '*-Setup-*.exe' | Where-Object { $_.Name -like 'mimic-Setup-*' -or $_.Name -like 'ArcadeHub-Setup-*' } | Remove-Item -Force
 	$setup = Join-Path $root "mimic-Setup-$v.exe"
+	$stagedSetup = Join-Path $tmp (Split-Path $setup -Leaf)
 	$icon = @(); $ico = Join-Path $root 'assets\icone.ico'; if (Test-Path $ico) { $icon = @("/win32icon:$ico") }
 	$inst = Get-ChildItem (Join-Path $src 'instalador') -Filter *.cs | ForEach-Object FullName
-	& $csc /nologo /target:winexe /optimize+ "/out:$setup" "/resource:$zip,payload.zip" $icon /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll $inst
+	& $csc /nologo /target:winexe /optimize+ "/out:$stagedSetup" "/resource:$zip,payload.zip" $icon /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll $inst
 	if ($LASTEXITCODE -ne 0) { throw 'Falha ao compilar o instalador.' }
+	Sign-ReleaseFile $stagedSetup
+	Copy-Item -LiteralPath $stagedSetup -Destination $setup -Force
 
 	$out = Join-Path $src 'publicar'
 	if (Test-Path $out) { Remove-Item -LiteralPath $out -Recurse -Force }

@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
@@ -17,7 +18,7 @@ namespace ArcadeHub
 
 		// Onde o mimic procura versões novas de si mesmo: as Releases deste repositório no GitHub.
 		// Cada Release traz mimic-<versão>.zip e atualizacao.json (gerados por Empacotar.ps1 -Publicar).
-		public const string OfficialRepo = "leonardoded/mimic";
+		public const string OfficialRepo = "mimicodedy/Mimic-Releases";
 
 		public static string Repo
 		{
@@ -181,6 +182,27 @@ namespace ArcadeHub
 			return null;
 		}
 
+		private static void VerifyInstalledSignature(string installed)
+		{
+			if (WinTrust.Verify(installed) != 0)
+				throw new ApiException("Esta instalação precisa ser atualizada manualmente para uma versão assinada.", 400);
+		}
+
+		private static void VerifyUpdatePublisher(string installed, string candidate)
+		{
+			VerifyInstalledSignature(installed);
+			if (WinTrust.Verify(candidate) != 0)
+				throw new ApiException("A atualização não tem uma assinatura Authenticode válida.", 400);
+
+			using (var current = X509Certificate.CreateFromSignedFile(installed))
+			using (var next = X509Certificate.CreateFromSignedFile(candidate))
+			{
+				if (current.GetKeyAlgorithm() != next.GetKeyAlgorithm() ||
+					current.GetPublicKeyString() != next.GetPublicKeyString())
+					throw new ApiException("A chave de assinatura da atualização é diferente da instalação atual.", 400);
+			}
+		}
+
 		// instala sempre com os nomes novos: ArcadeHub.exe → mimic.exe e ArcadeHub.html → mimic.html
 		private static void NormalizeNames(string dir)
 		{
@@ -221,6 +243,8 @@ namespace ArcadeHub
 					throw new ApiException("Verifique as atualizações primeiro.", 400);
 				}
 				string text = Util.S(dictionary, "version");
+				if (!Regex.IsMatch(text, @"^\d{4}\.\d{1,2}\.\d{1,2}(\.\d+)?$") || !Newer(text, HubInfo.Version))
+					throw new ApiException("O pacote deve ser de uma versão mais recente do Mimic.", 400);
 				if (ReadyVersion == text && Directory.Exists(Path.Combine(Dir, "staged")))
 				{
 					return;
@@ -240,6 +264,8 @@ namespace ArcadeHub
 				{
 					throw new ApiException("O pacote precisa ser .zip ou .exe.", 400);
 				}
+				VerifyInstalledSignature(Application.ExecutablePath);
+				ReadyVersion = "";
 				if (Directory.Exists(Dir))
 				{
 					Directory.Delete(Dir, true);
@@ -300,6 +326,7 @@ namespace ArcadeHub
 				{
 				}
 				NormalizeNames(text5);
+				VerifyUpdatePublisher(Application.ExecutablePath, Path.Combine(text5, "mimic.exe"));
 				File.WriteAllText(Path.Combine(Dir, "versao.txt"), text);
 				ReadyVersion = text;
 				Store.Info("Atualização " + text + " baixada e conferida (SHA-256); será aplicada ao fechar o mimic.");
@@ -352,7 +379,12 @@ namespace ArcadeHub
 				{
 					try { if (!instance.WaitOne(0)) return; }
 					catch (AbandonedMutexException) { }
-					try { ReplaceFiles(Path.Combine(update, "staged"), target, Path.Combine(update, "rollback")); }
+					try
+					{
+						var staged = Path.Combine(update, "staged");
+						VerifyUpdatePublisher(Application.ExecutablePath, Path.Combine(staged, "mimic.exe"));
+						ReplaceFiles(staged, target, Path.Combine(update, "rollback"));
+					}
 					finally { instance.ReleaseMutex(); }
 				}
 				Store.Info("Atualização do Mimic aplicada.");
