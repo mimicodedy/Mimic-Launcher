@@ -33,7 +33,7 @@
     'm4.t': 'My stats', 'm4.p': 'Playtime, most played games and stats about your library.',
     'm5.t': 'Portuguese, English and Spanish', 'm5.p': 'Made in Brazil, with error messages that tell you what to do.',
     'm6.t': 'Portable version', 'm6.p': 'Rather not install? Extract the .zip to a USB drive and open mimic.exe.',
-    'scr.eyebrow': 'Inside', 'scr.title': 'See the real mimic', 'scr.lead': 'Screenshots taken straight from the app, no mockups.',
+    'scr.eyebrow': 'Inside', 'scr.title': 'See the real mimic', 'scr.lead': 'Real app screenshots, with a sample library.', 'scr.t0': 'Library',
     'scr.t1': 'Home', 'scr.t2': 'Ports', 'scr.t3': 'Port page', 'scr.t4': 'Emulation', 'scr.t5': 'Systems', 'scr.t6': 'PC games', 'scr.t7': 'Game page', 'scr.t8': 'Search', 'scr.t9': 'Settings', 'scr.t10': 'Welcome',
     'con.eyebrow': 'From your childhood to today', 'con.title': 'From Atari to PS3, every console in its place',
     'con.lead': 'Pick a console and mimic shows what is missing: emulator, BIOS and games. It solves it step by step.',
@@ -58,7 +58,8 @@
 
   var CAPS = {
     pt: {
-      'inicio': 'Início: destaques, atalhos e o que há de novo.',
+      'biblioteca': 'Biblioteca: jogos de PC, ports e clássicos juntos, com capa e filtros.',
+      'inicio': 'Início: seus jogos, destaques e o que há de novo.',
       'ports': 'Ports: lançamentos, novidades no radar e os mais confirmados.',
       'port-detalhe': 'Página do port: instale, veja o que precisa e siga o passo a passo.',
       'emulacao': 'Emulação: todos os seus jogos separados por console.',
@@ -70,7 +71,8 @@
       'boas-vindas': 'Boas-vindas: o mimic explica tudo na primeira vez.'
     },
     en: {
-      'inicio': 'Home: highlights, shortcuts and what is new.',
+      'biblioteca': 'Library: PC games, ports and classics together, with covers and filters.',
+      'inicio': 'Home: your games, highlights and what is new.',
       'ports': 'Ports: new releases, on the radar and most confirmed.',
       'port-detalhe': 'Port page: install, see what it needs and follow the steps.',
       'emulacao': 'Emulation: all your games sorted by console.',

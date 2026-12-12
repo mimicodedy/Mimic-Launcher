@@ -74,7 +74,8 @@ Jogos de PC, ports, ROMs, sistemas e emuladores de uma vez só, com filtros por 
 
 | | |
 |---|---|
-| ![Início](docs/img/telas/inicio.jpg) | ![Ports](docs/img/telas/ports.jpg) |
+| ![Biblioteca](docs/img/telas/biblioteca.jpg) | ![Início](docs/img/telas/inicio.jpg) |
+| ![Jogos de PC](docs/img/telas/jogos-pc.jpg) | ![Ports](docs/img/telas/ports.jpg) |
 | ![Página do port](docs/img/telas/port-detalhe.jpg) | ![Emulação](docs/img/telas/emulacao.jpg) |
 | ![Sistemas](docs/img/telas/sistemas.jpg) | ![Ficha do jogo](docs/img/telas/pc-detalhe.jpg) |
 | ![Configurações](docs/img/telas/configuracoes.jpg) | ![Boas-vindas](docs/img/telas/boas-vindas.jpg) |
