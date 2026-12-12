@@ -1,0 +1,192 @@
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ---------- English ---------- */
+  var EN = {
+    'nav.features': 'Features', 'nav.screens': 'Screens', 'nav.consoles': 'Consoles', 'nav.how': 'How it works', 'nav.faq': 'FAQ', 'nav.download': 'Download',
+    'hero.kicker': 'Free for Windows 10 and 11',
+    'hero.title': 'A game console<br>with <em>every console</em> inside.',
+    'hero.lead': 'PC games, emulator classics and fan-made PC ports — together in one library that looks like a console and is ready for your controller.',
+    'hero.cta': 'Download for Windows', 'hero.github': 'View on GitHub', 'hero.meta': 'no account, no ads',
+    'hero.fc1': 'PC ports', 'hero.fc2': 'PC games in the catalog',
+    'stats.pc': 'PC games in the catalog', 'stats.ports': 'ports & recomps cataloged', 'stats.consoles': 'consoles and systems', 'stats.emus': 'emulators recognized',
+    'feat.eyebrow': 'All in one place', 'feat.title': 'Stop opening ten programs to play one game.',
+    'feat.lead': 'mimic finds what you already have, builds a library with cover art and opens every game in the right program. You just pick and play.',
+    'f1.tag': 'PC ports', 'f1.title': 'Classics rebuilt to run natively on PC',
+    'f1.text': 'Zelda 64 Recompiled, Sonic Unleashed, Perfect Dark, Star Fox 64… mimic has a catalog with thousands of ports and recomps, shows what each one needs and sets it up step by step. When a new version ships, you update in one click.',
+    'f1.l1': '"How to set up" guide with the next action', 'f1.l2': 'Release notes and update history', 'f1.l3': 'Port mods and tools under "Manage"',
+    'f2.tag': 'Emulation', 'f2.title': 'The right emulator for every console',
+    'f2.text': 'DuckStation, PCSX2, RPCS3, Dolphin, Cemu, PPSSPP, melonDS, xemu… mimic recommends, installs and configures them. Your ROMs show up with covers, sorted by console.',
+    'f3.tag': 'PC games', 'f3.title': 'Steam, Epic, GOG and the rest, together',
+    'f3.text': 'It finds installed games across every store and accepts any .exe too. A catalog with 156k+ games fills in covers, details and screenshots.',
+    'f4.tag': 'Search', 'f4.title': 'One search that looks everywhere',
+    'f4.text': 'Type "mario" and see PC games, ports, emulation ROMs, systems and emulators at once — with category filters.',
+    'f5.tag': 'Couch-ready', 'f5.title': 'Fully navigable with a controller',
+    'f5.text': 'Xbox, PlayStation or generic: just plug it in. Sliding tabs, covers that ripple in and a focus ring that follows your choice. Keyboard works too.',
+    'f6.tag': 'mimic guide', 'f6.title': 'It talks to you and walks you through',
+    'f6.text': '"Scan my whole PC", "My games are in a folder", "I want to play a console"… Pick a path and mimic does the rest: finds emulators in any folder, PC games, ports and ROM folders. It only looks — it never moves anything.',
+    'm1.t': 'Protected saves', 'm1.p': 'Automatic backup after every session, with versions to roll back to.',
+    'm2.t': 'Updates itself', 'm2.p': 'New versions come straight from GitHub, verified by SHA-256.',
+    'm3.t': 'Turbo downloads', 'm3.p': 'Multiple connections at once, with destination folder and free space checked first.',
+    'm4.t': 'My stats', 'm4.p': 'Playtime, most played games and stats about your library.',
+    'm5.t': 'Portuguese, English and Spanish', 'm5.p': 'Made in Brazil, with error messages that tell you what to do.',
+    'm6.t': 'Portable version', 'm6.p': 'Rather not install? Extract the .zip to a USB drive and open mimic.exe.',
+    'scr.eyebrow': 'Inside', 'scr.title': 'See the real mimic', 'scr.lead': 'Screenshots taken straight from the app, no mockups.',
+    'scr.t1': 'Home', 'scr.t2': 'Ports', 'scr.t3': 'Port page', 'scr.t4': 'Emulation', 'scr.t5': 'Systems', 'scr.t6': 'PC games', 'scr.t7': 'Game page', 'scr.t8': 'Search', 'scr.t9': 'Settings', 'scr.t10': 'Welcome',
+    'con.eyebrow': 'From your childhood to today', 'con.title': 'From Atari to PS3, every console in its place',
+    'con.lead': 'Pick a console and mimic shows what is missing: emulator, BIOS and games. It solves it step by step.',
+    'how.eyebrow': 'Start in one minute', 'how.title': 'Three steps and you are playing',
+    'how.s1t': 'Download and open', 'how.s1p': '~15 MB installer. No account, no sign-up — you can use it as a guest.',
+    'how.s2t': 'Let mimic look around', 'how.s2p': 'It finds PC games, emulators, ports and ROM folders already on your computer.',
+    'how.s3t': 'Grab the controller', 'how.s3p': 'Browse the covers, pick and play. mimic opens each game in the right program.',
+    'dl.title': 'Download mimic', 'dl.lead': 'Free. For Windows 10 and 11 (64-bit). The download is public and needs no GitHub login.',
+    'dl.exe': 'Download installer (.exe)', 'dl.zip': 'Portable version (.zip)', 'dl.version': 'Version', 'dl.all': 'all versions',
+    'dl.note': 'The first time, Windows may show <b>"Windows protected your PC"</b>. Click <b>More info → Run anyway</b>. mimic does not use a paid certificate; every version has its SHA-256 published on GitHub.',
+    'faq.title': 'Frequently asked questions',
+    'q1.q': 'Is mimic free?', 'q1.a': 'Yes. Downloading and using mimic is free, with no ads and no account required.',
+    'q2.q': 'Does mimic come with games?', 'q2.a': 'No. mimic organizes and launches the games you already have: PC games from your stores, your copies of console games and ports that ask for your original game files. Only use copies you have the right to use.',
+    'q3.q': 'Do I have to set up emulators by hand?', 'q3.a': 'No. Pick the console and mimic recommends the emulator, installs it from the official source and shows what is missing (like the BIOS). If you already have emulators, it finds them.',
+    'q4.q': 'Is it safe?', 'q4.a': 'mimic is distributed only through GitHub, and every version has its SHA-256 published. The auto-updater checks it before installing. The PC scan only reads folders — it never moves or deletes anything.',
+    'q5.q': 'Where are my saves?', 'q5.a': 'On your PC, as always. mimic backs them up after every session and keeps previous versions, so you can roll back if something goes wrong.',
+    'q6.q': 'What are the requirements?', 'q6.a': 'Windows 10 or 11, 64-bit, with Microsoft Edge WebView2 (already part of Windows). Each game has its own game or emulator requirements.',
+    'q7.q': 'Does it work with PS4/PS5 controllers?', 'q7.a': 'Yes. Xbox, PlayStation and generic controllers work, with a live button test and on-screen symbols that match your controller.',
+    'foot.releases': 'Releases', 'foot.issues': 'Report a problem', 'foot.made': 'made in Brazil',
+    'foot.legal': 'mimic is not affiliated with Nintendo, Sony, Microsoft, Sega, Valve, Epic Games, GOG or any publisher. All trademarks and cover art belong to their owners. mimic does not distribute games, ROMs or BIOS files.'
+  };
+
+  var CAPS = {
+    pt: {
+      'inicio': 'Início: destaques, atalhos e o que há de novo.',
+      'ports': 'Ports: lançamentos, novidades no radar e os mais confirmados.',
+      'port-detalhe': 'Página do port: instale, veja o que precisa e siga o passo a passo.',
+      'emulacao': 'Emulação: todos os seus jogos separados por console.',
+      'sistemas': 'Sistemas: escolha um console e o mimic configura emulador, BIOS e jogos.',
+      'jogos-pc': 'Jogos de PC: ache os instalados em todas as lojas ou anexe um .exe.',
+      'pc-detalhe': 'Ficha do jogo: imagens, fontes conferidas e o próximo passo.',
+      'busca': 'Busca: PC, ports, emulação, sistemas e emuladores de uma vez.',
+      'configuracoes': 'Configurações: emuladores, controle, aparência, saves e muito mais.',
+      'boas-vindas': 'Boas-vindas: o mimic explica tudo na primeira vez.'
+    },
+    en: {
+      'inicio': 'Home: highlights, shortcuts and what is new.',
+      'ports': 'Ports: new releases, on the radar and most confirmed.',
+      'port-detalhe': 'Port page: install, see what it needs and follow the steps.',
+      'emulacao': 'Emulation: all your games sorted by console.',
+      'sistemas': 'Systems: pick a console and mimic sets up emulator, BIOS and games.',
+      'jogos-pc': 'PC games: find installed games across stores or attach an .exe.',
+      'pc-detalhe': 'Game page: screenshots, verified sources and the next step.',
+      'busca': 'Search: PC, ports, emulation, systems and emulators at once.',
+      'configuracoes': 'Settings: emulators, controller, looks, saves and more.',
+      'boas-vindas': 'Welcome: mimic explains everything the first time.'
+    }
+  };
+
+  /* ---------- language ---------- */
+  var PT = {};
+  $$('[data-i18n]').forEach(function (el) { PT[el.getAttribute('data-i18n')] = el.textContent; });
+  $$('[data-i18n-html]').forEach(function (el) { PT[el.getAttribute('data-i18n-html')] = el.innerHTML; });
+  var lang = 'pt';
+  try { lang = localStorage.getItem('mimic_site_lang') || ((navigator.language || 'pt').toLowerCase().indexOf('pt') === 0 ? 'pt' : 'en'); } catch (e) {}
+
+  function applyLang(l) {
+    lang = l;
+    var dict = l === 'en' ? EN : PT;
+    $$('[data-i18n]').forEach(function (el) { var k = el.getAttribute('data-i18n'); if (dict[k] != null) el.textContent = dict[k]; });
+    $$('[data-i18n-html]').forEach(function (el) { var k = el.getAttribute('data-i18n-html'); if (dict[k] != null) el.innerHTML = dict[k]; });
+    document.documentElement.lang = l === 'en' ? 'en' : 'pt-BR';
+    $('#lang').textContent = l === 'en' ? 'PT' : 'EN';
+    var on = $('#shotTabs .on'); if (on) $('#shotCap').textContent = CAPS[l][on.getAttribute('data-shot')];
+    if (releaseDate) setDate();
+    try { localStorage.setItem('mimic_site_lang', l); } catch (e) {}
+  }
+  $('#lang').addEventListener('click', function () { applyLang(lang === 'en' ? 'pt' : 'en'); });
+
+  /* ---------- cover wall ---------- */
+  var covers = ['ports-zelda64recomp', 'retro-1', 'pc-1245620', 'ports-unleashedrecomp', 'retro-0', 'ports-starfox64recomp', 'pc-1174180', 'retro-2',
+    'ports-perfectdark', 'retro-3', 'ports-super-mario-64-recomp', 'pc-292030', 'retro-5', 'ports-spaghettikart', 'retro-6', 'ports-zeldawwhdrecomp',
+    'pc-1593500', 'retro-7', 'ports-jetsetradiofuture-unleashed', 'retro-8', 'ports-cv64recomp', 'pc-271590', 'retro-9', 'ports-doom64-ex-plus-enhanced', 'retro-10'];
+  var wall = $('#wall');
+  var html = covers.map(function (c) { return '<img src="img/capas/' + c + '.jpg" alt="" loading="lazy">'; }).join('');
+  wall.innerHTML = html + html;
+
+  /* ---------- consoles ---------- */
+  var CONS = [['atari2600', 'Atari 2600'], ['nes', 'NES'], ['snes', 'Super Nintendo'], ['n64', 'Nintendo 64'], ['gamecube', 'GameCube'], ['wii', 'Wii'], ['gba', 'Game Boy Advance'], ['nds', 'Nintendo DS'],
+    ['ps1', 'PlayStation'], ['ps2', 'PlayStation 2'], ['ps3', 'PlayStation 3'], ['mastersystem', 'Master System'], ['saturn', 'Saturn'], ['dreamcast', 'Dreamcast'], ['xbox', 'Xbox'], ['x360', 'Xbox 360']];
+  $('#consoleGrid').innerHTML = CONS.map(function (c, i) {
+    return '<div class="console reveal" style="transition-delay:' + (i % 8) * 50 + 'ms"><img src="img/consoles/' + c[0] + '.webp" alt="' + c[1] + '" loading="lazy"><span>' + c[1] + '</span></div>';
+  }).join('');
+  var EMUS = ['RetroArch', 'DuckStation', 'PCSX2', 'RPCS3', 'PPSSPP', 'Dolphin', 'Cemu', 'melonDS', 'Azahar', 'xemu', 'Xenia', 'Flycast', 'mGBA', 'Vita3K', 'Snes9x', 'MAME', 'shadPS4', 'Project64', 'Redream', 'Mesen', 'bsnes', 'ares', 'FinalBurn Neo', 'DeSmuME'];
+  $('#emuChips').innerHTML = EMUS.map(function (e) { return '<span>' + e + '</span>'; }).join('');
+
+  /* ---------- screenshot viewer ---------- */
+  var img = $('#shotImg');
+  function show(btn) {
+    $$('#shotTabs button').forEach(function (b) { b.classList.toggle('on', b === btn); b.setAttribute('aria-selected', b === btn); });
+    var k = btn.getAttribute('data-shot');
+    img.classList.add('fade');
+    var pre = new Image();
+    pre.onload = function () { img.src = pre.src; img.alt = btn.textContent; img.classList.remove('fade'); };
+    pre.src = 'img/telas/' + k + '.jpg';
+    $('#shotTitle').textContent = 'mimic — ' + btn.textContent;
+    $('#shotCap').textContent = CAPS[lang][k];
+  }
+  $$('#shotTabs button').forEach(function (b) { b.addEventListener('click', function () { show(b); stopAuto(); }); });
+  var auto = setInterval(function () {
+    var bs = $$('#shotTabs button'), i = bs.indexOf($('#shotTabs .on'));
+    if (isVisible($('#telas'))) show(bs[(i + 1) % bs.length]);
+  }, 5000);
+  function stopAuto() { clearInterval(auto); }
+  function isVisible(el) { var r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }
+
+  /* ---------- reveal + counters ---------- */
+  function fmt(n) { return n.toLocaleString(lang === 'en' ? 'en-US' : 'pt-BR'); }
+  function count(el) {
+    var to = +el.getAttribute('data-count'), suf = el.getAttribute('data-suffix') || '', t0 = null;
+    function step(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / 1600), e = 1 - Math.pow(1 - p, 3); el.textContent = fmt(Math.round(to * e)) + suf; if (p < 1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        var c = e.target.querySelector('[data-count]'); if (c) count(c);
+        io.unobserve(e.target);
+      });
+    }, { threshold: .12 });
+    $$('.reveal').forEach(function (el) { io.observe(el); });
+  } else { $$('.reveal').forEach(function (el) { el.classList.add('in'); }); }
+
+  var nav = $('.nav');
+  addEventListener('scroll', function () { nav.classList.toggle('solid', scrollY > 30); }, { passive: true });
+
+  /* ---------- latest release from GitHub ---------- */
+  var releaseDate = null;
+  function setDate() {
+    var d = new Date(releaseDate);
+    $$('[data-date]').forEach(function (el) {
+      el.textContent = d.toLocaleDateString(lang === 'en' ? 'en-US' : 'pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+    });
+  }
+  fetch('https://api.github.com/repos/mimicodedy/Mimic-Releases/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (rel) {
+      var exe = null, zip = null;
+      (rel.assets || []).forEach(function (a) {
+        if (/setup.*\.exe$/i.test(a.name)) exe = a;
+        else if (/\.zip$/i.test(a.name)) zip = a;
+      });
+      if (exe) {
+        $$('[data-dl=exe]').forEach(function (a) { a.href = exe.browser_download_url; });
+        $$('[data-size]').forEach(function (el) { el.textContent = Math.round(exe.size / 1048576) + ' MB'; });
+      }
+      if (zip) $$('[data-dl=zip]').forEach(function (a) { a.href = zip.browser_download_url; });
+      if (rel.tag_name) $$('[data-ver]').forEach(function (el) { el.textContent = rel.tag_name; });
+      if (rel.published_at) { releaseDate = rel.published_at; setDate(); }
+    })
+    .catch(function () { /* links already point to the releases page */ });
+
+  applyLang(lang);
+})();

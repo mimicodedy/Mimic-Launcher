@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mimic — um videogame com todos os consoles dentro</title>
+<meta name="description" content="mimic é um launcher grátis para Windows que junta jogos de PC, clássicos de emulador e ports feitos por fãs numa biblioteca só, pronta para jogar com o controle.">
+<meta name="theme-color" content="#0f1016">
+<link rel="icon" type="image/svg+xml" href="img/marca/mimic-icone.svg">
+<link rel="apple-touch-icon" href="img/marca/mimic-icone.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="mimic — um videogame com todos os consoles dentro">
+<meta property="og:description" content="Jogos de PC, emuladores e ports para PC numa biblioteca só. Grátis para Windows.">
+<meta property="og:image" content="https://mimicodedy.github.io/Mimic-Launcher/img/marketing/social.png">
+<meta property="og:url" content="https://mimicodedy.github.io/Mimic-Launcher/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mimicodedy.github.io/Mimic-Launcher/img/marketing/social.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav" id="topo">
+  <a class="nav-logo" href="#topo" aria-label="mimic">
+    <img src="img/marca/mimic-icone.svg" alt="" width="36" height="36">
+    <span>mimic</span>
+  </a>
+  <nav class="nav-links" aria-label="Seções">
+    <a href="#recursos" data-i18n="nav.features">Recursos</a>
+    <a href="#telas" data-i18n="nav.screens">Telas</a>
+    <a href="#consoles" data-i18n="nav.consoles">Consoles</a>
+    <a href="#como" data-i18n="nav.how">Como funciona</a>
+    <a href="#faq" data-i18n="nav.faq">FAQ</a>
+  </nav>
+  <div class="nav-right">
+    <button class="lang" type="button" id="lang" aria-label="Mudar idioma / Change language">EN</button>
+    <a class="icon-btn" href="https://github.com/mimicodedy/Mimic-Launcher" target="_blank" rel="noopener" aria-label="GitHub">
+      <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+    <a class="btn btn-red btn-sm" href="#baixar" data-i18n="nav.download">Baixar</a>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-copy reveal">
+    <p class="kicker"><span class="dot"></span><span data-i18n="hero.kicker">Grátis para Windows 10 e 11</span></p>
+    <h1 data-i18n-html="hero.title">Um videogame<br>com <em>todos os consoles</em> dentro.</h1>
+    <p class="lead" data-i18n="hero.lead">Jogos de PC, clássicos de emulador e ports feitos por fãs — juntos numa biblioteca só, com cara de console e pronta para o seu controle.</p>
+    <div class="cta-row">
+      <a class="btn btn-red btn-lg" data-dl="exe" href="https://github.com/mimicodedy/Mimic-Releases/releases/download/v2026.12.08.1/mimic-Setup-2026.12.08.1.exe">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3 5.5 10.5 4.4v7.1H3zm0 13 7.5 1.1v-7H3zm8.4 1.2L21 21v-8.4h-9.6zm0-15.4v7.2H21V3z"/></svg>
+        <span data-i18n="hero.cta">Baixar para Windows</span>
+      </a>
+      <a class="btn btn-ghost btn-lg" href="https://github.com/mimicodedy/Mimic-Launcher" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span data-i18n="hero.github">Ver no GitHub</span>
+      </a>
+    </div>
+    <p class="meta"><span data-ver>v2026.12.08.1</span> · <span data-size>14 MB</span> · <span data-i18n="hero.meta">sem conta, sem anúncios</span></p>
+  </div>
+  <div class="hero-shot reveal">
+    <div class="window">
+      <div class="window-bar"><i></i><i></i><i></i><span>mimic</span></div>
+      <img src="img/telas/inicio.jpg" alt="Tela inicial do mimic com destaques de jogos de PC" width="1920" height="1080" fetchpriority="high">
+    </div>
+    <img class="hero-mascot" src="img/marca/mimic-rosto.svg" alt="" aria-hidden="true">
+    <div class="float-card fc1"><b>3.200+</b><span data-i18n="hero.fc1">ports para PC</span></div>
+    <div class="float-card fc2"><b>156 mil+</b><span data-i18n="hero.fc2">jogos de PC no catálogo</span></div>
+  </div>
+</section>
+
+<!-- WALL -->
+<section class="wall" aria-hidden="true">
+  <div class="wall-track" id="wall"></div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stat reveal"><b data-count="156616" data-suffix="+">156.616</b><span data-i18n="stats.pc">jogos de PC no catálogo</span></div>
+  <div class="stat reveal"><b data-count="3271">3.271</b><span data-i18n="stats.ports">ports e recomps catalogados</span></div>
+  <div class="stat reveal"><b data-count="60" data-suffix="+">60+</b><span data-i18n="stats.consoles">consoles e sistemas</span></div>
+  <div class="stat reveal"><b data-count="30" data-suffix="+">30+</b><span data-i18n="stats.emus">emuladores reconhecidos</span></div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="recursos">
+  <header class="sec-head reveal">
+    <p class="eyebrow" data-i18n="feat.eyebrow">Tudo num lugar só</p>
+    <h2 data-i18n="feat.title">Chega de abrir dez programas pra jogar um jogo.</h2>
+    <p data-i18n="feat.lead">O mimic acha o que você já tem, monta a biblioteca com capas e abre cada jogo no programa certo. Você só escolhe e joga.</p>
+  </header>
+
+  <div class="bento">
+    <article class="card card-xl reveal">
+      <div class="card-copy">
+        <span class="tag tag-red" data-i18n="f1.tag">Ports para PC</span>
+        <h3 data-i18n="f1.title">Clássicos refeitos para rodar nativo no PC</h3>
+        <p data-i18n="f1.text">Zelda 64 Recompiled, Sonic Unleashed, Perfect Dark, Star Fox 64… O mimic tem um catálogo com milhares de ports e recomps, mostra o que cada um precisa e prepara tudo com um passo a passo. Quando sai versão nova, você atualiza com um clique.</p>
+        <ul class="ticks">
+          <li data-i18n="f1.l1">Guia "Como configurar" com a próxima ação</li>
+          <li data-i18n="f1.l2">Notas de versão e histórico de atualizações</li>
+          <li data-i18n="f1.l3">Mods e ferramentas do port em "Gerenciar"</li>
+        </ul>
+      </div>
+      <img src="img/telas/port-detalhe.jpg" alt="Página de um port no mimic" loading="lazy">
+    </article>
+
+    <article class="card reveal">
+      <span class="tag" data-i18n="f2.tag">Emulação</span>
+      <h3 data-i18n="f2.title">O emulador certo para cada console</h3>
+      <p data-i18n="f2.text">DuckStation, PCSX2, RPCS3, Dolphin, Cemu, PPSSPP, melonDS, xemu… O mimic indica, instala e configura. Seus ROMs aparecem com capa, separados por console.</p>
+      <img src="img/telas/emulacao.jpg" alt="Jogos por console no mimic" loading="lazy">
+    </article>
+
+    <article class="card reveal">
+      <span class="tag" data-i18n="f3.tag">Jogos de PC</span>
+      <h3 data-i18n="f3.title">Steam, Epic, GOG e o resto juntos</h3>
+      <p data-i18n="f3.text">Ele procura os jogos instalados em todas as lojas e também aceita qualquer .exe. Um catálogo com mais de 156 mil jogos ajuda a achar capa, ficha e imagens.</p>
+      <img src="img/telas/jogos-pc.jpg" alt="Aba Jogos de PC" loading="lazy">
+    </article>
+
+    <article class="card reveal">
+      <span class="tag" data-i18n="f4.tag">Busca</span>
+      <h3 data-i18n="f4.title">Uma busca que olha tudo</h3>
+      <p data-i18n="f4.text">Digite "mario" e veja ao mesmo tempo jogos de PC, ports, ROMs de emulação, sistemas e emuladores — com filtros por categoria.</p>
+      <img src="img/telas/busca.jpg" alt="Busca do mimic" loading="lazy">
+    </article>
+
+    <article class="card reveal">
+      <span class="tag" data-i18n="f5.tag">Feito para o sofá</span>
+      <h3 data-i18n="f5.title">Navega todo no controle</h3>
+      <p data-i18n="f5.text">Xbox, PlayStation ou genérico: é só ligar. Abas que deslizam, capas que entram em onda e um contorno que acompanha o que você escolhe. Teclado também funciona.</p>
+      <img src="img/telas/controle.jpg" alt="Tela de controle do mimic" loading="lazy">
+    </article>
+
+    <article class="card card-wide reveal">
+      <div class="card-copy">
+        <span class="tag" data-i18n="f6.tag">Guia do mimic</span>
+        <h3 data-i18n="f6.title">Ele conversa com você e leva pela mão</h3>
+        <p data-i18n="f6.text">"Procurar tudo no meu PC", "Meus jogos estão numa pasta", "Quero jogar um console"… Escolha um caminho e o mimic faz o resto: acha emuladores em qualquer pasta, jogos de PC, ports e pastas de ROMs. Ele só olha — não muda nada de lugar.</p>
+      </div>
+      <img src="img/telas/guia.jpg" alt="Guia que ajuda a adicionar jogos" loading="lazy">
+    </article>
+  </div>
+
+  <div class="mini-grid">
+    <div class="mini reveal"><span class="mini-i">💾</span><h4 data-i18n="m1.t">Saves protegidos</h4><p data-i18n="m1.p">Backup automático depois de cada partida, com versões para voltar atrás.</p></div>
+    <div class="mini reveal"><span class="mini-i">⟳</span><h4 data-i18n="m2.t">Atualiza sozinho</h4><p data-i18n="m2.p">Novas versões chegam direto do GitHub, conferidas pelo SHA-256.</p></div>
+    <div class="mini reveal"><span class="mini-i">⇣</span><h4 data-i18n="m3.t">Downloads turbinados</h4><p data-i18n="m3.p">Várias conexões ao mesmo tempo, com pasta de destino e espaço livre conferidos antes.</p></div>
+    <div class="mini reveal"><span class="mini-i">◎</span><h4 data-i18n="m4.t">Meus números</h4><p data-i18n="m4.p">Tempo de jogo, jogos mais jogados e estatísticas da sua biblioteca.</p></div>
+    <div class="mini reveal"><span class="mini-i">🌐</span><h4 data-i18n="m5.t">Português, inglês e espanhol</h4><p data-i18n="m5.p">Feito no Brasil, com mensagens de erro que explicam o que fazer.</p></div>
+    <div class="mini reveal"><span class="mini-i">🎒</span><h4 data-i18n="m6.t">Versão portátil</h4><p data-i18n="m6.p">Prefere não instalar? Extraia o .zip num pendrive e abra o mimic.exe.</p></div>
+  </div>
+</section>
+
+<!-- SCREENS -->
+<section class="section screens" id="telas">
+  <header class="sec-head reveal">
+    <p class="eyebrow" data-i18n="scr.eyebrow">Por dentro</p>
+    <h2 data-i18n="scr.title">Veja o mimic de verdade</h2>
+    <p data-i18n="scr.lead">Fotos tiradas direto do app, sem montagem.</p>
+  </header>
+  <div class="tabs reveal" role="tablist" id="shotTabs">
+    <button role="tab" class="on" data-shot="inicio" data-i18n="scr.t1">Início</button>
+    <button role="tab" data-shot="ports" data-i18n="scr.t2">Ports</button>
+    <button role="tab" data-shot="port-detalhe" data-i18n="scr.t3">Página do port</button>
+    <button role="tab" data-shot="emulacao" data-i18n="scr.t4">Emulação</button>
+    <button role="tab" data-shot="sistemas" data-i18n="scr.t5">Sistemas</button>
+    <button role="tab" data-shot="jogos-pc" data-i18n="scr.t6">Jogos de PC</button>
+    <button role="tab" data-shot="pc-detalhe" data-i18n="scr.t7">Ficha do jogo</button>
+    <button role="tab" data-shot="busca" data-i18n="scr.t8">Busca</button>
+    <button role="tab" data-shot="configuracoes" data-i18n="scr.t9">Configurações</button>
+    <button role="tab" data-shot="boas-vindas" data-i18n="scr.t10">Boas-vindas</button>
+  </div>
+  <div class="viewer reveal">
+    <div class="window">
+      <div class="window-bar"><i></i><i></i><i></i><span id="shotTitle">mimic</span></div>
+      <img id="shotImg" src="img/telas/inicio.jpg" alt="Tela do mimic" loading="lazy" width="1920" height="1080">
+    </div>
+    <p class="shot-cap" id="shotCap"></p>
+  </div>
+</section>
+
+<!-- CONSOLES -->
+<section class="section consoles" id="consoles">
+  <header class="sec-head reveal">
+    <p class="eyebrow" data-i18n="con.eyebrow">Da sua infância até hoje</p>
+    <h2 data-i18n="con.title">Do Atari ao PS3, cada console no seu lugar</h2>
+    <p data-i18n="con.lead">Escolha um console e o mimic mostra o que falta: emulador, BIOS e jogos. Ele resolve passo a passo.</p>
+  </header>
+  <div class="console-grid" id="consoleGrid"></div>
+  <div class="emu-chips reveal" id="emuChips"></div>
+</section>
+
+<!-- HOW -->
+<section class="section" id="como">
+  <header class="sec-head reveal">
+    <p class="eyebrow" data-i18n="how.eyebrow">Comece em 1 minuto</p>
+    <h2 data-i18n="how.title">Três passos e você está jogando</h2>
+  </header>
+  <ol class="steps">
+    <li class="step reveal"><span class="n">1</span><h3 data-i18n="how.s1t">Baixe e abra</h3><p data-i18n="how.s1p">Instalador de ~15 MB. Sem conta, sem cadastro — dá pra usar como convidado.</p></li>
+    <li class="step reveal"><span class="n">2</span><h3 data-i18n="how.s2t">Deixe o mimic procurar</h3><p data-i18n="how.s2p">Ele encontra jogos de PC, emuladores, ports e pastas de ROMs que já estão no seu computador.</p></li>
+    <li class="step reveal"><span class="n">3</span><h3 data-i18n="how.s3t">Pegue o controle</h3><p data-i18n="how.s3p">Navegue pelas capas, escolha e jogue. O mimic abre cada jogo no programa certo.</p></li>
+  </ol>
+</section>
+
+<!-- DOWNLOAD -->
+<section class="section download" id="baixar">
+  <div class="dl-card reveal">
+    <img class="dl-logo" src="img/marca/mimic-icone.svg" alt="" width="96" height="96">
+    <h2 data-i18n="dl.title">Baixe o mimic</h2>
+    <p data-i18n="dl.lead">Grátis. Para Windows 10 e 11 (64 bits). O download é público e não pede login no GitHub.</p>
+    <div class="cta-row center">
+      <a class="btn btn-red btn-lg" data-dl="exe" href="https://github.com/mimicodedy/Mimic-Releases/releases/download/v2026.12.08.1/mimic-Setup-2026.12.08.1.exe">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3 5.5 10.5 4.4v7.1H3zm0 13 7.5 1.1v-7H3zm8.4 1.2L21 21v-8.4h-9.6zm0-15.4v7.2H21V3z"/></svg>
+        <span data-i18n="dl.exe">Baixar instalador (.exe)</span>
+      </a>
+      <a class="btn btn-ghost btn-lg" data-dl="zip" href="https://github.com/mimicodedy/Mimic-Releases/releases/download/v2026.12.08.1/mimic-2026.12.08.1.zip" data-i18n="dl.zip">Versão portátil (.zip)</a>
+    </div>
+    <p class="meta"><span data-i18n="dl.version">Versão</span> <b data-ver>v2026.12.08.1</b> · <span data-date></span> · <a href="https://github.com/mimicodedy/Mimic-Releases/releases" target="_blank" rel="noopener" data-i18n="dl.all">todas as versões</a></p>
+    <div class="dl-note" data-i18n-html="dl.note">Na primeira vez, o Windows pode mostrar <b>"O Windows protegeu o computador"</b>. Clique em <b>Mais informações → Executar assim mesmo</b>. O mimic não usa certificado pago; cada versão tem o SHA-256 publicado no GitHub.</div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <header class="sec-head reveal">
+    <p class="eyebrow">FAQ</p>
+    <h2 data-i18n="faq.title">Perguntas frequentes</h2>
+  </header>
+  <div class="faq">
+    <details class="reveal"><summary data-i18n="q1.q">O mimic é grátis?</summary><p data-i18n="q1.a">Sim. Baixar e usar o mimic é grátis, sem anúncios e sem precisar criar conta.</p></details>
+    <details class="reveal"><summary data-i18n="q2.q">O mimic vem com jogos?</summary><p data-i18n="q2.a">Não. O mimic organiza e abre os jogos que você já tem: jogos de PC das suas lojas, suas cópias de jogos de console e ports que pedem os arquivos do seu jogo original. Use apenas cópias que você tem o direito de usar.</p></details>
+    <details class="reveal"><summary data-i18n="q3.q">Preciso configurar emulador na mão?</summary><p data-i18n="q3.a">Não. Escolha o console e o mimic indica o emulador, instala pela fonte oficial e mostra o que falta (como a BIOS). Se você já tem emuladores, ele acha sozinho.</p></details>
+    <details class="reveal"><summary data-i18n="q4.q">É seguro?</summary><p data-i18n="q4.a">O mimic é distribuído só pelo GitHub, e cada versão tem o SHA-256 publicado. A atualização automática confere esse código antes de instalar. A busca no PC só lê pastas — não move nem apaga nada.</p></details>
+    <details class="reveal"><summary data-i18n="q5.q">Onde ficam meus saves?</summary><p data-i18n="q5.a">No seu PC, como sempre. O mimic faz um backup depois de cada partida e guarda versões anteriores, para você voltar atrás se algo der errado.</p></details>
+    <details class="reveal"><summary data-i18n="q6.q">Quais são os requisitos?</summary><p data-i18n="q6.a">Windows 10 ou 11 de 64 bits, com o Microsoft Edge WebView2 (já vem no Windows). Para cada jogo valem os requisitos do jogo ou do emulador.</p></details>
+    <details class="reveal"><summary data-i18n="q7.q">Funciona com controle de PS4/PS5?</summary><p data-i18n="q7.a">Sim. Controles Xbox, PlayStation e genéricos funcionam, com teste de botões ao vivo e símbolos na tela que combinam com o seu controle.</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-top">
+    <a class="nav-logo" href="#topo"><img src="img/marca/mimic-icone.svg" alt="" width="32" height="32"><span>mimic</span></a>
+    <nav>
+      <a href="https://github.com/mimicodedy/Mimic-Launcher" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/mimicodedy/Mimic-Releases/releases" target="_blank" rel="noopener" data-i18n="foot.releases">Versões</a>
+      <a href="https://github.com/mimicodedy/Mimic-Launcher/issues" target="_blank" rel="noopener" data-i18n="foot.issues">Relatar um problema</a>
+      <a href="#baixar" data-i18n="nav.download">Baixar</a>
+    </nav>
+  </div>
+  <p class="legal" data-i18n="foot.legal">O mimic não é afiliado à Nintendo, Sony, Microsoft, Sega, Valve, Epic Games, GOG nem a nenhuma editora. Todas as marcas e capas pertencem aos seus donos. O mimic não distribui jogos, ROMs nem BIOS.</p>
+  <p class="legal">© 2026 mimic · <span data-i18n="foot.made">feito no Brasil</span></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
