@@ -10,7 +10,7 @@
     'hero.title': 'A game console<br>with <em>every console</em> inside.',
     'hero.lead': 'PC games, emulator classics and fan-made PC ports — together in one library that looks like a console and is ready for your controller.',
     'hero.cta': 'Download for Windows', 'hero.github': 'View on GitHub', 'hero.meta': 'no account, no ads',
-    'hero.fc1': 'PC ports', 'hero.fc2': 'PC games in the catalog',
+    'hero.fc1n': '3,200+', 'hero.fc2n': '156k+', 'hero.fc1': 'PC ports', 'hero.fc2': 'PC games in the catalog',
     'stats.pc': 'PC games in the catalog', 'stats.ports': 'ports & recomps cataloged', 'stats.consoles': 'consoles and systems', 'stats.emus': 'emulators recognized',
     'feat.eyebrow': 'All in one place', 'feat.title': 'Stop opening ten programs to play one game.',
     'feat.lead': 'mimic finds what you already have, builds a library with cover art and opens every game in the right program. You just pick and play.',
