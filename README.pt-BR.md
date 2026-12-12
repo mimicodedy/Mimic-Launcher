@@ -47,6 +47,13 @@ Zelda 64 Recompiled, Sonic Unleashed, Perfect Dark, Star Fox 64… Um catálogo 
 ### 🎮 Emulação sem dor de cabeça
 Escolha o console e o mimic indica, instala e configura o emulador certo — **DuckStation, PCSX2, RPCS3, Dolphin, Cemu, PPSSPP, melonDS, xemu, Xenia, Azahar, Vita3K, RetroArch** e outros. Ele mostra o que falta (como a BIOS) e separa seus jogos por console, com capa.
 
+<p align="center"><img src="docs/img/marketing/pt/grandes.png" alt="Grandes jogos no catálogo" width="100%"></p>
+
+### 🏆 Os grandes jogos também estão no catálogo
+**Grand Theft Auto VI**, **The Last of Us** e **God of War** — do PS2 ao PS5, cada console tem seu catálogo com ficha, capa, logo e artes. Abra um jogo e veja ano, desenvolvedora, gênero, regiões e as versões de cada console. O mimic não vende nem distribui jogos: use as suas cópias.
+
+<p align="center"><img src="docs/img/telas/jogo-gta6.jpg" alt="Página de Grand Theft Auto VI" width="32%"> <img src="docs/img/telas/jogo-tlou.jpg" alt="Página de The Last of Us Part I" width="32%"> <img src="docs/img/telas/jogo-gow.jpg" alt="Página de God of War Ragnarök" width="32%"></p>
+
 <p align="center"><img src="docs/img/marketing/pt/pc.png" alt="Jogos de PC" width="100%"></p>
 
 ### 🖥️ Jogos de PC de todas as lojas

@@ -47,6 +47,13 @@ Zelda 64 Recompiled, Sonic Unleashed, Perfect Dark, Star Fox 64… A catalog of 
 ### 🎮 Emulation without the headache
 Pick a console and mimic recommends, installs and sets up the right emulator — **DuckStation, PCSX2, RPCS3, Dolphin, Cemu, PPSSPP, melonDS, xemu, Xenia, Azahar, Vita3K, RetroArch** and more. It shows what's missing (like the BIOS) and sorts your games by console, with covers.
 
+<p align="center"><img src="docs/img/marketing/grandes.png" alt="Big games in the catalog" width="100%"></p>
+
+### 🏆 The big games are cataloged too
+**Grand Theft Auto VI**, **The Last of Us** and **God of War** — from PS2 to PS5, every console has its own catalog with details, cover, logo and artwork. Open a game to see the year, developer, genre, regions and the versions for each console. mimic does not sell or distribute games: use your own copies.
+
+<p align="center"><img src="docs/img/telas/en/jogo-gta6.jpg" alt="Grand Theft Auto VI page" width="32%"> <img src="docs/img/telas/en/jogo-tlou.jpg" alt="The Last of Us Part I page" width="32%"> <img src="docs/img/telas/en/jogo-gow.jpg" alt="God of War Ragnarök page" width="32%"></p>
+
 <p align="center"><img src="docs/img/marketing/pc.png" alt="PC games" width="100%"></p>
 
 ### 🖥️ PC games from every store
