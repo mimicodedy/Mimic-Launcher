@@ -99,7 +99,8 @@
   var lang = 'pt';
   try { lang = localStorage.getItem('mimic_site_lang') || ((navigator.language || 'pt').toLowerCase().indexOf('pt') === 0 ? 'pt' : 'en'); } catch (e) {}
 
-  function shotPath(f) { return (lang === 'en' ? 'img/telas/en/' : 'img/telas/') + f; }
+  var V = '?v=20261212b';
+  function shotPath(f) { return (lang === 'en' ? 'img/telas/en/' : 'img/telas/') + f + V; }
   function applyLang(l) {
     lang = l;
     var dict = l === 'en' ? EN : PT;
@@ -108,7 +109,7 @@
     document.documentElement.lang = l === 'en' ? 'en' : 'pt-BR';
     $('#lang').textContent = l === 'en' ? 'PT' : 'EN';
     var on = $('#shotTabs .on'); if (on) $('#shotCap').textContent = CAPS[l][on.getAttribute('data-shot')];
-    $$('img').forEach(function (im) { var s = im.getAttribute('src') || ''; var m = s.match(/^img\/telas\/(?:en\/)?([\w-]+\.jpg)$/); if (m) im.setAttribute('src', shotPath(m[1])); });
+    $$('img').forEach(function (im) { var s = im.getAttribute('src') || ''; var m = s.match(/^img\/telas\/(?:en\/)?([\w-]+\.jpg)(?:\?v=\w+)?$/); if (m) im.setAttribute('src', shotPath(m[1])); });
     if (releaseDate) setDate();
     try { localStorage.setItem('mimic_site_lang', l); } catch (e) {}
   }
@@ -119,7 +120,7 @@
     'ports-perfectdark', 'retro-3', 'ports-super-mario-64-recomp', 'pc-292030', 'retro-5', 'ports-spaghettikart', 'retro-6', 'ports-zeldawwhdrecomp',
     'pc-1593500', 'retro-7', 'ports-jetsetradiofuture-unleashed', 'retro-8', 'ports-cv64recomp', 'pc-271590', 'retro-9', 'ports-doom64-ex-plus-enhanced', 'retro-10'];
   var wall = $('#wall');
-  var html = covers.map(function (c) { return '<img src="img/capas/' + c + '.jpg" alt="" loading="lazy">'; }).join('');
+  var html = covers.map(function (c) { return '<img src="img/capas/' + c + '.jpg' + V + '" alt="" loading="lazy">'; }).join('');
   wall.innerHTML = html + html;
 
   /* ---------- consoles ---------- */
