@@ -92,6 +92,7 @@
   var lang = 'pt';
   try { lang = localStorage.getItem('mimic_site_lang') || ((navigator.language || 'pt').toLowerCase().indexOf('pt') === 0 ? 'pt' : 'en'); } catch (e) {}
 
+  function shotPath(f) { return (lang === 'en' ? 'img/telas/en/' : 'img/telas/') + f; }
   function applyLang(l) {
     lang = l;
     var dict = l === 'en' ? EN : PT;
@@ -100,6 +101,7 @@
     document.documentElement.lang = l === 'en' ? 'en' : 'pt-BR';
     $('#lang').textContent = l === 'en' ? 'PT' : 'EN';
     var on = $('#shotTabs .on'); if (on) $('#shotCap').textContent = CAPS[l][on.getAttribute('data-shot')];
+    $$('img').forEach(function (im) { var s = im.getAttribute('src') || ''; var m = s.match(/^img\/telas\/(?:en\/)?([\w-]+\.jpg)$/); if (m) im.setAttribute('src', shotPath(m[1])); });
     if (releaseDate) setDate();
     try { localStorage.setItem('mimic_site_lang', l); } catch (e) {}
   }
@@ -130,7 +132,7 @@
     img.classList.add('fade');
     var pre = new Image();
     pre.onload = function () { img.src = pre.src; img.alt = btn.textContent; img.classList.remove('fade'); };
-    pre.src = 'img/telas/' + k + '.jpg';
+    pre.src = shotPath(k + '.jpg');
     $('#shotTitle').textContent = 'mimic — ' + btn.textContent;
     $('#shotCap').textContent = CAPS[lang][k];
   }

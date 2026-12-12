@@ -1,98 +1,100 @@
 <p align="center">
   <a href="https://mimicodedy.github.io/Mimic-Launcher/">
-    <img src="docs/img/marketing/social.png" alt="mimic — um videogame com todos os consoles dentro" width="100%">
+    <img src="docs/img/marketing/social.png" alt="mimic — a game console with every console inside" width="100%">
   </a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/mimicodedy/Mimic-Releases/releases/latest"><img src="https://img.shields.io/github/v/release/mimicodedy/Mimic-Releases?label=vers%C3%A3o&color=d9001b&style=for-the-badge" alt="Versão"></a>
+  <a href="https://github.com/mimicodedy/Mimic-Releases/releases/latest"><img src="https://img.shields.io/github/v/release/mimicodedy/Mimic-Releases?label=version&color=d9001b&style=for-the-badge" alt="Version"></a>
   <a href="https://github.com/mimicodedy/Mimic-Releases/releases"><img src="https://img.shields.io/github/downloads/mimicodedy/Mimic-Releases/total?label=downloads&color=f0213b&style=for-the-badge" alt="Downloads"></a>
-  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-171820?style=for-the-badge&logo=windows" alt="Windows 10 e 11">
-  <img src="https://img.shields.io/badge/pre%C3%A7o-gr%C3%A1tis-3ddc84?style=for-the-badge" alt="Grátis">
+  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-171820?style=for-the-badge&logo=windows" alt="Windows 10 and 11">
+  <img src="https://img.shields.io/badge/price-free-3ddc84?style=for-the-badge" alt="Free">
 </p>
 
+<p align="center"><b>English</b> · <a href="README.pt-BR.md">Português</a></p>
+
 <h3 align="center">
-  <a href="https://mimicodedy.github.io/Mimic-Launcher/">🌐 Site oficial</a> ·
-  <a href="https://github.com/mimicodedy/Mimic-Releases/releases/latest">⬇️ Baixar para Windows</a> ·
-  <a href="https://github.com/mimicodedy/Mimic-Launcher/issues">🐞 Relatar um problema</a>
+  <a href="https://mimicodedy.github.io/Mimic-Launcher/">🌐 Website</a> ·
+  <a href="https://github.com/mimicodedy/Mimic-Releases/releases/latest">⬇️ Download for Windows</a> ·
+  <a href="https://github.com/mimicodedy/Mimic-Launcher/issues">🐞 Report a bug</a>
 </h3>
 
 ---
 
-**mimic** junta **jogos de PC**, **clássicos de emulador** e **ports feitos por fãs** numa biblioteca só, com cara de console e pronta para jogar com o controle. Ele acha o que você já tem, coloca capa em tudo e abre cada jogo no programa certo. Você só escolhe e joga.
+**mimic** brings **PC games**, **emulated classics** and **fan-made PC ports** together in one library that looks like a console and is ready for your controller. It finds what you already have, puts cover art on everything and opens each game in the right program. You just pick and play.
 
-> *Um videogame com todos os consoles dentro.*
+> *A game console with every console inside.*
 
-## ⬇️ Baixar
-
-| | |
-|---|---|
-| **Instalador** | [mimic-Setup.exe — última versão](https://github.com/mimicodedy/Mimic-Releases/releases/latest) |
-| **Portátil** | o `.zip` da mesma página: extraia e abra `mimic.exe` |
-| **Requisitos** | Windows 10 ou 11 (64 bits) com WebView2 (já vem no Windows) |
-
-O download é público e não pede login no GitHub. Na primeira vez, o Windows pode mostrar *"O Windows protegeu o computador"*: clique em **Mais informações → Executar assim mesmo**. Cada versão tem o SHA-256 publicado na página da Release, e a atualização automática confere esse código antes de instalar.
-
-## ✨ O que o mimic faz
-
-<p align="center"><img src="docs/img/marketing/ports.png" alt="Ports para PC" width="100%"></p>
-
-### 🧩 Ports para PC
-Zelda 64 Recompiled, Sonic Unleashed, Perfect Dark, Star Fox 64… Um catálogo com milhares de ports e recomps, a lista do que cada um precisa e um passo a passo para preparar e jogar. Notas de versão, histórico de atualizações e ferramentas do port ficam na mesma página.
-
-<p align="center"><img src="docs/img/marketing/emulacao.png" alt="Emulação" width="100%"></p>
-
-### 🎮 Emulação sem dor de cabeça
-Escolha o console e o mimic indica, instala e configura o emulador certo — **DuckStation, PCSX2, RPCS3, Dolphin, Cemu, PPSSPP, melonDS, xemu, Xenia, Azahar, Vita3K, RetroArch** e outros. Ele mostra o que falta (como a BIOS) e separa seus jogos por console, com capa.
-
-<p align="center"><img src="docs/img/marketing/pc.png" alt="Jogos de PC" width="100%"></p>
-
-### 🖥️ Jogos de PC de todas as lojas
-Steam, Epic, GOG e qualquer `.exe`. Um catálogo com mais de **156 mil jogos** completa capas, fichas e imagens.
-
-<p align="center"><img src="docs/img/marketing/busca.png" alt="Busca" width="100%"></p>
-
-### 🔎 Uma busca que olha tudo
-Jogos de PC, ports, ROMs, sistemas e emuladores de uma vez só, com filtros por categoria.
-
-<p align="center"><img src="docs/img/marketing/guia.png" alt="Guia e controle" width="100%"></p>
-
-### 🛋️ Feito para o sofá
-- **Guia do mimic:** ele conversa com você e acha emuladores, jogos de PC, ports e pastas de ROMs sozinho. Só olha — não muda nada de lugar.
-- **Controle:** Xbox, PlayStation ou genérico, com teste de botões ao vivo. Teclado também funciona.
-- **Animações de console:** abas que deslizam, capas que entram em onda e um contorno que segue o que você escolhe.
-
-### E mais
-- 💾 **Saves protegidos** — backup depois de cada partida, com versões anteriores.
-- ⟳ **Atualiza sozinho** — novas versões direto do GitHub, conferidas pelo SHA-256.
-- ⇣ **Downloads turbinados** — várias conexões ao mesmo tempo.
-- 📊 **Meus números** — tempo de jogo e jogos mais jogados.
-- 🌐 **Português, inglês e espanhol.**
-- 🎒 **Versão portátil** para levar no pendrive.
-
-## 📸 Telas
+## ⬇️ Download
 
 | | |
 |---|---|
-| ![Biblioteca](docs/img/telas/biblioteca.jpg) | ![Início](docs/img/telas/inicio.jpg) |
-| ![Jogos de PC](docs/img/telas/jogos-pc.jpg) | ![Ports](docs/img/telas/ports.jpg) |
-| ![Página do port](docs/img/telas/port-detalhe.jpg) | ![Emulação](docs/img/telas/emulacao.jpg) |
-| ![Sistemas](docs/img/telas/sistemas.jpg) | ![Ficha do jogo](docs/img/telas/pc-detalhe.jpg) |
-| ![Configurações](docs/img/telas/configuracoes.jpg) | ![Boas-vindas](docs/img/telas/boas-vindas.jpg) |
+| **Installer** | [mimic-Setup.exe — latest version](https://github.com/mimicodedy/Mimic-Releases/releases/latest) |
+| **Portable** | the `.zip` on the same page: extract it and open `mimic.exe` |
+| **Requirements** | Windows 10 or 11 (64-bit) with WebView2 (already part of Windows) |
 
-## ❓ Perguntas frequentes
+The download is public and needs no GitHub login. The first time, Windows may show *"Windows protected your PC"*: click **More info → Run anyway**. Every version has its SHA-256 published on the Release page, and the auto-updater checks that hash before installing.
 
-<details><summary><b>O mimic é grátis?</b></summary>Sim. Baixar e usar é grátis, sem anúncios e sem precisar criar conta.</details>
-<details><summary><b>O mimic vem com jogos?</b></summary>Não. Ele organiza e abre os jogos que você já tem. Use apenas cópias que você tem o direito de usar.</details>
-<details><summary><b>Preciso configurar emulador na mão?</b></summary>Não. Escolha o console e o mimic indica o emulador, instala pela fonte oficial e mostra o que falta.</details>
-<details><summary><b>Onde ficam meus saves?</b></summary>No seu PC. O mimic faz backup depois de cada partida e guarda versões anteriores.</details>
+## ✨ What mimic does
 
-## 📁 Este repositório
+<p align="center"><img src="docs/img/marketing/ports.png" alt="PC ports" width="100%"></p>
 
-- `mimic/` — código do app (C# + WebView2) e interface (`mimic.html`, `assets/`).
-- `docs/` — o [site oficial](https://mimicodedy.github.io/Mimic-Launcher/), publicado pelo GitHub Pages.
-- Instaladores e atualizações saem em [Mimic-Releases](https://github.com/mimicodedy/Mimic-Releases/releases).
+### 🧩 PC ports
+Zelda 64 Recompiled, Sonic Unleashed, Perfect Dark, Star Fox 64… A catalog of thousands of ports and recomps, a list of what each one needs and a step-by-step guide to set it up and play. Release notes, update history and the port's tools live on the same page.
+
+<p align="center"><img src="docs/img/marketing/emulacao.png" alt="Emulation" width="100%"></p>
+
+### 🎮 Emulation without the headache
+Pick a console and mimic recommends, installs and sets up the right emulator — **DuckStation, PCSX2, RPCS3, Dolphin, Cemu, PPSSPP, melonDS, xemu, Xenia, Azahar, Vita3K, RetroArch** and more. It shows what's missing (like the BIOS) and sorts your games by console, with covers.
+
+<p align="center"><img src="docs/img/marketing/pc.png" alt="PC games" width="100%"></p>
+
+### 🖥️ PC games from every store
+Steam, Epic, GOG and any `.exe`. A catalog of more than **156,000 games** fills in covers, details and screenshots.
+
+<p align="center"><img src="docs/img/marketing/busca.png" alt="Search" width="100%"></p>
+
+### 🔎 One search that looks everywhere
+PC games, ports, ROMs, systems and emulators all at once, with category filters.
+
+<p align="center"><img src="docs/img/marketing/guia.png" alt="Guide and controller" width="100%"></p>
+
+### 🛋️ Couch-ready
+- **mimic guide:** it talks you through setup and finds emulators, PC games, ports and ROM folders on its own. It only looks — it doesn't move anything.
+- **Controller:** Xbox, PlayStation or generic, with a live button test. The keyboard works too.
+- **Console-style motion:** sliding tabs, covers that ripple in and a focus outline that follows your selection.
+
+### And more
+- 💾 **Protected saves** — backed up after every session, with older versions kept.
+- ⟳ **Updates itself** — new versions straight from GitHub, verified by SHA-256.
+- ⇣ **Turbo downloads** — several connections at once.
+- 📊 **My stats** — playtime and most-played games.
+- 🌐 **Portuguese, English and Spanish.**
+- 🎒 **Portable version** to carry on a USB stick.
+
+## 📸 Screenshots
+
+| | |
+|---|---|
+| ![Library](docs/img/telas/en/biblioteca.jpg) | ![Home](docs/img/telas/en/inicio.jpg) |
+| ![PC games](docs/img/telas/en/jogos-pc.jpg) | ![Ports](docs/img/telas/en/ports.jpg) |
+| ![Port page](docs/img/telas/en/port-detalhe.jpg) | ![Emulation](docs/img/telas/en/emulacao.jpg) |
+| ![Systems](docs/img/telas/en/sistemas.jpg) | ![Game page](docs/img/telas/en/pc-detalhe.jpg) |
+| ![Search](docs/img/telas/en/busca.jpg) | ![Welcome](docs/img/telas/en/boas-vindas.jpg) |
+
+## ❓ FAQ
+
+<details><summary><b>Is mimic free?</b></summary>Yes. Downloading and using it is free, with no ads and no account needed.</details>
+<details><summary><b>Does mimic come with games?</b></summary>No. It organizes and opens the games you already have. Only use copies you have the right to use.</details>
+<details><summary><b>Do I have to set up emulators by hand?</b></summary>No. Pick a console and mimic recommends the emulator, installs it from the official source and shows what's missing.</details>
+<details><summary><b>Where are my saves?</b></summary>On your PC. mimic backs them up after every session and keeps older versions.</details>
+
+## 📁 This repository
+
+- `mimic/` — app code (C# + WebView2) and interface (`mimic.html`, `assets/`).
+- `docs/` — the [official website](https://mimicodedy.github.io/Mimic-Launcher/), published with GitHub Pages.
+- Installers and updates are released on [Mimic-Releases](https://github.com/mimicodedy/Mimic-Releases/releases).
 
 ---
 
-<sub>O mimic não é afiliado à Nintendo, Sony, Microsoft, Sega, Valve, Epic Games, GOG nem a nenhuma editora. Todas as marcas e capas pertencem aos seus donos. O mimic não distribui jogos, ROMs nem BIOS.</sub>
+<sub>mimic is not affiliated with Nintendo, Sony, Microsoft, Sega, Valve, Epic Games, GOG or any publisher. All trademarks and cover art belong to their owners. mimic does not distribute games, ROMs or BIOS files.</sub>
