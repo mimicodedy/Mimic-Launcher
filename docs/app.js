@@ -175,6 +175,8 @@
   addEventListener('scroll', function () { nav.classList.toggle('solid', scrollY > 30); }, { passive: true });
 
   /* ---------- latest release from GitHub ---------- */
+  /* Os botões já apontam para releases/latest/download/mimic-Setup.exe (e mimic-portatil.zip): o GitHub sempre
+     manda para a versão mais recente, mesmo sem JavaScript. Aqui só se mostra o número, o tamanho e a data. */
   var releaseDate = null;
   function setDate() {
     var d = new Date(releaseDate);
@@ -185,16 +187,9 @@
   fetch('https://api.github.com/repos/mimicodedy/Mimic-Releases/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (rel) {
-      var exe = null, zip = null;
-      (rel.assets || []).forEach(function (a) {
-        if (/setup.*\.exe$/i.test(a.name)) exe = a;
-        else if (/\.zip$/i.test(a.name)) zip = a;
-      });
-      if (exe) {
-        $$('[data-dl=exe]').forEach(function (a) { a.href = exe.browser_download_url; });
-        $$('[data-size]').forEach(function (el) { el.textContent = Math.round(exe.size / 1048576) + ' MB'; });
-      }
-      if (zip) $$('[data-dl=zip]').forEach(function (a) { a.href = zip.browser_download_url; });
+      var exe = null;
+      (rel.assets || []).forEach(function (a) { if (/setup.*\.exe$/i.test(a.name)) exe = a; });
+      if (exe) $$('[data-size]').forEach(function (el) { el.textContent = Math.round(exe.size / 1048576) + ' MB'; });
       if (rel.tag_name) $$('[data-ver]').forEach(function (el) { el.textContent = rel.tag_name; });
       if (rel.published_at) { releaseDate = rel.published_at; setDate(); }
     })

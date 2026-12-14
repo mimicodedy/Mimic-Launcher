@@ -29,7 +29,7 @@
 
 | | |
 |---|---|
-| **Instalador** | [mimic-Setup.exe — última versão](https://github.com/mimicodedy/Mimic-Releases/releases/latest) |
+| **Instalador** | [mimic-Setup.exe — última versão](https://github.com/mimicodedy/Mimic-Releases/releases/latest/download/mimic-Setup.exe) |
 | **Portátil** | o `.zip` da mesma página: extraia e abra `mimic.exe` |
 | **Requisitos** | Windows 10 ou 11 (64 bits) com WebView2 (já vem no Windows) |
 
