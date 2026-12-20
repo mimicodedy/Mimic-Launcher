@@ -35,12 +35,48 @@
 
 The download is public and needs no GitHub login. The first time, Windows may show *"Windows protected your PC"*: click **More info → Run anyway**. Every version has its SHA-256 published on the Release page, and the auto-updater checks that hash before installing.
 
+## 🆕 New this December
+
+<p align="center"><img src="docs/img/marketing/xmb.png" alt="XMB mode" width="100%"></p>
+
+### 🎨 XMB — the menu that defined a generation, with all your games
+The legendary Store theme turns mimic into a living-room console: categories across, games down, the game's art filling the screen, each console's own logo, its own sounds and music and an animated intro over the light ribbon. All on the controller, no mouse and no sidebar.
+
+<p align="center"><img src="docs/img/marketing/trofeus.png" alt="Trophies, tokens and Store" width="100%"></p>
+
+### 🏆 Trophies, tokens and the Store
+- **Steam and RetroAchievements trophies** in one collection — bronze, silver, gold, rare and platinum.
+- **The notice shows up inside the game**, without pulling you out of the match.
+- **Play and earn tokens:** 10 per hour played, +25 the first time you play each game and 3 to 150 per trophy.
+- **Trade tokens for themes in the Store**, with pictures before you buy. No real money: what you buy is yours forever.
+
+<p align="center"><img src="docs/img/marketing/nuvem.png" alt="Cloud account" width="100%"></p>
+
+### ☁️ Cloud account (optional)
+Sign in with Google and your tokens, themes, trophies and library live in a mimic folder on your Google Drive, on all your PCs. mimic only touches its own folder. It works without an account too: use it as a guest and sign in whenever you like — what you earned comes along.
+
+### 🎮 Without leaving the game
+| Shortcut | What it does |
+|---|---|
+| **Guide** (Xbox) · **PS** · **F9** | opens the mimic menu on top of the game, even in fullscreen |
+| **Guide + RB** · **PS + R1** · **F10** | saves a screenshot to the Gallery |
+| **Select + Start** (2 s) | opens the menu on controllers without a Guide button |
+
+While you play, the controller belongs to the game: mimic doesn't react to any other button.
+
+### ✨ Also new
+- 🧩 **Download extensions** — signed, and they update themselves while idle.
+- 🎁 **Free this week:** the home screen tells you when Epic gives games away and shows the next ones.
+- ⚡ **PC downloads get ready on their own**, with faster installers and torrents.
+- ↺ **Rolls back to the previous version** by itself if an update fails to open.
+- 🧽 **Cleans up after itself** — half-finished downloads, temp files and old logs — and the new uninstaller removes everything mimic left behind.
+
 ## ✨ What mimic does
 
 <p align="center"><img src="docs/img/marketing/ports.png" alt="PC ports" width="100%"></p>
 
 ### 🧩 PC ports
-Zelda 64 Recompiled, Sonic Unleashed, Perfect Dark, Star Fox 64… A catalog of thousands of ports and recomps, a list of what each one needs and a step-by-step guide to set it up and play. Release notes, update history and the port's tools live on the same page.
+Zelda 64 Recompiled, Sonic Unleashed, Perfect Dark, Star Fox 64… A catalog of **3,800+ ports and recomps**, a list of what each one needs and a step-by-step guide to set it up and play. Release notes, update history and the port's tools live on the same page.
 
 <p align="center"><img src="docs/img/marketing/emulacao.png" alt="Emulation" width="100%"></p>
 
@@ -57,7 +93,7 @@ Pick a console and mimic recommends, installs and sets up the right emulator —
 <p align="center"><img src="docs/img/marketing/pc.png" alt="PC games" width="100%"></p>
 
 ### 🖥️ PC games from every store
-Steam, Epic, GOG and any `.exe`. A catalog of more than **156,000 games** fills in covers, details and screenshots.
+Steam, Epic, GOG and any `.exe`. A catalog of more than **143,000 games** fills in covers, details and screenshots, and games from your Epic account come in on their own.
 
 <p align="center"><img src="docs/img/marketing/busca.png" alt="Search" width="100%"></p>
 
@@ -84,6 +120,8 @@ PC games, ports, ROMs, systems and emulators all at once, with category filters.
 | | |
 |---|---|
 | ![Library](docs/img/telas/en/biblioteca.jpg) | ![Home](docs/img/telas/en/inicio.jpg) |
+| ![XMB](docs/img/telas/xmb-menu.jpg) | ![XMB with a game selected](docs/img/telas/xmb-jogo.jpg) |
+| ![Trophies](docs/img/telas/trofeus.jpg) | ![Store](docs/img/telas/loja.jpg) |
 | ![PC games](docs/img/telas/en/jogos-pc.jpg) | ![Ports](docs/img/telas/en/ports.jpg) |
 | ![Port page](docs/img/telas/en/port-detalhe.jpg) | ![Emulation](docs/img/telas/en/emulacao.jpg) |
 | ![Systems](docs/img/telas/en/sistemas.jpg) | ![Game page](docs/img/telas/en/pc-detalhe.jpg) |
@@ -95,6 +133,8 @@ PC games, ports, ROMs, systems and emulators all at once, with category filters.
 <details><summary><b>Does mimic come with games?</b></summary>No. It organizes and opens the games you already have. Only use copies you have the right to use.</details>
 <details><summary><b>Do I have to set up emulators by hand?</b></summary>No. Pick a console and mimic recommends the emulator, installs it from the official source and shows what's missing.</details>
 <details><summary><b>Where are my saves?</b></summary>On your PC. mimic backs them up after every session and keeps older versions.</details>
+<details><summary><b>What are tokens? Do I have to pay?</b></summary>No. Tokens are earned only by playing — per hour, per new game and per trophy — and you trade them for themes in the Store. There is no real-money purchase.</details>
+<details><summary><b>Do I need a Google account?</b></summary>No. Everything works as a guest. The account only keeps tokens, themes, trophies and library in the cloud so you see them on another PC.</details>
 
 ## 📁 This repository
 

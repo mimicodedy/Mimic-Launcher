@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>mimic — um videogame com todos os consoles dentro</title>
-<meta name="description" content="mimic é um launcher grátis para Windows que junta jogos de PC, clássicos de emulador e ports feitos por fãs numa biblioteca só, pronta para jogar com o controle.">
+<meta name="description" content="mimic é um launcher grátis para Windows que junta jogos de PC, clássicos de emulador e ports feitos por fãs numa biblioteca só, com troféus, modo XMB e pronta para jogar com o controle.">
 <meta name="theme-color" content="#0f1016">
 <link rel="icon" type="image/svg+xml" href="img/marca/mimic-icone.svg">
 <link rel="apple-touch-icon" href="img/marca/mimic-icone.png">
@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261212b">
+<link rel="stylesheet" href="style.css?v=20261220a">
 </head>
 <body>
 
@@ -29,6 +29,7 @@
   </a>
   <nav class="nav-links" aria-label="Seções">
     <a href="#recursos" data-i18n="nav.features">Recursos</a>
+    <a href="#xmb" data-i18n="nav.new">Novidades</a>
     <a href="#grandes" data-i18n="nav.big">Catálogo</a>
     <a href="#telas" data-i18n="nav.screens">Telas</a>
     <a href="#consoles" data-i18n="nav.consoles">Consoles</a>
@@ -50,7 +51,7 @@
 <section class="hero">
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="hero-copy reveal">
-    <p class="kicker"><span class="dot"></span><span data-i18n="hero.kicker">Grátis para Windows 10 e 11</span></p>
+    <a class="kicker" href="#xmb"><span class="new-pill" data-i18n="hero.newpill">Novo</span><span data-i18n="hero.kicker">Troféus, Loja de fichas e o modo XMB</span><span aria-hidden="true">→</span></a>
     <h1 data-i18n-html="hero.title">Um videogame<br>com <em>todos os consoles</em> dentro.</h1>
     <p class="lead" data-i18n="hero.lead">Jogos de PC, clássicos de emulador e ports feitos por fãs — juntos numa biblioteca só, com cara de console e pronta para o seu controle.</p>
     <div class="cta-row">
@@ -63,16 +64,17 @@
         <span data-i18n="hero.github">Ver no GitHub</span>
       </a>
     </div>
-    <p class="meta"><span data-ver>v2026.12.14.1</span> · <span data-size>16 MB</span> · <span data-i18n="hero.meta">sem conta, sem anúncios</span></p>
+    <p class="meta"><span data-ver>v2026.12.20.2</span> · <span data-size>16 MB</span> · <span data-i18n="hero.meta">grátis para Windows 10 e 11 · sem conta, sem anúncios</span></p>
   </div>
   <div class="hero-shot reveal">
     <div class="window">
       <div class="window-bar"><i></i><i></i><i></i><span>mimic</span></div>
-      <img src="img/telas/biblioteca.jpg?v=20261212b" alt="Biblioteca do mimic com jogos de PC, ports e clássicos" width="1920" height="1080" fetchpriority="high">
+      <img src="img/telas/inicio.jpg?v=20261220a" alt="Tela inicial do mimic com destaques de emulação, jogos recentes e ports" width="1920" height="1080" fetchpriority="high">
     </div>
     <img class="hero-mascot" src="img/marca/mimic-rosto.svg" alt="" aria-hidden="true">
-    <div class="float-card fc1"><b data-i18n="hero.fc1n">3.200+</b><span data-i18n="hero.fc1">ports para PC</span></div>
-    <div class="float-card fc2"><b data-i18n="hero.fc2n">156 mil+</b><span data-i18n="hero.fc2">jogos de PC no catálogo</span></div>
+    <div class="float-card fc1"><b data-i18n="hero.fc1n">3.800+</b><span data-i18n="hero.fc1">ports para PC</span></div>
+    <div class="float-card fc2"><b data-i18n="hero.fc2n">143 mil+</b><span data-i18n="hero.fc2">jogos de PC no catálogo</span></div>
+    <div class="float-card fc3"><b>🏆</b><span data-i18n="hero.fc3">troféus enquanto você joga</span></div>
   </div>
 </section>
 
@@ -83,9 +85,9 @@
 
 <!-- STATS -->
 <section class="stats">
-  <div class="stat reveal"><b data-count="156616" data-suffix="+">156.616</b><span data-i18n="stats.pc">jogos de PC no catálogo</span></div>
-  <div class="stat reveal"><b data-count="3271">3.271</b><span data-i18n="stats.ports">ports e recomps catalogados</span></div>
-  <div class="stat reveal"><b data-count="60" data-suffix="+">60+</b><span data-i18n="stats.consoles">consoles e sistemas</span></div>
+  <div class="stat reveal"><b data-count="143055" data-suffix="+">143.055+</b><span data-i18n="stats.pc">jogos de PC no catálogo</span></div>
+  <div class="stat reveal"><b data-count="3855">3.855</b><span data-i18n="stats.ports">ports e recomps catalogados</span></div>
+  <div class="stat reveal"><b data-count="66">66</b><span data-i18n="stats.consoles">consoles e sistemas</span></div>
   <div class="stat reveal"><b data-count="30" data-suffix="+">30+</b><span data-i18n="stats.emus">emuladores reconhecidos</span></div>
 </section>
 
@@ -109,35 +111,35 @@
           <li data-i18n="f1.l3">Mods e ferramentas do port em "Gerenciar"</li>
         </ul>
       </div>
-      <img src="img/telas/port-detalhe.jpg?v=20261212b" alt="Página de um port no mimic" loading="lazy">
+      <img src="img/telas/port-detalhe.jpg?v=20261220a" alt="Página de um port no mimic" loading="lazy">
     </article>
 
     <article class="card reveal">
       <span class="tag" data-i18n="f2.tag">Emulação</span>
       <h3 data-i18n="f2.title">O emulador certo para cada console</h3>
       <p data-i18n="f2.text">DuckStation, PCSX2, RPCS3, Dolphin, Cemu, PPSSPP, melonDS, xemu… O mimic indica, instala e configura. Seus ROMs aparecem com capa, separados por console.</p>
-      <img src="img/telas/emulacao.jpg?v=20261212b" alt="Jogos por console no mimic" loading="lazy">
+      <img src="img/telas/emulacao.jpg?v=20261220a" alt="Jogos por console no mimic" loading="lazy">
     </article>
 
     <article class="card reveal">
       <span class="tag" data-i18n="f3.tag">Jogos de PC</span>
       <h3 data-i18n="f3.title">Steam, Epic, GOG e o resto juntos</h3>
-      <p data-i18n="f3.text">Ele procura os jogos instalados em todas as lojas e também aceita qualquer .exe. Um catálogo com mais de 156 mil jogos ajuda a achar capa, ficha e imagens.</p>
-      <img src="img/telas/jogos-pc.jpg?v=20261212b" alt="Aba Jogos de PC" loading="lazy">
+      <p data-i18n="f3.text">Ele procura os jogos instalados em todas as lojas e também aceita qualquer .exe. Um catálogo com mais de 143 mil jogos ajuda a achar capa, ficha e imagens. Os jogos da sua conta Epic entram sozinhos.</p>
+      <img src="img/telas/jogos-pc.jpg?v=20261220a" alt="Aba Jogos de PC" loading="lazy">
     </article>
 
     <article class="card reveal">
       <span class="tag" data-i18n="f4.tag">Busca</span>
       <h3 data-i18n="f4.title">Uma busca que olha tudo</h3>
       <p data-i18n="f4.text">Digite "mario" e veja ao mesmo tempo jogos de PC, ports, ROMs de emulação, sistemas e emuladores — com filtros por categoria.</p>
-      <img src="img/telas/busca.jpg?v=20261212b" alt="Busca do mimic" loading="lazy">
+      <img src="img/telas/busca.jpg?v=20261220a" alt="Busca do mimic" loading="lazy">
     </article>
 
     <article class="card reveal">
       <span class="tag" data-i18n="f5.tag">Feito para o sofá</span>
       <h3 data-i18n="f5.title">Navega todo no controle</h3>
       <p data-i18n="f5.text">Xbox, PlayStation ou genérico: é só ligar. Abas que deslizam, capas que entram em onda e um contorno que acompanha o que você escolhe. Teclado também funciona.</p>
-      <img src="img/telas/controle.jpg?v=20261212b" alt="Tela de controle do mimic" loading="lazy">
+      <img src="img/telas/controle.jpg?v=20261220a" alt="Tela de controle do mimic" loading="lazy">
     </article>
 
     <article class="card card-wide reveal">
@@ -146,7 +148,7 @@
         <h3 data-i18n="f6.title">Ele conversa com você e leva pela mão</h3>
         <p data-i18n="f6.text">"Procurar tudo no meu PC", "Meus jogos estão numa pasta", "Quero jogar um console"… Escolha um caminho e o mimic faz o resto: acha emuladores em qualquer pasta, jogos de PC, ports e pastas de ROMs. Ele só olha — não muda nada de lugar.</p>
       </div>
-      <img src="img/telas/guia.jpg?v=20261212b" alt="Guia que ajuda a adicionar jogos" loading="lazy">
+      <img src="img/telas/guia.jpg?v=20261220a" alt="Guia que ajuda a adicionar jogos" loading="lazy">
     </article>
   </div>
 
@@ -157,6 +159,97 @@
     <div class="mini reveal"><span class="mini-i">◎</span><h4 data-i18n="m4.t">Meus números</h4><p data-i18n="m4.p">Tempo de jogo, jogos mais jogados e estatísticas da sua biblioteca.</p></div>
     <div class="mini reveal"><span class="mini-i">🌐</span><h4 data-i18n="m5.t">Português, inglês e espanhol</h4><p data-i18n="m5.p">Feito no Brasil, com mensagens de erro que explicam o que fazer.</p></div>
     <div class="mini reveal"><span class="mini-i">🎒</span><h4 data-i18n="m6.t">Versão portátil</h4><p data-i18n="m6.p">Prefere não instalar? Extraia o .zip num pendrive e abra o mimic.exe.</p></div>
+    <div class="mini reveal"><span class="mini-i">🧩</span><h4 data-i18n="m7.t">Extensões de download</h4><p data-i18n="m7.p">Fontes de download por extensão, assinadas e que se atualizam sozinhas quando estão paradas.</p></div>
+    <div class="mini reveal"><span class="mini-i">🎁</span><h4 data-i18n="m8.t">Grátis da semana</h4><p data-i18n="m8.p">A tela inicial avisa quando a Epic libera jogos grátis e mostra o que vem a seguir.</p></div>
+    <div class="mini reveal"><span class="mini-i">↺</span><h4 data-i18n="m9.t">Volta sozinho se der errado</h4><p data-i18n="m9.p">Se uma versão nova não abrir, o mimic volta para a anterior sem você fazer nada.</p></div>
+  </div>
+</section>
+
+<!-- XMB -->
+<section class="section showcase" id="xmb">
+  <div class="show-glow" aria-hidden="true"></div>
+  <header class="sec-head reveal">
+    <p class="eyebrow" data-i18n="xmb.eyebrow">Novo na Loja · Tema lendário</p>
+    <h2 data-i18n-html="xmb.title">O menu que marcou uma geração, <em>agora com todos os seus jogos</em>.</h2>
+    <p data-i18n="xmb.lead">Ative o XMB e o mimic vira um console de sala: categorias na horizontal, jogos na vertical e a arte do jogo enchendo a tela. Tudo no controle, sem mouse.</p>
+  </header>
+  <div class="xmb-stage reveal">
+    <div class="window xmb-a"><div class="window-bar"><i></i><i></i><i></i><span data-i18n="xmb.w1">XMB — menu</span></div><img src="img/telas/xmb-menu.jpg?v=20261220a" alt="Modo XMB do mimic com a fita de luz e as categorias" loading="lazy" width="1920" height="1080"></div>
+    <div class="window xmb-b"><div class="window-bar"><i></i><i></i><i></i><span data-i18n="xmb.w2">XMB — jogo escolhido</span></div><img src="img/telas/xmb-jogo.jpg?v=20261220a" alt="Modo XMB com a arte do jogo enchendo a tela" loading="lazy" width="1920" height="1080"></div>
+  </div>
+  <ul class="xmb-feats">
+    <li class="reveal"><b data-i18n="xmb.f1t">Fita de luz animada</b><span data-i18n="xmb.f1">Abertura própria e um fundo que muda de cor com o mês — ou na cor que você escolher.</span></li>
+    <li class="reveal"><b data-i18n="xmb.f2t">A arte enche a tela</b><span data-i18n="xmb.f2">Escolheu um jogo, a imagem dele toma o fundo. Cada console aparece com o próprio logo.</span></li>
+    <li class="reveal"><b data-i18n="xmb.f3t">Sons e música próprios</b><span data-i18n="xmb.f3">Cada movimento tem som, como num console de verdade.</span></li>
+    <li class="reveal"><b data-i18n="xmb.f4t">Feito para o sofá</b><span data-i18n="xmb.f4">Controle Xbox, PlayStation ou genérico. Abre sempre que o mimic iniciar.</span></li>
+  </ul>
+</section>
+
+<!-- TROFÉUS + FICHAS -->
+<section class="section" id="trofeus">
+  <header class="sec-head reveal">
+    <p class="eyebrow" data-i18n="tro.eyebrow">Jogue, ganhe, colecione</p>
+    <h2 data-i18n="tro.title">Cada partida agora vale alguma coisa.</h2>
+    <p data-i18n="tro.lead">Troféus aparecem na hora, por cima do jogo. Tempo de jogo e troféus viram fichas, e as fichas viram temas na Loja do mimic.</p>
+  </header>
+  <div class="bento">
+    <article class="card card-xl reveal">
+      <div class="card-copy">
+        <span class="tag tag-gold" data-i18n="t1.tag">Troféus</span>
+        <h3 data-i18n="t1.title">Troféus em jogos de PC e clássicos</h3>
+        <p data-i18n="t1.text">Conquistas da Steam e do RetroAchievements numa coleção só, com bronze, prata, ouro, raro e platina. O aviso aparece dentro do jogo, sem tirar você da partida.</p>
+        <ul class="ticks">
+          <li data-i18n="t1.l1">Troféus em inglês aparecem traduzidos</li>
+          <li data-i18n="t1.l2">RetroAchievements: é só entrar com seu usuário</li>
+          <li data-i18n="t1.l3">Progresso de cada jogo e os mais recentes</li>
+        </ul>
+      </div>
+      <img src="img/telas/trofeus.jpg?v=20261220a" alt="Coleção de troféus do mimic" loading="lazy">
+    </article>
+    <article class="card reveal">
+      <span class="tag tag-gold" data-i18n="t2.tag">Fichas</span>
+      <h3 data-i18n="t2.title">Jogue e ganhe fichas</h3>
+      <div class="earn">
+        <div><b>10</b><span data-i18n="t2.e1">fichas por hora de jogo</span></div>
+        <div><b>+25</b><span data-i18n="t2.e2">na primeira vez que você joga cada jogo</span></div>
+        <div><b>3–150</b><span data-i18n="t2.e3">por troféu, até a platina</span></div>
+      </div>
+      <p data-i18n="t2.text">Jogando cerca de uma hora por dia e ganhando alguns troféus, um tema sai em poucas semanas. Cada sessão conta no máximo 6 horas — jogo esquecido aberto não vale.</p>
+      <img src="img/telas/loja-fichas.jpg?v=20261220a" alt="Regras das fichas na Loja do mimic" loading="lazy">
+    </article>
+    <article class="card reveal">
+      <span class="tag tag-gold" data-i18n="t3.tag">Loja</span>
+      <h3 data-i18n="t3.title">Troque fichas por temas</h3>
+      <p data-i18n="t3.text">Na Loja você vê fotos do tema antes de comprar. O que você compra é seu para sempre — sem dinheiro de verdade, só fichas ganhas jogando.</p>
+      <img src="img/telas/loja.jpg?v=20261220a" alt="Loja do mimic com o tema XMB em destaque" loading="lazy">
+    </article>
+    <article class="card card-wide reveal">
+      <div class="card-copy">
+        <span class="tag" data-i18n="t4.tag">Conta na nuvem</span>
+        <h3 data-i18n="t4.title">Entre com Google e leve tudo para outro PC</h3>
+        <p data-i18n="t4.text">Fichas, temas, troféus e biblioteca ficam numa pasta do mimic no seu Google Drive e aparecem em todos os seus PCs. Sem senha nova, e sem conta também funciona: use como convidado e entre quando quiser.</p>
+        <ul class="ticks">
+          <li data-i18n="t4.l1">O mimic só acessa a pasta dele no seu Drive</li>
+          <li data-i18n="t4.l2">O que você ganhou como convidado vai junto</li>
+          <li data-i18n="t4.l3">Tudo continua funcionando offline</li>
+        </ul>
+      </div>
+      <img src="img/telas/nuvem.jpg?v=20261220a" alt="Entrada do mimic com Google ou como convidado" loading="lazy">
+    </article>
+  </div>
+</section>
+
+<!-- DENTRO DO JOGO -->
+<section class="section ingame" id="nojogo">
+  <header class="sec-head reveal">
+    <p class="eyebrow" data-i18n="ig.eyebrow">Sem sair do jogo</p>
+    <h2 data-i18n="ig.title">O mimic fica com você durante a partida.</h2>
+  </header>
+  <div class="ig-grid">
+    <div class="ig reveal"><div class="keys"><kbd>Guia</kbd><kbd>PS</kbd><kbd>F9</kbd></div><h4 data-i18n="ig1.t">Menu do mimic por cima do jogo</h4><p data-i18n="ig1.p">Aperte o botão Guia (Xbox), PS ou F9 e o menu abre por cima do jogo, até em tela cheia.</p></div>
+    <div class="ig reveal"><div class="keys"><kbd>Guia + RB</kbd><kbd>F10</kbd></div><h4 data-i18n="ig2.t">Fotos dos melhores momentos</h4><p data-i18n="ig2.p">Um atalho guarda a tela na Galeria do mimic, sem abrir outro programa.</p></div>
+    <div class="ig reveal"><div class="keys"><kbd>🏆</kbd></div><h4 data-i18n="ig3.t">Troféu na hora</h4><p data-i18n="ig3.p">Ganhou um troféu? O aviso aparece no canto da tela, desenhado dentro do jogo.</p></div>
+    <div class="ig reveal"><div class="keys"><kbd>Select + Start</kbd></div><h4 data-i18n="ig4.t">O controle é só do jogo</h4><p data-i18n="ig4.p">Enquanto você joga, o mimic não rouba botões. Controles sem botão Guia abrem o menu segurando Select + Start.</p></div>
   </div>
 </section>
 
@@ -169,7 +262,7 @@
   </header>
   <div class="big-grid">
     <article class="big reveal">
-      <div class="big-art"><img class="big-shot" src="img/telas/jogo-gta6.jpg?v=20261212b" alt="Página de Grand Theft Auto VI no mimic" loading="lazy"><img class="big-cover" src="img/capas/grandes-gta6.jpg?v=20261212b" alt="" loading="lazy"></div>
+      <div class="big-art"><img class="big-shot" src="img/telas/jogo-gta6.jpg?v=20261220a" alt="Página de Grand Theft Auto VI no mimic" loading="lazy"><img class="big-cover" src="img/capas/grandes-gta6.jpg?v=20261220a" alt="" loading="lazy"></div>
       <div class="big-copy">
         <span class="tag tag-red">PS5 · 2026</span>
         <h3>Grand Theft Auto VI</h3>
@@ -178,7 +271,7 @@
       </div>
     </article>
     <article class="big reveal">
-      <div class="big-art"><img class="big-shot" src="img/telas/jogo-tlou.jpg?v=20261212b" alt="Página de The Last of Us Part I no mimic" loading="lazy"><img class="big-cover" src="img/capas/grandes-tlou.jpg?v=20261212b" alt="" loading="lazy"></div>
+      <div class="big-art"><img class="big-shot" src="img/telas/jogo-tlou.jpg?v=20261220a" alt="Página de The Last of Us Part I no mimic" loading="lazy"><img class="big-cover" src="img/capas/grandes-tlou.jpg?v=20261220a" alt="" loading="lazy"></div>
       <div class="big-copy">
         <span class="tag tag-red">PS3 · PS4 · PS5</span>
         <h3>The Last of Us</h3>
@@ -187,7 +280,7 @@
       </div>
     </article>
     <article class="big reveal">
-      <div class="big-art"><img class="big-shot" src="img/telas/jogo-gow.jpg?v=20261212b" alt="Página de God of War Ragnarök no mimic" loading="lazy"><img class="big-cover" src="img/capas/grandes-gow.jpg?v=20261212b" alt="" loading="lazy"></div>
+      <div class="big-art"><img class="big-shot" src="img/telas/jogo-gow.jpg?v=20261220a" alt="Página de God of War Ragnarök no mimic" loading="lazy"><img class="big-cover" src="img/capas/grandes-gow.jpg?v=20261220a" alt="" loading="lazy"></div>
       <div class="big-copy">
         <span class="tag tag-red">PS2 → PS5</span>
         <h3>God of War</h3>
@@ -207,8 +300,11 @@
     <p data-i18n="scr.lead">Fotos do app de verdade, com uma biblioteca de exemplo.</p>
   </header>
   <div class="tabs reveal" role="tablist" id="shotTabs">
-    <button role="tab" class="on" data-shot="biblioteca" data-i18n="scr.t0">Biblioteca</button>
-    <button role="tab" data-shot="inicio" data-i18n="scr.t1">Início</button>
+    <button role="tab" class="on" data-shot="inicio" data-i18n="scr.t1">Início</button>
+    <button role="tab" data-shot="biblioteca" data-i18n="scr.t0">Biblioteca</button>
+    <button role="tab" data-shot="xmb-menu" data-i18n="scr.t11">XMB</button>
+    <button role="tab" data-shot="trofeus" data-i18n="scr.t12">Troféus</button>
+    <button role="tab" data-shot="loja" data-i18n="scr.t13">Loja</button>
     <button role="tab" data-shot="ports" data-i18n="scr.t2">Ports</button>
     <button role="tab" data-shot="port-detalhe" data-i18n="scr.t3">Página do port</button>
     <button role="tab" data-shot="emulacao" data-i18n="scr.t4">Emulação</button>
@@ -222,7 +318,7 @@
   <div class="viewer reveal">
     <div class="window">
       <div class="window-bar"><i></i><i></i><i></i><span id="shotTitle">mimic</span></div>
-      <img id="shotImg" src="img/telas/biblioteca.jpg?v=20261212b" alt="Tela do mimic" loading="lazy" width="1920" height="1080">
+      <img id="shotImg" src="img/telas/inicio.jpg?v=20261220a" alt="Tela do mimic" loading="lazy" width="1920" height="1080">
     </div>
     <p class="shot-cap" id="shotCap"></p>
   </div>
@@ -246,7 +342,7 @@
     <h2 data-i18n="how.title">Três passos e você está jogando</h2>
   </header>
   <ol class="steps">
-    <li class="step reveal"><span class="n">1</span><h3 data-i18n="how.s1t">Baixe e abra</h3><p data-i18n="how.s1p">Instalador de ~15 MB. Sem conta, sem cadastro — dá pra usar como convidado.</p></li>
+    <li class="step reveal"><span class="n">1</span><h3 data-i18n="how.s1t">Baixe e abra</h3><p data-i18n="how.s1p">Instalador de ~16 MB. Sem conta, sem cadastro — dá pra usar como convidado.</p></li>
     <li class="step reveal"><span class="n">2</span><h3 data-i18n="how.s2t">Deixe o mimic procurar</h3><p data-i18n="how.s2p">Ele encontra jogos de PC, emuladores, ports e pastas de ROMs que já estão no seu computador.</p></li>
     <li class="step reveal"><span class="n">3</span><h3 data-i18n="how.s3t">Pegue o controle</h3><p data-i18n="how.s3p">Navegue pelas capas, escolha e jogue. O mimic abre cada jogo no programa certo.</p></li>
   </ol>
@@ -265,7 +361,7 @@
       </a>
       <a class="btn btn-ghost btn-lg" data-dl="zip" href="https://github.com/mimicodedy/Mimic-Releases/releases/latest/download/mimic-portatil.zip" data-i18n="dl.zip">Versão portátil (.zip)</a>
     </div>
-    <p class="meta"><span data-i18n="dl.version">Versão</span> <b data-ver>v2026.12.14.1</b> · <span data-date></span> · <a href="https://github.com/mimicodedy/Mimic-Releases/releases" target="_blank" rel="noopener" data-i18n="dl.all">todas as versões</a></p>
+    <p class="meta"><span data-i18n="dl.version">Versão</span> <b data-ver>v2026.12.20.2</b> · <span data-date></span> · <a href="https://github.com/mimicodedy/Mimic-Releases/releases" target="_blank" rel="noopener" data-i18n="dl.all">todas as versões</a></p>
     <div class="dl-note" data-i18n-html="dl.note">Na primeira vez, o Windows pode mostrar <b>"O Windows protegeu o computador"</b>. Clique em <b>Mais informações → Executar assim mesmo</b>. O mimic não usa certificado pago; cada versão tem o SHA-256 publicado no GitHub.</div>
   </div>
 </section>
@@ -284,6 +380,8 @@
     <details class="reveal"><summary data-i18n="q5.q">Onde ficam meus saves?</summary><p data-i18n="q5.a">No seu PC, como sempre. O mimic faz um backup depois de cada partida e guarda versões anteriores, para você voltar atrás se algo der errado.</p></details>
     <details class="reveal"><summary data-i18n="q6.q">Quais são os requisitos?</summary><p data-i18n="q6.a">Windows 10 ou 11 de 64 bits, com o Microsoft Edge WebView2 (já vem no Windows). Para cada jogo valem os requisitos do jogo ou do emulador.</p></details>
     <details class="reveal"><summary data-i18n="q7.q">Funciona com controle de PS4/PS5?</summary><p data-i18n="q7.a">Sim. Controles Xbox, PlayStation e genéricos funcionam, com teste de botões ao vivo e símbolos na tela que combinam com o seu controle.</p></details>
+    <details class="reveal"><summary data-i18n="q8.q">O que são as fichas? Preciso pagar?</summary><p data-i18n="q8.a">Não. Fichas são ganhas só jogando: por hora de jogo, por jogo novo e por troféu. Elas servem para trocar por temas na Loja do mimic. Não existe compra com dinheiro de verdade.</p></details>
+    <details class="reveal"><summary data-i18n="q9.q">Preciso de conta Google?</summary><p data-i18n="q9.a">Não. Dá para usar tudo como convidado. Entrar com Google só serve para guardar fichas, temas, troféus e biblioteca na nuvem e ver tudo em outro PC. O mimic só acessa a pasta dele no seu Drive.</p></details>
   </div>
 </section>
 
@@ -303,6 +401,6 @@
   <p class="legal">© 2026 mimic · <span data-i18n="foot.made">feito no Brasil</span></p>
 </footer>
 
-<script src="app.js?v=20261212b"></script>
+<script src="app.js?v=20261220a"></script>
 </body>
 </html>

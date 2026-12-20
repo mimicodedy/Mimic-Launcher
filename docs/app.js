@@ -6,11 +6,43 @@
   /* ---------- English ---------- */
   var EN = {
     'nav.features': 'Features', 'nav.screens': 'Screens', 'nav.consoles': 'Consoles', 'nav.how': 'How it works', 'nav.faq': 'FAQ', 'nav.download': 'Download',
-    'hero.kicker': 'Free for Windows 10 and 11',
+    'nav.new': 'What\'s new', 'hero.newpill': 'New',
+    'hero.kicker': 'Trophies, a token Store and XMB mode',
     'hero.title': 'A game console<br>with <em>every console</em> inside.',
     'hero.lead': 'PC games, emulator classics and fan-made PC ports — together in one library that looks like a console and is ready for your controller.',
-    'hero.cta': 'Download for Windows', 'hero.github': 'View on GitHub', 'hero.meta': 'no account, no ads',
-    'hero.fc1n': '3,200+', 'hero.fc2n': '156k+', 'hero.fc1': 'PC ports', 'hero.fc2': 'PC games in the catalog',
+    'hero.cta': 'Download for Windows', 'hero.github': 'View on GitHub', 'hero.meta': 'free for Windows 10 and 11 · no account, no ads',
+    'hero.fc1n': '3,800+', 'hero.fc2n': '143k+', 'hero.fc1': 'PC ports', 'hero.fc2': 'PC games in the catalog', 'hero.fc3': 'trophies while you play',
+    'm7.t': 'Download extensions', 'm7.p': 'Download sources come as signed extensions that update themselves while idle.',
+    'm8.t': 'Free this week', 'm8.p': 'The home screen tells you when Epic gives games away and shows what comes next.',
+    'm9.t': 'Rolls back on its own', 'm9.p': 'If a new version fails to open, mimic goes back to the previous one by itself.',
+    'xmb.eyebrow': 'New in the Store · Legendary theme',
+    'xmb.title': 'The menu that defined a generation, <em>now with all your games</em>.',
+    'xmb.lead': 'Turn on XMB and mimic becomes a living-room console: categories across, games down and the game\'s art filling the screen. All on the controller, no mouse.',
+    'xmb.w1': 'XMB — menu', 'xmb.w2': 'XMB — selected game',
+    'xmb.f1t': 'Animated light ribbon', 'xmb.f1': 'Its own intro and a background that changes color with the month — or the color you pick.',
+    'xmb.f2t': 'Art fills the screen', 'xmb.f2': 'Pick a game and its image takes over the background. Every console shows its own logo.',
+    'xmb.f3t': 'Its own sounds and music', 'xmb.f3': 'Every move has a sound, just like a real console.',
+    'xmb.f4t': 'Built for the couch', 'xmb.f4': 'Xbox, PlayStation or generic controller. It opens every time mimic starts.',
+    'tro.eyebrow': 'Play, earn, collect', 'tro.title': 'Every session is worth something now.',
+    'tro.lead': 'Trophies pop up right away, on top of the game. Playtime and trophies turn into tokens, and tokens turn into themes in the mimic Store.',
+    't1.tag': 'Trophies', 't1.title': 'Trophies for PC games and classics',
+    't1.text': 'Steam and RetroAchievements achievements in one collection, with bronze, silver, gold, rare and platinum. The notice shows up inside the game without pulling you out.',
+    't1.l1': 'English trophies get translated', 't1.l2': 'RetroAchievements: just sign in with your username', 't1.l3': 'Progress for every game and the latest unlocks',
+    't2.tag': 'Tokens', 't2.title': 'Play and earn tokens', 't2.e1': 'tokens per hour played', 't2.e2': 'the first time you play each game', 't2.e3': 'per trophy, up to platinum',
+    't2.text': 'Playing about an hour a day and earning a few trophies, a theme takes just a few weeks. Each session counts for at most 6 hours — a game left open by accident doesn\'t count.',
+    't3.tag': 'Store', 't3.title': 'Trade tokens for themes',
+    't3.text': 'In the Store you see pictures of a theme before you buy it. What you buy is yours forever — no real money, only tokens earned by playing.',
+    't4.tag': 'Cloud account', 't4.title': 'Sign in with Google and take everything to another PC',
+    't4.text': 'Tokens, themes, trophies and library live in a mimic folder on your Google Drive and show up on all your PCs. No new password — and it works without an account too: use it as a guest and sign in whenever you like.',
+    't4.l1': 'mimic only touches its own folder on your Drive', 't4.l2': 'What you earned as a guest comes along', 't4.l3': 'Everything keeps working offline',
+    'ig.eyebrow': 'Without leaving the game', 'ig.title': 'mimic stays with you during the match.',
+    'ig1.t': 'mimic menu on top of the game', 'ig1.p': 'Press Guide (Xbox), PS or F9 and the menu opens over the game, even in fullscreen.',
+    'ig2.t': 'Shots of your best moments', 'ig2.p': 'One shortcut saves the screen to the mimic Gallery, no other program needed.',
+    'ig3.t': 'Trophies in real time', 'ig3.p': 'Earned a trophy? The notice appears in the corner, drawn inside the game.',
+    'ig4.t': 'The controller belongs to the game', 'ig4.p': 'While you play, mimic never steals buttons. Controllers without a Guide button open the menu by holding Select + Start.',
+    'scr.t11': 'XMB', 'scr.t12': 'Trophies', 'scr.t13': 'Store',
+    'q8.q': 'What are tokens? Do I have to pay?', 'q8.a': 'No. Tokens are earned only by playing: per hour, per new game and per trophy. You trade them for themes in the mimic Store. There is no real-money purchase.',
+    'q9.q': 'Do I need a Google account?', 'q9.a': 'No. You can use everything as a guest. Signing in with Google only keeps tokens, themes, trophies and library in the cloud so you see them on another PC. mimic only accesses its own folder on your Drive.',
     'stats.pc': 'PC games in the catalog', 'stats.ports': 'ports & recomps cataloged', 'stats.consoles': 'consoles and systems', 'stats.emus': 'emulators recognized',
     'feat.eyebrow': 'All in one place', 'feat.title': 'Stop opening ten programs to play one game.',
     'feat.lead': 'mimic finds what you already have, builds a library with cover art and opens every game in the right program. You just pick and play.',
@@ -20,7 +52,7 @@
     'f2.tag': 'Emulation', 'f2.title': 'The right emulator for every console',
     'f2.text': 'DuckStation, PCSX2, RPCS3, Dolphin, Cemu, PPSSPP, melonDS, xemu… mimic recommends, installs and configures them. Your ROMs show up with covers, sorted by console.',
     'f3.tag': 'PC games', 'f3.title': 'Steam, Epic, GOG and the rest, together',
-    'f3.text': 'It finds installed games across every store and accepts any .exe too. A catalog with 156k+ games fills in covers, details and screenshots.',
+    'f3.text': 'It finds installed games across every store and accepts any .exe too. A catalog with 143k+ games fills in covers, details and screenshots. Games from your Epic account come in on their own.',
     'f4.tag': 'Search', 'f4.title': 'One search that looks everywhere',
     'f4.text': 'Type "mario" and see PC games, ports, emulation ROMs, systems and emulators at once — with category filters.',
     'f5.tag': 'Couch-ready', 'f5.title': 'Fully navigable with a controller',
@@ -45,7 +77,7 @@
     'con.eyebrow': 'From your childhood to today', 'con.title': 'From Atari to PS3, every console in its place',
     'con.lead': 'Pick a console and mimic shows what is missing: emulator, BIOS and games. It solves it step by step.',
     'how.eyebrow': 'Start in one minute', 'how.title': 'Three steps and you are playing',
-    'how.s1t': 'Download and open', 'how.s1p': '~15 MB installer. No account, no sign-up — you can use it as a guest.',
+    'how.s1t': 'Download and open', 'how.s1p': '~16 MB installer. No account, no sign-up — you can use it as a guest.',
     'how.s2t': 'Let mimic look around', 'how.s2p': 'It finds PC games, emulators, ports and ROM folders already on your computer.',
     'how.s3t': 'Grab the controller', 'how.s3p': 'Browse the covers, pick and play. mimic opens each game in the right program.',
     'dl.title': 'Download mimic', 'dl.lead': 'Free. For Windows 10 and 11 (64-bit). The download is public and needs no GitHub login.',
@@ -75,7 +107,10 @@
       'pc-detalhe': 'Ficha do jogo: imagens, fontes conferidas e o próximo passo.',
       'busca': 'Busca: PC, ports, emulação, sistemas e emuladores de uma vez.',
       'configuracoes': 'Configurações: emuladores, controle, aparência, saves e muito mais.',
-      'boas-vindas': 'Boas-vindas: o mimic explica tudo na primeira vez.'
+      'boas-vindas': 'Boas-vindas: o mimic explica tudo na primeira vez.',
+      'xmb-menu': 'XMB: o tema lendário da Loja, com a fita de luz e todos os seus jogos.',
+      'trofeus': 'Troféus: sua coleção de conquistas da Steam e do RetroAchievements.',
+      'loja': 'Loja: troque as fichas que você ganha jogando por temas.'
     },
     en: {
       'biblioteca': 'Library: PC games, ports and classics together, with covers and filters.',
@@ -88,7 +123,10 @@
       'pc-detalhe': 'Game page: screenshots, verified sources and the next step.',
       'busca': 'Search: PC, ports, emulation, systems and emulators at once.',
       'configuracoes': 'Settings: emulators, controller, looks, saves and more.',
-      'boas-vindas': 'Welcome: mimic explains everything the first time.'
+      'boas-vindas': 'Welcome: mimic explains everything the first time.',
+      'xmb-menu': 'XMB: the legendary Store theme, with the light ribbon and all your games.',
+      'trofeus': 'Trophies: your collection of Steam and RetroAchievements achievements.',
+      'loja': 'Store: trade the tokens you earn by playing for themes.'
     }
   };
 
@@ -99,8 +137,11 @@
   var lang = 'pt';
   try { lang = localStorage.getItem('mimic_site_lang') || ((navigator.language || 'pt').toLowerCase().indexOf('pt') === 0 ? 'pt' : 'en'); } catch (e) {}
 
-  var V = '?v=20261212b';
-  function shotPath(f) { return (lang === 'en' ? 'img/telas/en/' : 'img/telas/') + f + V; }
+  var V = '?v=20261220a';
+  /* fotos que têm versão com o mimic em inglês (img/telas/en/); as outras aparecem em português nos dois idiomas */
+  var EN_SHOTS = ['biblioteca', 'boas-vindas', 'busca', 'configuracoes', 'consoles', 'controle', 'destaques', 'emulacao', 'guia', 'inicio',
+    'jogo-gow', 'jogo-gta6', 'jogo-tlou', 'jogos-pc', 'pc-detalhe', 'port-detalhe', 'ports', 'sistemas'];
+  function shotPath(f) { return (lang === 'en' && EN_SHOTS.indexOf(f.replace(/\.jpg$/, '')) >= 0 ? 'img/telas/en/' : 'img/telas/') + f + V; }
   function applyLang(l) {
     lang = l;
     var dict = l === 'en' ? EN : PT;
