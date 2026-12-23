@@ -81,7 +81,7 @@
     'how.s2t': 'Let mimic look around', 'how.s2p': 'It finds PC games, emulators, ports and ROM folders already on your computer.',
     'how.s3t': 'Grab the controller', 'how.s3p': 'Browse the covers, pick and play. mimic opens each game in the right program.',
     'dl.title': 'Download mimic', 'dl.lead': 'Free. For Windows 10 and 11 (64-bit). The download is public and needs no GitHub login.',
-    'dl.exe': 'Download installer (.exe)', 'dl.zip': 'Portable version (.zip)', 'dl.version': 'Version', 'dl.all': 'all versions',
+    'dl.exe': 'Download installer', 'dl.zip': 'Portable version (.zip)', 'dl.version': 'Version', 'dl.all': 'all versions',
     'dl.note': 'The first time, Windows may show <b>"Windows protected your PC"</b>. Click <b>More info → Run anyway</b>. mimic does not use a paid certificate; every version has its SHA-256 published on GitHub.',
     'faq.title': 'Frequently asked questions',
     'q1.q': 'Is mimic free?', 'q1.a': 'Yes. Downloading and using mimic is free, with no ads and no account required.',
@@ -216,7 +216,7 @@
   addEventListener('scroll', function () { nav.classList.toggle('solid', scrollY > 30); }, { passive: true });
 
   /* ---------- latest release from GitHub ---------- */
-  /* Os botões já apontam para releases/latest/download/mimic-Setup.exe (e mimic-portatil.zip): o GitHub sempre
+  /* Os botões já apontam para releases/latest/download/mimic-Setup.msi (e mimic-portatil.zip): o GitHub sempre
      manda para a versão mais recente, mesmo sem JavaScript. Aqui só se mostra o número, o tamanho e a data. */
   var releaseDate = null;
   function setDate() {
@@ -229,7 +229,7 @@
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (rel) {
       var exe = null;
-      (rel.assets || []).forEach(function (a) { if (/setup.*\.exe$/i.test(a.name)) exe = a; });
+      (rel.assets || []).forEach(function (a) { if (/setup.*\.msi$/i.test(a.name)) exe = a; });
       if (exe) $$('[data-size]').forEach(function (el) { el.textContent = Math.round(exe.size / 1048576) + ' MB'; });
       if (rel.tag_name) $$('[data-ver]').forEach(function (el) { el.textContent = rel.tag_name; });
       if (rel.published_at) { releaseDate = rel.published_at; setDate(); }
