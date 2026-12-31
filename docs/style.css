@@ -273,6 +273,12 @@ main{overflow-x:clip}
 .pad{margin:0;padding:16px 14px 14px;border-radius:18px;background:linear-gradient(160deg,#242731,#191b23);border:1px solid rgba(255,255,255,.08);text-align:center}
 .pad img{width:100%}
 .pad figcaption{margin-top:8px;font:800 15px/1.25 var(--head)}
+/* telas novas de controle, um resumo */
+.telas3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.telas3 figure{margin:0;border-radius:14px;overflow:hidden;background:var(--ink-2);border:1px solid rgba(255,255,255,.1)}
+.telas3 img{display:block;width:100%;height:auto}
+.telas3 figcaption{padding:14px 18px 18px}.telas3 b{display:block;font-size:17px;margin-bottom:4px}.telas3 span{color:var(--mute);font-size:14.5px;line-height:1.45}
+@media (max-width:900px){.telas3{grid-template-columns:1fr}}
 .pad-feats{padding:0;margin-top:40px}
 .big-note a{color:#fff}
 @media (max-width:520px){.pad-grid{grid-template-columns:1fr 1fr;gap:10px}.pad{padding:10px 8px 12px}.pad figcaption{font-size:13px}}

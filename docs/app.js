@@ -11,7 +11,8 @@
     'pad.eyebrow': 'New · 40 controllers', 'pad.title': 'Your controller, <em>drawn on screen</em>.',
     'pad.lead': 'From 8BitDo to fight sticks: every model has its own drawing, which lights up the button you press. Xbox, PlayStation and Switch are there too.',
     'pad.g1': 'Other brands', 'pad.g2': 'Fight pads', 'pad.g3': 'Arcade sticks', 'pad.g4': 'Leverless',
-    'pad.note': 'Many are recognized on their own. If yours is not, pick its drawing in the controller settings. The new models were tested with simulated controllers: if something lights up wrong on yours, tell us.',
+    'pad.note': 'If your controller is not on any list, mimic sets up the buttons from its brand. One came out swapped? “Acertar os botões” fixes it with two presses. Wheels and special devices need to be taught once.',
+    'pad.t1t': 'Plug in and play', 'pad.t1': 'Even a controller that is on no list arrives with its buttons set up.', 'pad.t2t': 'Players 1, 2, 3 and 4', 'pad.t2': 'Swap places and say which controller each one is.', 'pad.t3t': 'Test it right away', 'pad.t3': 'See what you press and what the game receives.',
     'pad.f1t': 'Game buttons', 'pad.f1': 'In RetroArch, each game shows what every button does and comes with a suggestion ready for your controller.',
     'pad.f2t': 'Your way', 'pad.f2': 'Change the buttons for all games, per console or per game. Players 1 and 2 have their own buttons.',
     'pad.f3t': 'Disconnected? The game waits', 'pad.f3': 'In emulators, if the controller disconnects, the mimic menu opens and holds the game until you are back.',
@@ -154,7 +155,7 @@
   var lang = 'pt';
   try { lang = localStorage.getItem('mimic_site_lang') || ((navigator.language || 'pt').toLowerCase().indexOf('pt') === 0 ? 'pt' : 'en'); } catch (e) {}
 
-  var V = '?v=20261230a';
+  var V = '?v=20261230b';
   /* fotos que têm versão com o mimic em inglês (img/telas/en/); as outras aparecem em português nos dois idiomas */
   var EN_SHOTS = ['biblioteca', 'boas-vindas', 'busca', 'configuracoes', 'consoles', 'controle', 'destaques', 'emulacao', 'guia', 'inicio',
     'jogo-gow', 'jogo-gta6', 'jogo-tlou', 'jogos-pc', 'pc-detalhe', 'port-detalhe', 'ports', 'sistemas'];
