@@ -37,6 +37,14 @@ O download é público e não pede login no GitHub. Na primeira vez, o Windows p
 
 ## 🆕 Novidades de dezembro
 
+<p align="center"><img src="docs/img/marketing/controles.png" alt="Desenhos dos 40 controles novos" width="100%"></p>
+
+### 🕹️ 40 controles novos
+Cada modelo tem o próprio desenho, que acende o botão que você aperta: **8BitDo, GameSir, Flydigi, Xbox Elite, DualSense Edge**, controles de luta, **16 arcades** (Qanba, Hori, Mayflash, Razer, Mad Catz, Nacon, Victrix…) e **8 hitbox**. No RetroArch, **cada jogo mostra o que cada botão faz**, com uma sugestão pronta para o seu controle. E, se o controle desconecta num emulador, o jogo espera você.
+
+### 🎨 Temas Central, HOME e Lâminas
+Mais três temas que mudam o mimic inteiro, trocados pelas fichas que você ganha jogando. [Ver todos](https://mimicodedy.github.io/Mimic-Temas/).
+
 <p align="center"><img src="docs/img/marketing/pt/xmb.png" alt="Modo XMB" width="100%"></p>
 
 ### 🎨 XMB — o menu que marcou uma geração, com todos os seus jogos
@@ -60,7 +68,7 @@ Entre com Google e suas fichas, temas, troféus e biblioteca ficam numa pasta do
 |---|---|
 | **Guia** (Xbox) · **PS** · **F9** | abre o menu do mimic por cima do jogo, até em tela cheia |
 | **Guia + RB** · **PS + R1** · **F10** | guarda uma foto da tela na Galeria |
-| **Select + Start** (2 s) | abre o menu em controles sem botão Guia |
+| **Select + Start** (segurar) | sai do jogo e volta ao mimic (dá para trocar nas Configurações) |
 
 Enquanto você joga, o controle é só do jogo: o mimic não responde a mais nenhum botão.
 
@@ -104,7 +112,7 @@ Jogos de PC, ports, ROMs, sistemas e emuladores de uma vez só, com filtros por 
 
 ### 🛋️ Feito para o sofá
 - **Guia do mimic:** ele conversa com você e acha emuladores, jogos de PC, ports e pastas de ROMs sozinho. Só olha — não muda nada de lugar.
-- **Controle:** Xbox, PlayStation ou genérico, com teste de botões ao vivo. Teclado também funciona.
+- **Controle:** Xbox, PlayStation, Switch, outras marcas, arcade ou genérico, com teste de botões ao vivo. Teclado também funciona.
 - **Animações de console:** abas que deslizam, capas que entram em onda e um contorno que segue o que você escolhe.
 
 ### E mais

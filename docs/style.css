@@ -266,3 +266,13 @@ kbd{font:800 12px var(--body);padding:6px 10px;border-radius:9px;background:#262
   .xmb-feats,.ig-grid,.earn{grid-template-columns:1fr}
 }
 main{overflow-x:clip}
+
+/* ---------- controles ---------- */
+.tabs button i{font-style:normal;opacity:.7;margin-left:4px}
+.pad-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.pad{margin:0;padding:16px 14px 14px;border-radius:18px;background:linear-gradient(160deg,#242731,#191b23);border:1px solid rgba(255,255,255,.08);text-align:center}
+.pad img{width:100%}
+.pad figcaption{margin-top:8px;font:800 15px/1.25 var(--head)}
+.pad-feats{padding:0;margin-top:40px}
+.big-note a{color:#fff}
+@media (max-width:520px){.pad-grid{grid-template-columns:1fr 1fr;gap:10px}.pad{padding:10px 8px 12px}.pad figcaption{font-size:13px}}

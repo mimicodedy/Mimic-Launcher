@@ -37,6 +37,14 @@ The download is public and needs no GitHub login. The first time, Windows may sh
 
 ## 🆕 New this December
 
+<p align="center"><img src="docs/img/marketing/controles.png" alt="Drawings of the 40 new controllers" width="100%"></p>
+
+### 🕹️ 40 new controllers
+Every model has its own drawing, which lights up the button you press: **8BitDo, GameSir, Flydigi, Xbox Elite, DualSense Edge**, fight pads, **16 arcade sticks** (Qanba, Hori, Mayflash, Razer, Mad Catz, Nacon, Victrix…) and **8 leverless**. In RetroArch, **each game shows what every button does**, with a suggestion ready for your controller. And if the controller disconnects in an emulator, the game waits for you.
+
+### 🎨 Central, HOME and Lâminas themes
+Three more themes that change all of mimic, bought with the tokens you earn by playing. [See them all](https://mimicodedy.github.io/Mimic-Temas/).
+
 <p align="center"><img src="docs/img/marketing/xmb.png" alt="XMB mode" width="100%"></p>
 
 ### 🎨 XMB — the menu that defined a generation, with all your games
@@ -60,7 +68,7 @@ Sign in with Google and your tokens, themes, trophies and library live in a mimi
 |---|---|
 | **Guide** (Xbox) · **PS** · **F9** | opens the mimic menu on top of the game, even in fullscreen |
 | **Guide + RB** · **PS + R1** · **F10** | saves a screenshot to the Gallery |
-| **Select + Start** (2 s) | opens the menu on controllers without a Guide button |
+| **Select + Start** (hold) | quits the game and goes back to mimic (you can change it in Settings) |
 
 While you play, the controller belongs to the game: mimic doesn't react to any other button.
 
@@ -104,7 +112,7 @@ PC games, ports, ROMs, systems and emulators all at once, with category filters.
 
 ### 🛋️ Couch-ready
 - **mimic guide:** it talks you through setup and finds emulators, PC games, ports and ROM folders on its own. It only looks — it doesn't move anything.
-- **Controller:** Xbox, PlayStation or generic, with a live button test. The keyboard works too.
+- **Controller:** Xbox, PlayStation, Switch, other brands, arcade sticks or generic, with a live button test. The keyboard works too.
 - **Console-style motion:** sliding tabs, covers that ripple in and a focus outline that follows your selection.
 
 ### And more

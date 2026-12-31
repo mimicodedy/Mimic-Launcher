@@ -7,7 +7,22 @@
   var EN = {
     'nav.features': 'Features', 'nav.screens': 'Screens', 'nav.consoles': 'Consoles', 'nav.how': 'How it works', 'nav.faq': 'FAQ', 'nav.download': 'Download',
     'nav.new': 'What\'s new', 'hero.newpill': 'New',
-    'hero.kicker': 'Trophies, a token Store and XMB mode',
+    'hero.kicker': '40 new controllers and in-game buttons', 'hero.ano': 'Happy 2027! 40 new controllers to celebrate',
+    'pad.eyebrow': 'New · 40 controllers', 'pad.title': 'Your controller, <em>drawn on screen</em>.',
+    'pad.lead': 'From 8BitDo to fight sticks: every model has its own drawing, which lights up the button you press. Xbox, PlayStation and Switch are there too.',
+    'pad.g1': 'Other brands', 'pad.g2': 'Fight pads', 'pad.g3': 'Arcade sticks', 'pad.g4': 'Leverless',
+    'pad.note': 'Many are recognized on their own. If yours is not, pick its drawing in the controller settings. The new models were tested with simulated controllers: if something lights up wrong on yours, tell us.',
+    'pad.f1t': 'Game buttons', 'pad.f1': 'In RetroArch, each game shows what every button does and comes with a suggestion ready for your controller.',
+    'pad.f2t': 'Your way', 'pad.f2': 'Change the buttons for all games, per console or per game. Players 1 and 2 have their own buttons.',
+    'pad.f3t': 'Disconnected? The game waits', 'pad.f3': 'In emulators, if the controller disconnects, the mimic menu opens and holds the game until you are back.',
+    'pad.f4t': 'Calibrated sticks', 'pad.f4': 'Character walking on its own? Calibrate the sticks and set the dead zone in a few steps.',
+    'tem.eyebrow': 'More themes in the Store', 'tem.title': 'Change all of mimic.',
+    'tem.lead': 'Menus, sounds, intro and trophy notices: each theme changes everything. You get them with the tokens you earn by playing, no real money.',
+    'tem.central': 'The home screen of the 2020 console: the game\'s art fills the screen and the control center opens on top of everything.',
+    'tem.home': 'The menu of the 2017 hybrid console, in white or black, with big covers side by side and a lock screen.',
+    'tem.lamt': 'Lâminas (Blades)', 'tem.lam': 'The mid-2000s dashboard: five colorful blades that slide, with the full intro and its own sounds.',
+    'tem.all': 'See every theme, with pictures',
+    'q10.q': 'My antivirus flagged mimic. What now?', 'q10.a': 'Windows Defender started flagging, by mistake, a small piece of version 2026.12.26.5. It was replaced in 2026.12.30.3, which came out clean in Defender. Always download from the official GitHub page and install it on top: your games, saves and tokens stay. If the installer shows an error the first time, open it again.',
     'hero.title': 'A game console<br>with <em>every console</em> inside.',
     'hero.lead': 'PC games, emulator classics and fan-made PC ports — together in one library that looks like a console and is ready for your controller.',
     'hero.cta': 'Download for Windows', 'hero.github': 'View on GitHub', 'hero.meta': 'free for Windows 10 and 11 · no account, no ads',
@@ -15,7 +30,7 @@
     'm7.t': 'Download extensions', 'm7.p': 'Download sources come as signed extensions that update themselves while idle.',
     'm8.t': 'Free this week', 'm8.p': 'The home screen tells you when Epic gives games away and shows what comes next.',
     'm9.t': 'Rolls back on its own', 'm9.p': 'If a new version fails to open, mimic goes back to the previous one by itself.',
-    'xmb.eyebrow': 'New in the Store · Legendary theme',
+    'xmb.eyebrow': 'Store · Legendary theme',
     'xmb.title': 'The menu that defined a generation, <em>now with all your games</em>.',
     'xmb.lead': 'Turn on XMB and mimic becomes a living-room console: categories across, games down and the game\'s art filling the screen. All on the controller, no mouse.',
     'xmb.w1': 'XMB — menu', 'xmb.w2': 'XMB — selected game',
@@ -39,7 +54,7 @@
     'ig1.t': 'mimic menu on top of the game', 'ig1.p': 'Press Guide (Xbox), PS or F9 and the menu opens over the game, even in fullscreen.',
     'ig2.t': 'Shots of your best moments', 'ig2.p': 'One shortcut saves the screen to the mimic Gallery, no other program needed.',
     'ig3.t': 'Trophies in real time', 'ig3.p': 'Earned a trophy? The notice appears in the corner, drawn inside the game.',
-    'ig4.t': 'The controller belongs to the game', 'ig4.p': 'While you play, mimic never steals buttons. Controllers without a Guide button open the menu by holding Select + Start.',
+    'ig4.t': 'The controller belongs to the game', 'ig4.p': 'While you play, mimic never steals buttons. Hold Select + Start to quit the game and go back to mimic; you can change this shortcut in Settings.',
     'scr.t11': 'XMB', 'scr.t12': 'Trophies', 'scr.t13': 'Store',
     'q8.q': 'What are tokens? Do I have to pay?', 'q8.a': 'No. Tokens are earned only by playing: per hour, per new game and per trophy. You trade them for themes in the mimic Store. There is no real-money purchase.',
     'q9.q': 'Do I need a Google account?', 'q9.a': 'No. You can use everything as a guest. Signing in with Google only keeps tokens, themes, trophies and library in the cloud so you see them on another PC. mimic only accesses its own folder on your Drive.',
@@ -56,7 +71,7 @@
     'f4.tag': 'Search', 'f4.title': 'One search that looks everywhere',
     'f4.text': 'Type "mario" and see PC games, ports, emulation ROMs, systems and emulators at once — with category filters.',
     'f5.tag': 'Couch-ready', 'f5.title': 'Fully navigable with a controller',
-    'f5.text': 'Xbox, PlayStation or generic: just plug it in. Sliding tabs, covers that ripple in and a focus ring that follows your choice. Keyboard works too.',
+    'f5.text': 'Xbox, PlayStation, Switch, 8BitDo, arcade stick or generic: just plug it in. Sliding tabs, covers that ripple in and a focus ring that follows your choice. Keyboard works too.',
     'f6.tag': 'mimic guide', 'f6.title': 'It talks to you and walks you through',
     'f6.text': '"Scan my whole PC", "My games are in a folder", "I want to play a console"… Pick a path and mimic does the rest: finds emulators in any folder, PC games, ports and ROM folders. It only looks — it never moves anything.',
     'm1.t': 'Protected saves', 'm1.p': 'Automatic backup after every session, with versions to roll back to.',
@@ -90,7 +105,7 @@
     'q4.q': 'Is it safe?', 'q4.a': 'mimic is distributed only through GitHub, and every version has its SHA-256 published. The auto-updater checks it before installing. The PC scan only reads folders — it never moves or deletes anything.',
     'q5.q': 'Where are my saves?', 'q5.a': 'On your PC, as always. mimic backs them up after every session and keeps previous versions, so you can roll back if something goes wrong.',
     'q6.q': 'What are the requirements?', 'q6.a': 'Windows 10 or 11, 64-bit, with Microsoft Edge WebView2 (already part of Windows). Each game has its own game or emulator requirements.',
-    'q7.q': 'Does it work with PS4/PS5 controllers?', 'q7.a': 'Yes. Xbox, PlayStation and generic controllers work, with a live button test and on-screen symbols that match your controller.',
+    'q7.q': 'Does it work with PS4/PS5 controllers?', 'q7.a': 'Yes. Xbox, PlayStation, Switch, other brands, arcade sticks and generic controllers work, with a drawing for each model, a live button test and on-screen symbols that match your controller.',
     'foot.releases': 'Releases', 'foot.issues': 'Report a problem', 'foot.made': 'made in Brazil',
     'foot.legal': 'mimic is not affiliated with Nintendo, Sony, Microsoft, Sega, Valve, Epic Games, GOG or any publisher. All trademarks and cover art belong to their owners. mimic does not distribute games, ROMs or BIOS files.'
   };
@@ -134,10 +149,12 @@
   var PT = {};
   $$('[data-i18n]').forEach(function (el) { PT[el.getAttribute('data-i18n')] = el.textContent; });
   $$('[data-i18n-html]').forEach(function (el) { PT[el.getAttribute('data-i18n-html')] = el.innerHTML; });
+  PT['hero.ano'] = 'Feliz 2027! Simbora jogar: 40 controles novos';
+  var ANO_NOVO = Date.now() < new Date(2027, 0, 7).getTime();   // a saudação sai sozinha em 7 de janeiro
   var lang = 'pt';
   try { lang = localStorage.getItem('mimic_site_lang') || ((navigator.language || 'pt').toLowerCase().indexOf('pt') === 0 ? 'pt' : 'en'); } catch (e) {}
 
-  var V = '?v=20261220a';
+  var V = '?v=20261230a';
   /* fotos que têm versão com o mimic em inglês (img/telas/en/); as outras aparecem em português nos dois idiomas */
   var EN_SHOTS = ['biblioteca', 'boas-vindas', 'busca', 'configuracoes', 'consoles', 'controle', 'destaques', 'emulacao', 'guia', 'inicio',
     'jogo-gow', 'jogo-gta6', 'jogo-tlou', 'jogos-pc', 'pc-detalhe', 'port-detalhe', 'ports', 'sistemas'];
@@ -147,6 +164,7 @@
     var dict = l === 'en' ? EN : PT;
     $$('[data-i18n]').forEach(function (el) { var k = el.getAttribute('data-i18n'); if (dict[k] != null) el.textContent = dict[k]; });
     $$('[data-i18n-html]').forEach(function (el) { var k = el.getAttribute('data-i18n-html'); if (dict[k] != null) el.innerHTML = dict[k]; });
+    if (ANO_NOVO) $('#kicker').textContent = dict['hero.ano'];
     document.documentElement.lang = l === 'en' ? 'en' : 'pt-BR';
     $('#lang').textContent = l === 'en' ? 'PT' : 'EN';
     var on = $('#shotTabs .on'); if (on) $('#shotCap').textContent = CAPS[l][on.getAttribute('data-shot')];
@@ -163,6 +181,57 @@
   var wall = $('#wall');
   var html = covers.map(function (c) { return '<img src="img/capas/' + c + '.jpg' + V + '" alt="" loading="lazy">'; }).join('');
   wall.innerHTML = html + html;
+
+  /* ---------- controllers ---------- */
+  var PADS = [['ult2','8BitDo Ultimate 2','comum'],
+    ['ult2c','8BitDo Ultimate 2C','comum'],
+    ['bdpro','8BitDo Pro 2 e Pro 3','comum'],
+    ['g7','GameSir G7 Pro','comum'],
+    ['cyclone','GameSir Cyclone 2','comum'],
+    ['nova','GameSir Nova Lite','comum'],
+    ['vader','Flydigi Vader 5 Pro','comum'],
+    ['apex','Flydigi Apex 5','comum'],
+    ['direwolf','Flydigi Direwolf','comum'],
+    ['elite','Xbox Elite','comum'],
+    ['edge','DualSense Edge','comum'],
+    ['octa','Hori Fighting Commander Octa','mao'],
+    ['m30','8BitDo M30','mao'],
+    ['bfg','Victrix Pro BFG','mao'],
+    ['neogeo','8BitDo NEOGEO','mao'],
+    ['saturn','Sega Saturn USB','mao'],
+    ['horialpha','Hori Fighting Stick Alpha','arcade'],
+    ['obsidian','Qanba Obsidian','arcade'],
+    ['victrixfs','Victrix Pro FS','arcade'],
+    ['bitdo','8BitDo Arcade Stick','arcade'],
+    ['f500','Mayflash F500','arcade'],
+    ['flexstrike','PlayStation FlexStrike','arcade'],
+    ['pxn','PXN 0082','arcade'],
+    ['drone2','Qanba Drone 2','arcade'],
+    ['f300','Mayflash F300','arcade'],
+    ['dragon','Qanba Dragon','arcade'],
+    ['hayabusa','Hori Real Arcade Pro Hayabusa','arcade'],
+    ['panthera','Razer Panthera Evo','arcade'],
+    ['te2','Mad Catz TE2','arcade'],
+    ['horimini','Hori Fighting Stick Mini','arcade'],
+    ['daija','Nacon Daija','arcade'],
+    ['crystal','Qanba Crystal','arcade'],
+    ['hitboxog','Hit Box','hitbox'],
+    ['kitsune','Razer Kitsune','hitbox'],
+    ['haute42','Haute42 T16','hitbox'],
+    ['victrixko','Victrix Pro KO','hitbox'],
+    ['snackmicro','Snack Box Micro','hitbox'],
+    ['sapphire','Qanba Sapphire','hitbox'],
+    ['mixbox','Mixbox','hitbox'],
+    ['bdac','8BitDo Arcade Controller','hitbox']];
+  var padGrid = $('#padGrid');
+  function showPads(g) {
+    padGrid.innerHTML = PADS.filter(function (p) { return p[2] === g; }).map(function (p) {
+      return '<figure class="pad"><img src="img/controles/' + p[0] + '.png' + V + '" alt="" width="480" height="340" loading="lazy"><figcaption>' + p[1] + '</figcaption></figure>';
+    }).join('');
+    $$('#padTabs button').forEach(function (b) { var on = b.getAttribute('data-pad') === g; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  }
+  $$('#padTabs button').forEach(function (b) { b.addEventListener('click', function () { showPads(b.getAttribute('data-pad')); }); });
+  showPads('comum');
 
   /* ---------- consoles ---------- */
   var CONS = [['atari2600', 'Atari 2600'], ['nes', 'NES'], ['snes', 'Super Nintendo'], ['n64', 'Nintendo 64'], ['gamecube', 'GameCube'], ['wii', 'Wii'], ['gba', 'Game Boy Advance'], ['nds', 'Nintendo DS'],
